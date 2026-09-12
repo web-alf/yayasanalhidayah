@@ -1,0 +1,272 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+
+// Standalone landing page: no header/nav, no Supabase, no API route.
+// Form posts ke Google Apps Script Web App yang nulis langsung ke Google
+// Sheet — zero backend sendiri. Script-nya ada di
+// docs/apps-script/doa-anak-yatim.gs (baca komentar setup di file itu).
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtboy20wPfobeA4Sv2NkytHR6i7aY69Itz_Px_DrahFRFW8dhsYsxhuJ/exec';
+---
+
+<Base
+  title="Titip Doa Anak Yatim — Yayasan Alhidayah"
+  description="Titipkan doa terbaik Anda untuk dibacakan dan diaminkan langsung oleh anak-anak yatim binaan Yayasan Alhidayah."
+  rawTitle
+>
+  <section class="hero-solo">
+    <img
+      src="/hero/hero-doaanakyatim.webp"
+      alt="Program Titip Doa Anak Yatim Yayasan Alhidayah"
+      width="1600" height="900"
+      loading="eager" fetchpriority="high" decoding="sync"
+    />
+    <div class="hero-solo-overlay">
+      <div class="container">
+        <p class="eyebrow no-rule" style="color: var(--ink-on-deep-2);">Yayasan Alhidayah</p>
+        <h1 class="display" style="color: var(--ink-on-deep); margin-top: 12px;">
+          Program Titip Doa <em>Anak Yatim</em>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container doa-prose-grid">
+    <div class="doa-prose-sticky">
+      <img
+        src="/hero/doa-anakyatim.webp"
+        alt="Doa bersama anak yatim binaan Yayasan Alhidayah"
+        width="800" height="1000"
+        loading="lazy" decoding="async"
+      />
+    </div>
+    <div class="doa-prose">
+      <h2 class="display" style="font-size: clamp(24px,3vw,32px);">Deskripsi Program</h2>
+      <p class="lede">
+        Yayasan Alhidayah membuka Program Titip Doa Anak Yatim, yaitu program di mana
+        doa-doa yang dititipkan akan dibacakan dan diaminkan langsung oleh anak-anak
+        yatim binaan Yayasan Alhidayah.
+      </p>
+      <p>
+        Melalui program ini, para donatur dapat menitipkan doa terbaik untuk diri
+        sendiri, keluarga, usaha, kesehatan, pendidikan anak, jodoh, hingga doa untuk
+        orang tua yang telah wafat.
+      </p>
+      <p>
+        InsyaAllah setiap doa akan dibacakan dalam momen doa bersama anak-anak yatim
+        yang kami bina.
+      </p>
+      <p>
+        Kami juga memohon kepada seluruh donatur untuk turut mendoakan anak-anak yatim
+        binaan Yayasan Alhidayah agar diberikan kesehatan, keberkahan, kemudahan dalam
+        menuntut ilmu, serta tumbuh menjadi generasi yang shalih dan bermanfaat bagi umat.
+      </p>
+      <p>
+        Semoga Allah membalas setiap kebaikan para donatur dengan kesehatan, keberkahan
+        keluarga, rezeki yang luas dan mengalir, serta kemudahan dalam setiap urusan.
+        Aamiin.
+      </p>
+
+      <h2 class="display" style="font-size: clamp(24px,3vw,32px); margin-top: 56px;">Cara Mengisi Form Titip Doa</h2>
+      <ol>
+        <li>Isi nama lengkap.<br/><span class="doa-example">Contoh: Ghaitsa Elshanum binti Prabowo</span></li>
+        <li>Tulis alamat lengkap.<br/><span class="doa-example">Contoh: Jl. Ngablak Indah II No.24A, Bangetayu Kulon, Genuk, Kota Semarang</span></li>
+        <li>Tulis doa yang ingin dititipkan.</li>
+        <li>Klik tombol Kirim Doa.</li>
+        <li>Doa akan masuk ke sistem Yayasan Alhidayah dan dijadwalkan untuk dibacakan bersama anak-anak yatim.</li>
+      </ol>
+
+      <h2 class="display" style="font-size: clamp(24px,3vw,32px); margin-top: 56px;">Contoh Titip Doa</h2>
+      <ul class="doa-example-list">
+        <li>Mohon doakan Ghaitsa Elshanum binti Prabowo agar diberikan kesehatan, keberkahan hidup, dan kemudahan dalam setiap urusan. Aamiin.</li>
+        <li>Mohon doakan kedua orang tua dari agar senantiasa diberikan kesehatan, umur yang penuh keberkahan, dan husnul khatimah. Aamiin.</li>
+        <li>Mohon doakan almarhum Ayah kami agar diampuni dosanya, dilapangkan kuburnya, dan ditempatkan di surga terbaik-Mu. Aamiin.</li>
+        <li>Mohon doakan keluarga kami agar diberikan rezeki yang halal, luas, dan penuh keberkahan. Aamiin.</li>
+      </ul>
+
+      <h2 class="display" style="font-size: clamp(24px,3vw,32px); margin-top: 56px;">Catatan Program Doa Anak Yatim</h2>
+      <ul>
+        <li>Program ini gratis dan terbuka untuk seluruh donatur Yayasan Alhidayah.</li>
+        <li>Doa akan dibacakan dan diaminkan langsung oleh anak-anak yatim binaan Yayasan Alhidayah.</li>
+        <li>Pengisian form ditutup setiap Hari Jumat pukul 12.00 WIB.</li>
+        <li>Doa akan dibacakan secara berkala.</li>
+        <li>Setelah doa dibacakan, data akan dihapus dari sistem untuk menjaga privasi penitip doa.</li>
+        <li>Jika ingin didoakan kembali pada periode berikutnya, silakan mengisi form kembali.</li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="section-pad" style="padding-top: 0;">
+    <div class="container">
+      <div class="doa-form-card" data-reveal>
+        <h2 class="display" style="font-size: clamp(24px,3vw,32px);">Formulir Titip Doa</h2>
+
+        <form
+          id="doa-form"
+          action={APPS_SCRIPT_URL}
+          method="POST"
+          target="doa-form-frame"
+        >
+          <div class="field">
+            <label for="nama">Nama Lengkap</label>
+            <input id="nama" name="nama" type="text" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="alamat">Alamat Lengkap</label>
+            <textarea id="alamat" name="alamat" rows="2" required maxlength="500"></textarea>
+          </div>
+          <div class="field">
+            <label for="wa">Nomor WhatsApp</label>
+            <input id="wa" name="wa" type="tel" required maxlength="32" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" maxlength="254" />
+          </div>
+          <div class="field">
+            <label for="sebagai">Saya Sebagai</label>
+            <select id="sebagai" name="sebagai" required>
+              <option value="">Pilih salah satu</option>
+              <option>Donatur Alhidayah</option>
+              <option>Orang Tua Asuh Santri</option>
+              <option>Wakif Al-Qur'an</option>
+              <option>Donatur Program Yatim</option>
+              <option>Masyarakat Umum</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="doa">Doa yang Dititipkan</label>
+            <textarea id="doa" name="doa" rows="4" required maxlength="2000"></textarea>
+          </div>
+
+          <button id="doa-submit" type="submit" class="btn btn-primary">
+            <span class="btn-label">Kirim Doa <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+          <p id="doa-thanks" hidden>Doa Anda telah kami terima. Mengarahkan ke WhatsApp…</p>
+        </form>
+
+        <iframe name="doa-form-frame" style="display:none" title="submit-target"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('doa-form');
+    var thanks = document.getElementById('doa-thanks');
+    var frame = document.querySelector('iframe[name="doa-form-frame"]');
+    var submitBtn = document.getElementById('doa-submit');
+    var submitted = false;
+    var WA_NUMBER = '6285177007772';
+    var WA_MESSAGE = "Assalamu'alaikum Admin, saya sudah mengirimkan doa melalui Form Doa Anak Yatim Yayasan Alhidayah. Semoga Allah mengabulkan doa-doa terbaik kita dan memberkahi anak-anak yatim yang mendoakannya. Aamiin Jazakumullahu khairan";
+    form.addEventListener('submit', function () {
+      submitted = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-loading');
+      submitBtn.querySelector('.btn-spinner').hidden = false;
+    });
+    frame.addEventListener('load', function () {
+      if (!submitted) return; // ignore the iframe's initial blank load
+      submitted = false;
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-loading');
+      submitBtn.querySelector('.btn-spinner').hidden = true;
+      thanks.hidden = false;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_MESSAGE), '_blank');
+    });
+  })();
+</script>
+
+<style>
+  .hero-solo {
+    position: relative;
+  }
+  .hero-solo img {
+    width: 100%;
+    height: auto;
+  }
+  .hero-solo-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: clamp(24px, 5vw, 56px);
+    background: linear-gradient(0deg, rgba(10,26,51,0.75) 0%, rgba(10,26,51,0.15) 60%, rgba(10,26,51,0) 100%);
+  }
+
+  .doa-prose-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .doa-prose-grid { grid-template-columns: 1fr 340px; align-items: start; }
+    .doa-prose-sticky { order: 2; }
+  }
+  /* Sticky within this section only — its containing block ends at the
+     section's bottom, so it naturally stops before the form section starts
+     scrolling into view (no JS/IntersectionObserver needed). */
+  .doa-prose-sticky { position: sticky; top: 96px; }
+  .doa-prose-sticky img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-lg);
+  }
+
+  .doa-prose p, .doa-prose li { color: var(--ink-2); line-height: 1.7; }
+  .doa-prose p { margin: 16px 0; }
+  .doa-prose ol, .doa-prose ul { padding-left: 22px; margin: 16px 0; }
+  .doa-prose li { margin: 8px 0; }
+  .doa-example { color: var(--ink-3); font-size: 14px; }
+  .doa-warn { color: var(--accent); font-weight: 600; }
+  .doa-example-list li { font-style: italic; }
+
+  .doa-form-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(24px, 4vw, 48px);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .field { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .field input, .field textarea, .field select {
+    font: inherit;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+  #doa-form .btn { margin-top: 28px; display: flex; justify-content: center; margin-left: auto; margin-right: auto; }
+  #doa-thanks { margin-top: 20px; color: var(--brand-2); font-weight: 600; text-align: center; }
+
+  #doa-submit { position: relative; }
+  #doa-submit.is-loading { color: transparent; pointer-events: none; }
+  #doa-submit.is-loading .btn-label { visibility: hidden; }
+  #doa-submit.is-loading .btn-spinner {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: doa-spin 0.7s linear infinite;
+  }
+  @keyframes doa-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
