@@ -204,14 +204,22 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
     grid-template-columns: 1fr;
     gap: 40px;
   }
+  /* Mobile: image goes below the description text. */
+  .doa-prose-sticky { order: 2; }
+  .doa-prose { order: 1; }
   @media (min-width: 900px) {
     .doa-prose-grid { grid-template-columns: 1fr 340px; align-items: start; }
-    .doa-prose-sticky { order: 2; }
+    .doa-prose-sticky {
+      order: 2;
+      /* Sticky within this section only — its containing block ends at the
+         section's bottom, so it naturally stops before the form section
+         starts scrolling into view (no JS/IntersectionObserver needed).
+         Desktop-only: on mobile the image sits above the text in one
+         column, so sticky here would cover the text while scrolling. */
+      position: sticky;
+      top: 96px;
+    }
   }
-  /* Sticky within this section only — its containing block ends at the
-     section's bottom, so it naturally stops before the form section starts
-     scrolling into view (no JS/IntersectionObserver needed). */
-  .doa-prose-sticky { position: sticky; top: 96px; }
   .doa-prose-sticky img {
     width: 100%;
     height: auto;
