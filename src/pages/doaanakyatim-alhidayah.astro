@@ -14,24 +14,21 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
   description="Titipkan doa terbaik Anda untuk dibacakan dan diaminkan langsung oleh anak-anak yatim binaan Yayasan Alhidayah."
   rawTitle
 >
-  <section class="hero-solo">
-    <img
-      src="/hero/hero-doaanakyatim.webp"
-      alt="Program Titip Doa Anak Yatim Yayasan Alhidayah"
-      width="1600" height="900"
-      loading="eager" fetchpriority="high" decoding="sync"
-    />
-    <div class="hero-solo-overlay">
-      <div class="container">
-        <p class="eyebrow no-rule" style="color: var(--ink-on-deep-2);">Yayasan Alhidayah</p>
-        <h1 class="display" style="color: var(--ink-on-deep); margin-top: 12px;">
-          Program Titip Doa <em>Anak Yatim</em>
-        </h1>
+  <section class="hero-solo section-pad" style="padding-top: 0; padding-bottom: 0;">
+    <div class="container">
+      <div class="hero-solo-frame">
+        <img
+          src="/hero/hero-doaanakyatim.webp"
+          alt="Program Titip Doa Anak Yatim Yayasan Alhidayah"
+          width="1600" height="900"
+          loading="eager" fetchpriority="high" decoding="sync"
+        />
+        
       </div>
     </div>
   </section>
 
-  <section class="section-pad">
+  <section class="section-pad" style="padding-top: clamp(24px, 4vw, 40px);">
     <div class="container doa-prose-grid">
     <div class="doa-prose-sticky">
       <img
@@ -183,19 +180,29 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
 </script>
 
 <style>
-  .hero-solo {
-    position: relative;
+  /* Scoped to this page only: slightly narrower side margins than the site default. */
+  .container {
+    padding-left: clamp(32px, 6vw, 72px);
+    padding-right: clamp(32px, 6vw, 72px);
   }
-  .hero-solo img {
+
+  .hero-solo-frame {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-solo-frame img {
     width: 100%;
     height: auto;
+    display: block;
   }
   .hero-solo-overlay {
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: flex-end;
-    padding-bottom: clamp(24px, 5vw, 56px);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: clamp(24px, 5vw, 56px);
     background: linear-gradient(0deg, rgba(10,26,51,0.75) 0%, rgba(10,26,51,0.15) 60%, rgba(10,26,51,0) 100%);
   }
 
@@ -223,7 +230,6 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
   .doa-prose-sticky img {
     width: 100%;
     height: auto;
-    border-radius: var(--r-lg);
   }
 
   .doa-prose p, .doa-prose li { color: var(--ink-2); line-height: 1.7; }
@@ -271,7 +277,7 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
     height: 18px;
     border: 2px solid rgba(255,255,255,0.4);
     border-top-color: #fff;
-    border-radius: 50%;
+    border-radius: 25%;
     animation: doa-spin 0.7s linear infinite;
   }
   @keyframes doa-spin {
