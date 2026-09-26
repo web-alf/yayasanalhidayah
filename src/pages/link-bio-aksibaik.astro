@@ -1,0 +1,136 @@
+---
+// Link-in-bio "Aksi Baik Alhidayah" (dipakai di bio Instagram/TikTok/dll).
+// Statis: tidak butuh Supabase, rebuild kalau link berubah.
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+
+const WHATSAPP = '6285177007772';
+const WA_TEXT = "Assalamu'alaikum, saya ingin bertanya tentang program Aksi Baik Alhidayah";
+const waLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_TEXT)}`;
+
+const sosmed = [
+  { label: 'Instagram', href: 'https://www.instagram.com/aksibaikalhidayah?igsh=Y3EyOHpzMWZraXc=', icon: 'instagram' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@aksibaikalhidayah', icon: 'tiktok' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@aksibaik.alhidayah', icon: 'youtube' },
+  { label: 'Facebook', href: 'https://www.facebook.com/share/16WqbYBtcd/', icon: 'facebook' },
+];
+
+const UTM = '&utm_source=bioaksibaik&utm_medium=instagram&utm_content=organik';
+const programs = [
+  { label: 'Kafarat', emoji: '🍚', href: `https://donasi.yayasanalhidayah.com/campaign/jangan-biarkan-kafarat-sumpahmu-menggantung-hingga-hari-kiamat?ref=msknu${UTM}&utm_campaign=kafarat_sumpah` },
+  { label: 'Fidyah', emoji: '🥣', href: `https://donasi.yayasanalhidayah.com/campaign/tunaikan-fidyah-bersama-alhidayah?ref=dzj4u${UTM}&utm_campaign=fidyah` },
+  { label: 'Wakaf Quran', emoji: '✨', href: `https://donasi.yayasanalhidayah.com/campaign/siapkan-hadiah-terbaik-untuk-orangtua?ref=ixm9a${UTM}&utm_campaign=wakaf_quran_orangtua` },
+  { label: 'Sedekah Subuh', emoji: '🌅', href: `https://donasi.yayasanalhidayah.com/campaign/awali-pagi-dengan-sedekah?ref=wc57i${UTM}&utm_campaign=sedekah_subuh` },
+];
+
+const layanan = [
+  { label: 'Official Website', emoji: '🌐', href: 'https://yayasanalhidayah.com/' },
+  { label: 'Saluran WhatsApp', emoji: '📢', href: 'https://whatsapp.com/channel/0029VbBYQpSAe5VxXRf9Fi09' },
+];
+
+const icons: Record<string, string> = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>',
+  tiktok: '<path d="M9 12a4 4 0 1 0 4 4V4c0 2.5 2 4.5 4.5 4.5"/>',
+  youtube: '<path d="M22 8.5s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.2-1C15.8 5 12 5 12 5s-3.8 0-6.9.2c-.4.1-1.4.1-2.2 1C2.2 6.9 2 8.5 2 8.5S1.8 10.4 1.8 12.2v1.6c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.8.9 1.9.8 2.4.9 1.8.2 6.7.2 6.7.2s3.8 0 6.9-.2c.4-.1 1.4-.1 2.2-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.7v-1.6C22.2 10.4 22 8.5 22 8.5z"/><path d="m10 15 5-3-5-3z" fill="currentColor"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+};
+---
+
+<Base title="Aksi Baik Alhidayah — Satu Tempat Mulai Kebaikanmu Hari Ini" description="Semua link program kebaikan dan media sosial Aksi Baik Alhidayah dalam satu halaman." rawTitle>
+  <main class="lp">
+    <img class="lp-hero" src="/hero/hero-bio-aksibaik.webp" alt="Satu tempat mulai kebaikanmu hari ini — Aksi Baik Alhidayah" width="1710" height="768" fetchpriority="high" decoding="sync" />
+
+    <div class="lp-wrap">
+      <div class="lp-logo">
+        <img src="/logo/logo-aksi-baik-alhidayah.webp" alt="Logo Aksi Baik Alhidayah" width="160" height="160" />
+      </div>
+
+      <div class="lp-social">
+        {sosmed.map((s) => (
+          <a href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" set:html={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[s.icon]}</svg>`} />
+        ))}
+      </div>
+
+      <h2 class="lp-h2 display">Program Kebaikan</h2>
+      <div class="lp-list">
+        {programs.map((p) => (
+          <a class="lp-tile" href={p.href} target="_blank" rel="noopener noreferrer">
+            <span class="lp-tile-ic" aria-hidden="true">{p.emoji}</span>
+            <span class="lp-tile-label">{p.label}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="lp-h2 display">Layanan Lainnya</h2>
+      <div class="lp-list">
+        {layanan.map((p) => (
+          <a class="lp-tile" href={p.href} target="_blank" rel="noopener noreferrer">
+            <span class="lp-tile-ic" aria-hidden="true">{p.emoji}</span>
+            <span class="lp-tile-label">{p.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <a class="lp-cta" href={waLink} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 32 32" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M16.004 2.667A13.26 13.26 0 0 0 2.672 15.94a13.16 13.16 0 0 0 1.795 6.63L2.667 29.333l6.98-1.83A13.27 13.27 0 0 0 16.004 29.3c7.32 0 13.33-5.953 13.33-13.333S23.324 2.667 16.003 2.667Zm0 24.37a11.02 11.02 0 0 1-5.61-1.534l-.403-.24-4.175 1.095 1.114-4.072-.263-.418a10.94 10.94 0 0 1-1.69-5.869c0-6.1 4.965-11.066 11.027-11.066 6.063 0 11.03 4.967 11.03 11.066 0 6.1-4.968 11.038-11.03 11.038Zm6.05-8.28c-.332-.166-1.964-.97-2.268-1.08-.305-.11-.527-.166-.748.166s-.858 1.08-1.053 1.302c-.194.222-.388.25-.72.083a9.076 9.076 0 0 1-2.673-1.65 10.02 10.02 0 0 1-1.85-2.303c-.193-.332-.02-.512.146-.678.15-.148.332-.388.498-.582.166-.194.22-.332.332-.555.11-.222.055-.416-.028-.582-.083-.167-.748-1.803-1.025-2.468-.27-.65-.545-.56-.748-.572l-.637-.01a1.22 1.22 0 0 0-.886.416c-.305.332-1.164 1.137-1.164 2.773s1.192 3.217 1.358 3.44c.166.221 2.345 3.58 5.682 5.02.794.342 1.414.547 1.897.7.797.253 1.523.217 2.096.131.64-.095 1.964-.803 2.24-1.578.278-.776.278-1.44.195-1.58-.083-.138-.305-.22-.637-.387Z"/></svg>
+      Hubungi Kami
+    </a>
+  </main>
+</Base>
+
+<style>
+  .lp { min-height: 100vh; padding: 0 0 110px; background: var(--bg); }
+  .lp-wrap { max-width: 1280px; margin: 0 auto; padding: 0 12px; }
+
+  .lp-hero { display: block; width: 100%; height: auto; }
+  .lp-logo {
+    display: flex; justify-content: center;
+    margin-top: -48px; position: relative; z-index: 1;
+  }
+  .lp-logo img {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--paper); border: 4px solid var(--paper); object-fit: contain; padding: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.15);
+  }
+  @media (min-width: 1024px) {
+    .lp-logo { margin-top: -80px; }
+    .lp-logo img { width: 160px; height: 160px; padding: 10px; border-width: 6px; }
+  }
+
+  .lp-social { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .lp-social a {
+    width: 34px; height: 34px; border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: var(--bg); transition: background .15s;
+  }
+  .lp-social a:hover { background: var(--brand); color: var(--ink-on-deep); }
+  .lp-social svg { width: 18px; height: 18px; }
+
+  .lp-h2 { text-align: center; font-size: 28px; font-weight: 400; color: var(--ink); margin: 32px 0 24px; }
+
+  .lp-list { display: flex; flex-direction: column; gap: 20px; max-width: 382px; margin: 0 auto; }
+  .lp-tile {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 74px; padding: 14px 60px; border-radius: var(--r-md);
+    background: var(--brand); color: var(--ink-on-deep); font-size: 17px; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--line-strong);
+    transition: filter .15s, transform .15s;
+  }
+  .lp-tile:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .lp-tile-ic {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px; border-radius: 50%; background: var(--paper);
+    display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1;
+  }
+
+  .lp-cta {
+    position: fixed; left: 12px; right: 12px; bottom: 6px; z-index: 20;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px; border-radius: var(--r-md); background: var(--brand-2); color: var(--ink-on-deep);
+    font-weight: 700; font-size: 20px; letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; box-shadow: 0 -4px 16px rgba(0,0,0,.1);
+    border-top: 3px solid var(--accent);
+  }
+  .lp-cta:hover { filter: brightness(1.08); }
+</style>
