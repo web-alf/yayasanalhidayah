@@ -13,16 +13,16 @@ const ft = (settings.footer ?? {}) as Record<string, string>;
 
 const whatsapp = contact.whatsapp || '6285177007772';
 const email = contact.email || 'cs@yayasanalhidayah.id';
-const address = contact.address || 'Kampung Pamokokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat';
+const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat';
 const igUrl = social.instagram || 'https://www.instagram.com/@aksibaikalhidayah';
 const fbUrl = social.facebook || 'https://www.facebook.com/Yas%20Alhidayah';
-const brandDesc = ft.brand_description || 'Yayasan Alhidayah adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
+const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
 const legalitasRaw = ft.legalitas || 'Kemenkumham RI|0038197 AH.01.12 Tahun 2025\nNPWP|31.714.301.4-421.000';
 const legalitas = legalitasRaw.split('\n').filter(Boolean).map(line => {
   const [label, value] = line.split('|');
   return { label: label?.trim() || '', value: value?.trim() || '' };
 });
-const copyright = ft.copyright || '2026 Yayasan Alhidayah · All Rights Reserved';
+const copyright = ft.copyright || '2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
 const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Alhidayah`;
 ---
 
@@ -33,7 +33,7 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
         <a class="brand" href={base || '#top'}>
           <picture>
             <source srcset="/logo-clear.webp" type="image/webp" />
-            <img class="logo-img" src="/logo-clear.png" alt="Logo Yayasan Alhidayah" width="36" height="36" loading="lazy" decoding="async" />
+            <img class="logo-img" src="/logo-clear.png" alt="Logo Yayasan Aksara Alhidayah Indonesia" width="36" height="36" loading="lazy" decoding="async" />
           </picture>
           <span class="brand-name">
             <span class="b1">Alhidayah</span>

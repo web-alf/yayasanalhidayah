@@ -5,8 +5,12 @@ interface Props {
   slides?: HeroSlide[];
 }
 const fallbackImages = [
-  { src: '/hero/hero-1.webp', alt: 'Kegiatan Yayasan Alhidayah 1', cap: '' },
-  { src: '/hero/hero-2.webp', alt: 'Kegiatan Yayasan Alhidayah 2', cap: '' },
+  { src: '/hero/hero-1.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 1', cap: '' },
+  { src: '/hero/hero-2.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 2', cap: '' },
+  { src: '/hero/hero-3.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 3', cap: '' },
+  { src: '/hero/hero-4.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 4', cap: '' },
+  { src: '/hero/hero-5.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 5', cap: '' },
+  { src: '/hero/hero-6.webp', alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia 6', cap: '' },
 ];
 const { slides } = Astro.props;
 const images = (slides && slides.length > 0)
@@ -35,7 +39,7 @@ const images = (slides && slides.length > 0)
       <div class="hero-overlay">
         <div class="hero-overlay-content">
           <div>
-            <div class="eyebrow hero-fade" style="--d:0">Yayasan Alhidayah · Bandung Barat</div>
+            <div class="eyebrow hero-fade" style="--d:0">Yayasan Aksara Alhidayah Indonesia · Bandung Barat</div>
             <h1 class="display hero-h1 hero-fade" style="margin-top: 16px; --d:1">
               Belajar tidak <em>selalu</em> nyaman, tapi selalu <em>bermakna.</em>
             </h1>
@@ -66,7 +70,7 @@ const images = (slides && slides.length > 0)
         <div class="lbl">Tepat Sasaran</div>
       </div>
       <div class="hero-meta-item hero-fade" style="--d:5">
-        <div class="num" data-counter="3"></div>
+        <div class="num" data-counter="5"></div>
         <div class="lbl">Program Aktif</div>
       </div>
     </div>

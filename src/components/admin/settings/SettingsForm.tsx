@@ -106,7 +106,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Isi (paragraf dipisah baris kosong)</Label>
-                <Textarea rows={6} value={about.body ?? ''} onChange={(e) => setAbout((p) => ({ ...p, body: e.target.value }))} placeholder="Yayasan Alhidayah berpusat di…" />
+                <Textarea rows={6} value={about.body ?? ''} onChange={(e) => setAbout((p) => ({ ...p, body: e.target.value }))} placeholder="Yayasan Aksara Alhidayah Indonesia berpusat di…" />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Visi</Label>
@@ -149,7 +149,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
             <CardContent className="space-y-3">
               <div className="space-y-1.5">
                 <Label className="text-xs">Deskripsi Brand</Label>
-                <Textarea rows={3} value={footer.brand_description ?? ''} onChange={(e) => setFooter((p) => ({ ...p, brand_description: e.target.value }))} placeholder="Yayasan Alhidayah adalah lembaga yang berfokus pada…" />
+                <Textarea rows={3} value={footer.brand_description ?? ''} onChange={(e) => setFooter((p) => ({ ...p, brand_description: e.target.value }))} placeholder="Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada…" />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Legalitas (satu per baris, format: Label | Nilai)</Label>
@@ -157,7 +157,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Copyright</Label>
-                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Alhidayah · All Rights Reserved" />
+                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved" />
               </div>
               <p className="text-xs text-muted-foreground">Alamat, WhatsApp, email diambil dari tab Kontak. Sosial media dari tab Sosial Media.</p>
             </CardContent>

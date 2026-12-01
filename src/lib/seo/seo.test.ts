@@ -30,7 +30,7 @@ describe('replacement variables', () => {
     expect(replaceVariables('%title% %sep% %sitename% %unknown%', {
       settings,
       title: 'Kafarat',
-    })).toBe('Kafarat — Yayasan Alhidayah');
+    })).toBe('Kafarat — Yayasan Aksara Alhidayah Indonesia');
   });
 
   test('truncates descriptions on a word boundary', () => {
@@ -63,7 +63,7 @@ describe('resolved head', () => {
       title: 'Panduan Kafarat',
       description: 'Ringkasan.',
     }, settings);
-    expect(seo.title).toBe('Panduan Kafarat — Yayasan Alhidayah');
+    expect(seo.title).toBe('Panduan Kafarat — Yayasan Aksara Alhidayah Indonesia');
     expect(seo.canonical).toBe('https://yayasanalhidayah.com/artikel/kafarat');
     expect(seo.ogType).toBe('article');
   });
@@ -83,9 +83,9 @@ describe('resolved head', () => {
 describe('Image SEO', () => {
   test('fills only missing image attributes', () => {
     const html = applyImageSeo('<p><img src="a.jpg"><img src="b.jpg" alt="Ditulis"></p>', settings, { title: 'Kafarat' });
-    expect(html).toContain('<img title="Kafarat" alt="Kafarat — Yayasan Alhidayah" src="a.jpg">');
+    expect(html).toContain('<img title="Kafarat" alt="Kafarat — Yayasan Aksara Alhidayah Indonesia" src="a.jpg">');
     expect(html).toContain('<img title="Kafarat" src="b.jpg" alt="Ditulis">');
-    expect(html).not.toContain('alt="Kafarat — Yayasan Alhidayah" src="b.jpg"');
+    expect(html).not.toContain('alt="Kafarat — Yayasan Aksara Alhidayah Indonesia" src="b.jpg"');
   });
 
   test('alt and title automation can be toggled independently', () => {

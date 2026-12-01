@@ -133,15 +133,15 @@ export interface SeoSettings {
 
 export const SEO_DEFAULTS: SeoSettings = {
   site_url: 'https://yayasanalhidayah.com',
-  site_name: 'Yayasan Alhidayah',
+  site_name: 'Yayasan Aksara Alhidayah Indonesia',
   site_description: 'Lembaga sosial & keagamaan dari Bandung Barat.',
   site_locale: 'id_ID',
 
   title_separator: '—',
   capitalize_titles: false,
-  homepage_title: 'Yayasan Alhidayah — Amanah, Tepat Sasaran, Sesuai Syariat',
+  homepage_title: 'Yayasan Aksara Alhidayah Indonesia — Amanah, Tepat Sasaran, Sesuai Syariat',
   homepage_description:
-    'Yayasan Alhidayah — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Quran, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan penggiat dakwah.',
+    'Yayasan Aksara Alhidayah Indonesia — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Quran, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan penggiat dakwah.',
   article_title_template: '%title% %sep% %sitename%',
   article_description_template: '%excerpt%',
   page_title_template: '%title% %sep% %sitename%',
@@ -155,7 +155,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   noindex_paginated: false,
 
   default_og_image: '',
-  og_image_alt: 'Kegiatan Yayasan Alhidayah — Wakaf & Kafarat',
+  og_image_alt: 'Kegiatan Yayasan Aksara Alhidayah Indonesia — Wakaf & Kafarat',
   twitter_handle: '',
   twitter_card_type: 'summary_large_image',
   facebook_app_id: '',
@@ -175,9 +175,9 @@ export const SEO_DEFAULTS: SeoSettings = {
   gtm_id: '',
 
   org_type: 'NGO',
-  org_name: 'Yayasan Alhidayah',
+  org_name: 'Yayasan Aksara Alhidayah Indonesia',
   org_alternate_name: 'Alhidayah Foundation',
-  org_legal_name: 'Yayasan Alhidayah',
+  org_legal_name: 'Yayasan Aksara Alhidayah Indonesia',
   org_logo: 'https://yayasanalhidayah.com/logo-clear.png',
   org_url: 'https://yayasanalhidayah.com',
   org_email: '',

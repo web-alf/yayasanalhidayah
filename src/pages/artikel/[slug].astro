@@ -56,7 +56,7 @@ function formatDate(iso: string | null): string {
   return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 }
 
-const authorName = article.author_name || 'Yayasan Alhidayah';
+const authorName = article.author_name || 'Yayasan Aksara Alhidayah Indonesia';
 const categoryName = (article as any).category?.name;
 const tags = ((article as any).article_tags ?? []).map((at: any) => at.tag);
 const tagNames = tags.filter(Boolean).map((t: any) => t.name as string);
