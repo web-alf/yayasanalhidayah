@@ -178,7 +178,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_name: 'Yayasan Aksara Alhidayah Indonesia',
   org_alternate_name: 'Alhidayah Foundation',
   org_legal_name: 'Yayasan Aksara Alhidayah Indonesia',
-  org_logo: 'https://yayasanalhidayah.com/logo-clear.png',
+  org_logo: 'https://yayasanalhidayah.com/logo/logo-aksara-alhidayah.png',
   org_url: 'https://yayasanalhidayah.com',
   org_email: '',
   org_phone: '+62-851-7700-7772',

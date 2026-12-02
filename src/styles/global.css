@@ -287,6 +287,14 @@ section { position: relative; }
   object-fit: contain;
   flex-shrink: 0;
 }
+.brand .logo-img.logo-wide {
+  width: auto; height: 44px;
+  border-radius: 0;
+}
+[data-theme="dark"] .brand .logo-img.logo-wide {
+  background: #fff; padding: 4px 8px; border-radius: 8px; box-sizing: content-box;
+}
+.foot-brand .brand .logo-img.logo-wide { height: 56px; }
 .brand-name { display: flex; flex-direction: column; line-height: 1; }
 .brand-name .b1 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
 .brand-name .b2 {
@@ -411,6 +419,8 @@ section { position: relative; }
   .brand-name .b1 { font-size: 15px; }
   .brand-name .b2 { font-size: 8px; }
   .brand .logo-img { width: 30px; height: 30px; }
+  .brand .logo-img.logo-wide { width: auto; height: 36px; }
+  .foot-brand .brand .logo-img.logo-wide { height: 44px; }
   .brand { gap: 8px; }
 }
 
