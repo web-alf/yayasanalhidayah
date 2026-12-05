@@ -1,12 +1,15 @@
 ---
 interface Props {
   base?: string;
+  /** Halaman dibuka dengan hero biru penuh di bawah navbar: navbar dibuat terang sampai di-scroll. */
+  onDeep?: boolean;
 }
-const { base = '' } = Astro.props;
+const { base = '', onDeep = false } = Astro.props;
+import { navPrograms } from '../data/nav-programs';
 const home = base || '#top';
 ---
 
-<header class="nav" id="main-nav">
+<header class={`nav${onDeep ? ' nav--on-deep' : ''}`} id="main-nav">
   <div class="container">
     <div class="nav-inner">
       <a class="brand" href={home}>
@@ -38,9 +41,19 @@ const home = base || '#top';
     </div>
   </div>
   <nav class="nav-links" id="nav-links">
-    <a href={`${base}#tentang`}>Tentang</a>
-    <a href={`${base}#mengapa`}>Mengapa Kami</a>
-    <a href={`${base}#program`}>Program</a>
+    <a href="/tentang-kami">Tentang Kami</a>
+    <div class="nav-dd">
+      <a class="nav-dd-toggle" href={`${base}#program`} aria-haspopup="true">
+        Program
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="nav-dd-menu">
+        {navPrograms.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>
+        ))}
+        <a class="nav-dd-all" href="/program">Lihat semua program</a>
+      </div>
+    </div>
     <a href={`${base}#testimoni`}>Testimoni</a>
     <a href={`${base}#artikel`}>Artikel</a>
     <a href={`${base}#kontak`}>Kontak</a>

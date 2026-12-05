@@ -4,7 +4,7 @@ import { getSettings } from '../lib/supabase/queries/marketing';
 const settings = await getSettings(Astro.locals.supabase);
 const contact = (settings.contact ?? {}) as Record<string, string>;
 const whatsapp = contact.whatsapp || '6285177007772';
-const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Alhidayah`;
+const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia`;
 ---
 
 <a class="fab-wa" href={waLink} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">

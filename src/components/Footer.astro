@@ -12,18 +12,18 @@ const social = (settings.social ?? {}) as Record<string, string>;
 const ft = (settings.footer ?? {}) as Record<string, string>;
 
 const whatsapp = contact.whatsapp || '6285177007772';
-const email = contact.email || 'yayasanaksaraalhidayahindonesi@gmail.com';
-const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat';
+const email = contact.email || 'admin@yayasanalhidayah.com';
+const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat, Jawa Barat 40565';
 const igUrl = social.instagram || 'https://www.instagram.com/@aksibaikalhidayah';
 const fbUrl = social.facebook || 'https://www.facebook.com/Yas%20Alhidayah';
 const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
-const legalitasRaw = ft.legalitas || 'Kemenkumham RI|0038197 AH.01.12 Tahun 2025\nNPWP|31.714.301.4-421.000';
+const legalitasRaw = ft.legalitas || 'Keputusan Menkumham RI|No. AHU-0000263.AH.01.05 Tahun 2026\nNIB|1226000131617\nNPWP|31.714.301.4421.000';
 const legalitas = legalitasRaw.split('\n').filter(Boolean).map(line => {
   const [label, value] = line.split('|');
   return { label: label?.trim() || '', value: value?.trim() || '' };
 });
 const copyright = ft.copyright || '2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
-const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Alhidayah`;
+const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia`;
 ---
 
 <footer class="foot" id="kontak">
@@ -62,6 +62,10 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
     </div>
     <div class="foot-bar">
       <div>&copy; {copyright}</div>
+      <nav class="foot-legal" aria-label="Halaman legal">
+        <a href="/privacy-police">Kebijakan Privasi</a>
+        <a href="/syarat-dan-ketentuan">Syarat &amp; Ketentuan</a>
+      </nav>
       <div class="foot-social">
         {igUrl && (
           <a href={igUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer">

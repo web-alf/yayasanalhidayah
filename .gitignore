@@ -55,3 +55,6 @@ supabase/.temp/
 # AI coding agent local state
 .claude/
 .zcode/
+
+# Screenshot testimoni asli (berisi data donatur) - jangan dipublikasikan
+_asli-testimoni/

@@ -153,7 +153,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Legalitas (satu per baris, format: Label | Nilai)</Label>
-                <Textarea rows={3} value={footer.legalitas ?? ''} onChange={(e) => setFooter((p) => ({ ...p, legalitas: e.target.value }))} placeholder={"Kemenkumham RI|0038197 AH.01.12 Tahun 2025\nNPWP|31.714.301.4-421.000"} />
+                <Textarea rows={3} value={footer.legalitas ?? ''} onChange={(e) => setFooter((p) => ({ ...p, legalitas: e.target.value }))} placeholder={"Keputusan Menkumham RI|No. AHU-0000263.AH.01.05 Tahun 2026\nNIB|1226000131617\nNPWP|31.714.301.4421.000"} />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Copyright</Label>

@@ -1,0 +1,35 @@
+---
+import KegiatanGallery from './KegiatanGallery.astro';
+---
+
+<section class="section-pad doc" id="dokumentasi">
+  <div class="container">
+    <div class="doc-head">
+      <div data-reveal>
+        <div class="eyebrow"><span class="section-num">03 / Dokumentasi</span></div>
+        <h2 class="display">
+          Jejak amanah yang <em>sampai</em> kepada penerimanya.
+        </h2>
+      </div>
+      <p class="lede" data-reveal>
+        Dokumentasi penyaluran dari setiap kegiatan, kami tampilkan sebagai bentuk keterbukaan atas amanah yang Anda titipkan.
+      </p>
+    </div>
+    <KegiatanGallery />
+  </div>
+</section>
+
+<style>
+  .doc-head {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 8px;
+  }
+  .doc-head .display { font-size: clamp(30px, 4.2vw, 52px); margin: 16px 0 0; }
+  .doc-head .lede { margin: 0; }
+  @media (max-width: 880px) {
+    .doc-head { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

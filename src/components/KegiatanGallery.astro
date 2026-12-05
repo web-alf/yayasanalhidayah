@@ -1,0 +1,155 @@
+---
+// Galeri dokumentasi kegiatan: tab per kegiatan + slide landscape 16:9.
+// Data: src/data/kegiatan.ts. Dipakai di beranda dan /tentang-kami.
+import { kegiatanList, kegiatanImages } from '../data/kegiatan';
+const kegiatanTabs = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k) }));
+---
+
+<div class="ab-gallery">
+  <div class="category-filter ab-tabs" role="tablist" aria-label="Dokumentasi per kegiatan">
+    {kegiatanTabs.map((k, i) => (
+      <button
+        class={`filter-chip ${i === 0 ? 'is-active' : ''}`}
+        role="tab"
+        id={`keg-tab-${k.key}`}
+        aria-controls={`keg-panel-${k.key}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-keg-tab={k.key}
+      >
+        {k.label}
+        <span class="count">{k.images.length}</span>
+      </button>
+    ))}
+  </div>
+
+  {kegiatanTabs.map((k, i) => (
+    <div
+      class="ab-panel"
+      role="tabpanel"
+      id={`keg-panel-${k.key}`}
+      aria-labelledby={`keg-tab-${k.key}`}
+      data-keg-panel={k.key}
+      hidden={i !== 0}
+    >
+      <div class="ab-carousel" role="group" aria-roledescription="carousel" aria-label={k.label}>
+        <div class="ab-track" tabindex="0">
+          {k.images.map((img, n) => (
+            <figure class="ab-slide" aria-roledescription="slide" aria-label={`${n + 1} dari ${k.images.length}`}>
+              <img src={img.src} alt={img.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async" width="1200" height="675" />
+            </figure>
+          ))}
+        </div>
+        {k.images.length > 1 && (
+          <>
+            <button class="ab-nav ab-nav--prev" type="button" aria-label="Foto sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="ab-nav ab-nav--next" type="button" aria-label="Foto berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <span class="ab-count" aria-hidden="true"><b data-ab-cur>1</b> / {k.images.length}</span>
+          </>
+        )}
+      </div>
+      {k.images.length > 1 && (
+        <div class="ab-dots">
+          {k.images.map((_, n) => (
+            <button class={`ab-dot ${n === 0 ? 'is-active' : ''}`} type="button" aria-label={`Foto ${n + 1}`} data-ab-dot={n}></button>
+          ))}
+        </div>
+      )}
+    </div>
+  ))}
+</div>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('[data-keg-tab]');
+    var panels = document.querySelectorAll('[data-keg-panel]');
+    if (!tabs.length) return;
+
+    panels.forEach(function (panel) {
+      var track = panel.querySelector('.ab-track');
+      var prev = panel.querySelector('.ab-nav--prev');
+      var next = panel.querySelector('.ab-nav--next');
+      var dots = panel.querySelectorAll('[data-ab-dot]');
+      var cur = panel.querySelector('[data-ab-cur]');
+      if (!track || !prev) return;
+      function idx() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
+      function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+      function sync() {
+        var i = idx();
+        dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
+        if (cur) cur.textContent = String(i + 1);
+      }
+      prev.addEventListener('click', function () { go(Math.max(idx() - 1, 0)); });
+      next.addEventListener('click', function () { go(Math.min(idx() + 1, dots.length - 1)); });
+      dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(idx() - 1, 0)); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(idx() + 1, dots.length - 1)); }
+      });
+    });
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-keg-tab');
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          var show = p.getAttribute('data-keg-panel') === key;
+          p.hidden = !show;
+          if (show) { var tr = p.querySelector('.ab-track'); if (tr) tr.scrollLeft = 0; }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* Slide dokumentasi — landscape 16:9 */
+  .ab-tabs { margin-top: 28px; }
+  .ab-panel { max-width: 960px; margin: 24px auto 0; }
+  .ab-carousel { position: relative; }
+  .ab-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-alt);
+  }
+  .ab-track::-webkit-scrollbar { display: none; }
+  .ab-track:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .ab-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+  .ab-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .ab-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 12px; border: none; cursor: pointer;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.9); color: #1A2238;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: background 200ms var(--ease);
+  }
+  .ab-nav:hover { background: #fff; }
+  .ab-nav svg { width: 20px; height: 20px; }
+  .ab-nav--prev { left: 12px; }
+  .ab-nav--next { right: 12px; }
+  .ab-count {
+    position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px;
+    background: rgba(14, 21, 37, 0.7); color: #fff; font-size: 12px; letter-spacing: 0.04em;
+  }
+  .ab-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .ab-dot {
+    width: 10px; height: 10px; padding: 0; border-radius: 3px; border: none; cursor: pointer;
+    background: var(--line-strong); transition: all 200ms var(--ease);
+  }
+  .ab-dot.is-active { width: 28px; background: var(--brand); }
+
+  @media (max-width: 520px) {
+    .ab-nav { width: 38px; height: 38px; }
+    .ab-nav--prev { left: 8px; }
+    .ab-nav--next { right: 8px; }
+  }
+</style>
