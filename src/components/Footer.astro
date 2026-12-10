@@ -14,6 +14,8 @@ const ft = (settings.footer ?? {}) as Record<string, string>;
 const whatsapp = contact.whatsapp || '6285177007772';
 const email = contact.email || 'admin@yayasanalhidayah.com';
 const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat, Jawa Barat 40565';
+const addressLine = address.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).join(', ');
+const waDisplay =`0${whatsapp.replace(/^62/, '')}`;
 const igUrl = social.instagram || 'https://www.instagram.com/@aksibaikalhidayah';
 const fbUrl = social.facebook || 'https://www.facebook.com/Yas%20Alhidayah';
 const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
@@ -22,7 +24,7 @@ const legalitas = legalitasRaw.split('\n').filter(Boolean).map(line => {
   const [label, value] = line.split('|');
   return { label: label?.trim() || '', value: value?.trim() || '' };
 });
-const copyright = ft.copyright || '2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
+const copyright = ft.copyright || '2025 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
 const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia`;
 ---
 
@@ -37,6 +39,33 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
           </picture>
         </a>
         <p>{brandDesc}</p>
+        <div class="foot-social">
+          {igUrl && (
+            <a href={igUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            </a>
+          )}
+          {fbUrl && (
+            <a href={fbUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="foot-contact">
+        <h4>Kontak</h4>
+        <div>
+          <span class="label">Email</span>
+          <a href={`mailto:${email}`}>{email}</a>
+        </div>
+        <div>
+          <span class="label">WhatsApp</span>
+          <a href={waLink} target="_blank" rel="noopener noreferrer">{waDisplay}</a> <span class="foot-contact__note">(Admin Aksara Alhidayah Indonesia)</span>
+        </div>
+        <div>
+          <span class="label">Alamat</span>
+          <span>{addressLine}</span>
+        </div>
       </div>
       <div>
         <h4>Legalitas</h4>
@@ -46,19 +75,6 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
           ))}
         </ul>
       </div>
-      <div>
-        <h4>Alamat</h4>
-        <ul class="foot-list">
-          <li set:html={address.replace(/\n/g, '<br/>')} />
-        </ul>
-      </div>
-      <div>
-        <h4>Kontak</h4>
-        <ul class="foot-list">
-          <li><span class="label">WhatsApp</span><a href={waLink} target="_blank" rel="noopener noreferrer">+{whatsapp.replace(/^62/, '62 ').replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3')}</a></li>
-          <li><span class="label">Email</span><a href={`mailto:${email}`}>{email}</a></li>
-        </ul>
-      </div>
     </div>
     <div class="foot-bar">
       <div>&copy; {copyright}</div>
@@ -66,18 +82,6 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
         <a href="/privacy-police">Kebijakan Privasi</a>
         <a href="/syarat-dan-ketentuan">Syarat &amp; Ketentuan</a>
       </nav>
-      <div class="foot-social">
-        {igUrl && (
-          <a href={igUrl} aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-          </a>
-        )}
-        {fbUrl && (
-          <a href={fbUrl} aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-        )}
-      </div>
     </div>
   </div>
 </footer>

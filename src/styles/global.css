@@ -470,6 +470,10 @@ section { position: relative; }
   .nav-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
   .nav-actions .nav-donate { display: none; }
 }
+/* Kontak di menu hanya untuk mobile (di desktop sudah ada tombol Kontak di navbar) */
+@media (min-width: 881px) {
+  .nav-links .nav-mobile-only { display: none; }
+}
 @media (max-width: 480px) {
   .nav { padding: 10px 0; }
   .nav-inner { padding: 8px 12px 8px 14px; }
@@ -1253,9 +1257,9 @@ section { position: relative; }
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1.2fr 1fr;
   gap: 48px;
-  margin-bottom: 80px;
+  margin-bottom: 40px;
 }
 .foot-grid h4 {
   font-family: var(--font-mono);
@@ -1293,6 +1297,31 @@ section { position: relative; }
   margin-top: 8px;
 }
 
+/* Kontak: satu baris (email · WhatsApp · alamat) */
+.foot-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.foot-contact h4 { margin-bottom: 4px; }
+.foot-contact .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: block;
+  margin-bottom: 4px;
+}
+.foot-contact a { color: var(--ink); transition: color 200ms var(--ease); }
+.foot-contact a:hover { color: var(--brand); }
+[data-theme="dark"] .foot-contact a:hover { color: var(--brand-3); }
+.foot-contact__note { color: var(--ink-2); font-size: 13px; }
+.foot-brand .foot-social { margin-top: 20px; }
+
 .foot-bar {
   display: flex;
   justify-content: space-between;
@@ -1320,16 +1349,16 @@ section { position: relative; }
 .foot-social a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 @media (max-width: 1024px) {
-  .foot-grid { grid-template-columns: 1fr 1fr 1fr; gap: 36px; }
+  .foot-grid { gap: 36px; grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 880px) {
-  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
   .foot-bar { flex-direction: column; gap: 16px; }
 }
 @media (max-width: 480px) {
   .foot { padding-top: 48px; }
-  .foot-grid { grid-template-columns: 1fr; gap: 32px; margin-bottom: 48px; }
+  .foot-grid { gap: 32px; margin-bottom: 32px; }
   .foot-brand p { font-size: 13.5px; }
   .foot-list li { font-size: 13.5px; }
   .foot-bar { font-size: 9px; }
