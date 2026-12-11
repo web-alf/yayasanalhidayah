@@ -670,6 +670,7 @@ export type Database = {
           alt: string
           category: string
           created_at: string
+          cta_label: string
           days_left: number | null
           description: string
           donasi_url: string
@@ -693,6 +694,7 @@ export type Database = {
           alt?: string
           category: string
           created_at?: string
+          cta_label?: string
           days_left?: number | null
           description: string
           donasi_url: string
@@ -716,6 +718,7 @@ export type Database = {
           alt?: string
           category?: string
           created_at?: string
+          cta_label?: string
           days_left?: number | null
           description?: string
           donasi_url?: string

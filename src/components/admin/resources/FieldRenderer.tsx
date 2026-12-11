@@ -29,6 +29,7 @@ export function FieldRenderer({ field, value, onChange }: Props) {
         <div className="space-y-1.5">
           <Label className="text-xs">{field.label}</Label>
           <Input value={strVal} onChange={(e) => onChange(e.target.value)} placeholder={field.placeholder ?? field.label} />
+          {field.help && <p className="text-xs text-muted-foreground">{field.help}</p>}
         </div>
       );
     case 'textarea':

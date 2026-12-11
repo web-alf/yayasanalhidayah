@@ -14,6 +14,7 @@ export interface ProgramLike {
   alt: string;
   description: string;
   donasi_url: string;
+  cta_label?: string | null;
   raised_amount?: number | null;
   donatur_count?: number | null;
   target_amount?: number | null;
@@ -37,7 +38,8 @@ const pct = p.progress_pct ?? null;
 const isSynced = p.raised_amount !== undefined || p.donatur_count !== undefined;
 const hasDonations = (raised != null && raised > 0) || (donatur != null && donatur > 0);
 const hasStats = isSynced;
-const hasBar = hasDonations && target != null && target > 0 && pct != null;
+const ctaLabel = p.cta_label?.trim() || 'Titipkan amanah';
+const hasBar =hasDonations && target != null && target > 0 && pct != null;
 ---
 
 <article class="program-card" data-reveal data-category={category}>
@@ -68,7 +70,7 @@ const hasBar = hasDonations && target != null && target > 0 && pct != null;
     )}
 
     <a href={p.donasi_url} class="program-cta" target="_blank" rel="noopener noreferrer">
-      Titipkan amanah <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      {ctaLabel} <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
 </article>
