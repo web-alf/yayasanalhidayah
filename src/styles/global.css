@@ -979,6 +979,20 @@ section { position: relative; }
   .programs-grid { grid-template-columns: 1fr; gap: 20px; }
   .programs-grid .program-card:last-child { grid-column: auto; }
 }
+
+/* Homepage programs (up to 5): 3 per row on desktop; an incomplete last row is
+   centered instead of left-aligned (5 cards → 3 + 2 centered). */
+@media (min-width: 1025px) {
+  .programs-grid--home { grid-template-columns: repeat(6, 1fr); }
+  .programs-grid--home .program-card { grid-column: span 2; }
+  .programs-grid--home .program-card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .programs-grid--home .program-card:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* 2 per row; only an odd last card spans full width. */
+  .programs-grid--home .program-card:last-child { grid-column: auto; }
+  .programs-grid--home .program-card:nth-child(odd):last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 480px) {
   .programs-head h2 { font-size: clamp(28px, 7vw, 36px); }
   .program-body { padding: 20px 20px 24px; }

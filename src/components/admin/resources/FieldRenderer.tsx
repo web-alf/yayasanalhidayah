@@ -47,9 +47,12 @@ export function FieldRenderer({ field, value, onChange }: Props) {
       );
     case 'boolean':
       return (
-        <div className="flex items-center gap-2">
-          <Switch checked={Boolean(val)} onCheckedChange={(v) => onChange(v)} />
-          <Label className="text-xs">{field.label}</Label>
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <Switch checked={Boolean(val)} onCheckedChange={(v) => onChange(v)} />
+            <Label className="text-xs">{field.label}</Label>
+          </div>
+          {field.help && <p className="text-xs text-muted-foreground">{field.help}</p>}
         </div>
       );
     case 'select': {

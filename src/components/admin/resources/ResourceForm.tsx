@@ -23,7 +23,8 @@ export default function ResourceForm({ resourceSlug, initial }: Props) {
     if (initial) return { ...initial };
     const defaults: Record<string, unknown> = {};
     for (const f of def.fields) {
-      if (f.type === 'boolean') defaults[f.name] = true;
+      if (f.defaultValue !== undefined) defaults[f.name] = f.defaultValue;
+      else if (f.type === 'boolean') defaults[f.name] = true;
       else if (f.type === 'number') defaults[f.name] = 0;
       else defaults[f.name] = '';
     }

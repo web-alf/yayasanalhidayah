@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "deploy": "astro build && wrangler deploy",
     "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts",
     "smoke:seo": "bun scripts/verify-seo.mjs"
   },

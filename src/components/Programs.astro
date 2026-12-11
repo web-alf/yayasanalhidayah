@@ -24,7 +24,7 @@ const items = (programs && programs.length > 0) ? programs : fallbackPrograms.ma
         Setiap program di bawah ini bukan sekadar pilihan amal, tapi jawaban bagi mereka yang sedang menunggu bantuan hari ini.
       </p>
     </div>
-    <div class="programs-grid">
+    <div class="programs-grid programs-grid--home">
       {items.map((p) => <ProgramCard p={p} />)}
     </div>
     <div class="programs-foot" data-reveal>
