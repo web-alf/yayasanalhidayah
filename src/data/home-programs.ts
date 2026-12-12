@@ -1,0 +1,85 @@
+// Homepage "Program" section — hardcoded (not from the CMS / WP sync).
+// Images live in public/fav-program/ (2:1 banners). Edit this file to change
+// the homepage cards; the /program page still lists programs from Supabase.
+//
+// `body` blocks render in order: a string = paragraph, a string[] = bullet list.
+
+export interface HomeProgram {
+  tag: string;
+  title: string;
+  image: string;
+  alt: string;
+  body: (string | string[])[];
+  cta: string;
+  donasi_url: string;
+}
+
+export const homePrograms: HomeProgram[] = [
+  {
+    tag: 'Kafarat',
+    title: 'Pernah Melanggar Sumpah atau Melakukan Hubungan Suami Istri di Siang Hari Ramadan?',
+    image: '/fav-program/1.webp',
+    alt: 'Tunaikan kafarat, raih ampunan dan taubat',
+    body: [
+      'Ada pelanggaran tertentu yang memiliki ketentuan kafarat dalam Islam.',
+      'Jika pernah melanggar sumpah atas nama Allah atau melakukan hubungan suami istri pada siang hari Ramadan saat berpuasa dan memenuhi syarat yang mewajibkan kafarat, penting untuk memahami ketentuan penunaiannya.',
+      'Jangan sampai kewajiban yang seharusnya dipahami justru terabaikan karena kurangnya pengetahuan.',
+    ],
+    cta: 'Bayar Kafarat',
+    donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/raih-ampunan-dan-rahmat-dengan-bayar-kafarat',
+  },
+  {
+    tag: 'Fidyah',
+    title: 'Lunasi Hutang Puasamu, Dengan Bayar Fidyahmu!',
+    image: '/fav-program/2.webp',
+    alt: 'Tunaikan fidyah bersama Al-Hidayah',
+    body: [
+      'Fidyah adalah denda yang ditunaikan sebagai ganti puasa Ramadhan bagi mereka yang tidak mampu menjalankannya karena uzur tertentu, seperti lansia, orang sakit yang sulit sembuh, serta ibu hamil dan menyusui.',
+      'Lewat fidyah, kewajiban tetap tertunaikan dan manfaatnya mengalir kepada saudara kita yang membutuhkan.',
+    ],
+    cta: 'Bayar Fidyah',
+    donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/tunaikan-fidyah-bersama-alhidayah',
+  },
+  {
+    tag: "Wakaf Qur'an",
+    title: 'Siapkan Hadiah Terbaik Untuk Bekal Akhirat',
+    image: '/fav-program/3.jpg',
+    alt: "Wakaf Al-Qur'an untuk santri",
+    body: [
+      'Masih banyak santri yang harus:',
+      [
+        'Ngaji pakai mushaf yang lusuh dan sobek',
+        'Gantian karena mushafnya terbatas banget',
+        'Belum punya Al-Qur’an sendiri...',
+      ],
+      'Mereka butuh bantuan kita. Dan wakaf kamu bisa jadi jawaban.',
+    ],
+    cta: 'Ikut Berwakaf',
+    donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/siapkan-hadiah-terbaik-untuk-orangtua',
+  },
+  {
+    tag: 'Santunan Anak Yatim',
+    title: 'Ikhtiarkan Doa Terbaik untuk Anak, Hadirkan Kebahagiaan bagi Anak Yatim',
+    image: '/fav-program/4.webp',
+    alt: 'Ikhtiarkan doa terbaik untuk anak tercinta, berbagi untuk anak yatim',
+    body: [
+      'Rasulullah ﷺ bersabda: “Aku dan orang yang menanggung anak yatim (kedudukannya) di surga seperti ini.” (HR. Bukhari, no. 6005) Beliau mengisyaratkan jari telunjuk dan jari tengah serta merenggangkan sedikit keduanya.',
+      'Hadis ini mengingatkan kita tentang keutamaan menyantuni dan memperhatikan anak yatim. Mari ambil bagian dalam kebaikan ini melalui apa yang mampu kita berikan.',
+    ],
+    cta: 'Ikut Bersedekah',
+    donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/ikhtiarkan-doa-terbaik-hadirkan-kebahagiaan-bagi-anak-yatim',
+  },
+  {
+    tag: 'Sedekah Subuh',
+    title: 'Awali Pagi dengan Sedekah, Raih Keberkahan Sepanjang Hari',
+    image: '/fav-program/5.webp',
+    alt: 'Sedekah Subuh, awali pagi dengan sedekah',
+    body: [
+      'Subuh bukan hanya awal dari sebuah hari.',
+      'Di tengah kesibukan yang akan dimulai, kita memiliki kesempatan untuk mengawali hari dengan sebuah kebaikan.',
+      'Melalui Sedekah Subuh, kita belajar menyisihkan sebagian rezeki untuk berbagi dan menghadirkan manfaat bagi sesama.',
+    ],
+    cta: 'Ikut Bersedekah',
+    donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/awali-pagi-dengan-sedekah',
+  },
+];

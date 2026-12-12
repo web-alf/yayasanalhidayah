@@ -1,15 +1,9 @@
 ---
-import type { Program } from '../lib/supabase/queries/marketing';
-import ProgramCard from './ProgramCard.astro';
-
-interface Props {
-  programs?: Program[];
-}
-// Falls back to the static programs.ts only when no CMS data is passed (e.g. an
-// empty DB before seed). When index.astro passes live rows, those win.
-import { latestPrograms as fallbackPrograms, donasiUrl } from '../data/programs';
-const { programs } = Astro.props;
-const items = (programs && programs.length > 0) ? programs : fallbackPrograms.map((p) => ({ ...p, donasi_url: donasiUrl(p.slug) }));
+import HomeProgramCard from './HomeProgramCard.astro';
+// Homepage programs are hardcoded (curated copy + banners in public/fav-program).
+// Edit src/data/home-programs.ts to change them. The /program page still lists
+// every published program from Supabase.
+import { homePrograms } from '../data/home-programs';
 ---
 
 <section class="section-pad" id="program">
@@ -25,7 +19,7 @@ const items = (programs && programs.length > 0) ? programs : fallbackPrograms.ma
       </p>
     </div>
     <div class="programs-grid programs-grid--home">
-      {items.map((p) => <ProgramCard p={p} />)}
+      {homePrograms.map((p) => <HomeProgramCard p={p} />)}
     </div>
     <div class="programs-foot" data-reveal>
       <a href="/program" class="btn btn-ghost">

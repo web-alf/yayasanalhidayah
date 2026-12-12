@@ -1,0 +1,33 @@
+---
+import type { HomeProgram } from '../data/home-programs';
+
+// Homepage program card (hardcoded content from src/data/home-programs.ts).
+// Reuses the .program-card styles; differences: 2:1 banner image (the banners
+// carry text, so 4:3 would crop it), tag shown above the title instead of over
+// the image (it would cover the logo), multi-paragraph body, custom CTA label.
+interface Props {
+  p: HomeProgram;
+}
+const { p } = Astro.props;
+---
+
+<article class="program-card program-card--home" data-reveal>
+  <div class="program-img skeleton">
+    <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="1280" height="640" />
+  </div>
+  <div class="program-body">
+    <span class="program-eyebrow">{p.tag}</span>
+    <h3>{p.title}</h3>
+    <div class="program-desc">
+      {p.body.map((block) =>
+        Array.isArray(block)
+          ? <ul>{block.map((item) => <li>{item}</li>)}</ul>
+          : <p>{block}</p>
+      )}
+    </div>
+
+    <a href={p.donasi_url} class="program-cta" target="_blank" rel="noopener noreferrer">
+      {p.cta} <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</article>

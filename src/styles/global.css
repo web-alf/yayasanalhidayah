@@ -988,6 +988,61 @@ section { position: relative; }
   .programs-grid--home .program-card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
   .programs-grid--home .program-card:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
 }
+/* Hardcoded homepage cards (HomeProgramCard.astro): 2:1 banners carry text, so
+   don't crop them to 4:3; tag sits above the title; multi-paragraph body. */
+.program-card--home .program-img { aspect-ratio: 2 / 1; }
+.program-card--home:hover .program-img img { transform: none; }
+.program-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.program-card--home .program-body h3 { font-size: 24px; line-height: 1.15; }
+.program-desc { flex: 1; margin: 0 0 24px; }
+.program-desc p { margin: 0 0 10px; flex: none; }
+.program-desc p:last-child { margin-bottom: 0; }
+.program-desc ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* Box-style CTA (solid brand button, full card width) for homepage cards. */
+.program-card--home .program-cta {
+  align-self: stretch;
+  justify-content: center;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--brand);
+  color: #FFFFFF;
+  transition: background 240ms var(--ease), box-shadow 240ms var(--ease), gap 240ms var(--ease);
+}
+.program-card--home .program-cta:hover {
+  background: #164A82;
+  box-shadow: 0 12px 28px -10px rgba(30, 95, 163, 0.4);
+}
+.program-card--home .program-cta:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+[data-theme="dark"] .program-card--home .program-cta { color: #FFFFFF; background: var(--brand); }
+[data-theme="dark"] .program-card--home .program-cta:hover { background: #3F82CC; }
+
+@media (max-width: 480px) {
+  .program-card--home .program-body h3 { font-size: 20px; }
+  .program-desc ul { font-size: 14px; }
+}
+
 @media (min-width: 641px) and (max-width: 1024px) {
   /* 2 per row; only an odd last card spans full width. */
   .programs-grid--home .program-card:last-child { grid-column: auto; }
