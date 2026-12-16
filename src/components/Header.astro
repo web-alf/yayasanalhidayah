@@ -5,8 +5,8 @@ interface Props {
   onDeep?: boolean;
 }
 const { base = '', onDeep = false } = Astro.props;
-import { navPrograms } from '../data/nav-programs';
 const home = base || '#top';
+const waContact = `https://wa.me/6285177007772?text=${encodeURIComponent('Halo kak, saya tertarik untuk ikut kontribusi di Yayasan Alhidayah mohon dibantu')}`;
 ---
 
 <header class={`nav${onDeep ? ' nav--on-deep' : ''}`} id="main-nav">
@@ -27,7 +27,7 @@ const home = base || '#top';
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a class="btn btn-primary nav-donate" href="#kontak" style="padding: 12px 22px; font-size: 14px;">
+        <a class="btn btn-primary nav-donate" href={waContact} target="_blank" rel="noopener noreferrer" style="padding: 12px 22px; font-size: 14px;">
           Kontak <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
@@ -42,22 +42,11 @@ const home = base || '#top';
   </div>
   <nav class="nav-links" id="nav-links">
     <a href="/tentang-kami">Tentang Kami</a>
-    <div class="nav-dd">
-      <a class="nav-dd-toggle" href={`${base}#program`} aria-haspopup="true">
-        Program
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </a>
-      <div class="nav-dd-menu">
-        {navPrograms.map((p) => (
-          <a href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>
-        ))}
-        <a class="nav-dd-all" href="/program">Lihat semua program</a>
-      </div>
-    </div>
-    <a href={`${base}#testimoni`}>Testimoni</a>
-    <a href={`${base}#artikel`}>Artikel</a>
+    <a href="/program">Program</a>
+    <a href="/faq">FAQ</a>
+    <a href="/artikel">Artikel</a>
     <a href="/program">Donasi</a>
-    <a class="nav-mobile-only" href="#kontak">Kontak</a>
+    <a class="nav-mobile-only" href={waContact} target="_blank" rel="noopener noreferrer">Kontak</a>
   </nav>
   <div class="nav-backdrop" id="nav-backdrop"></div>
 </header>

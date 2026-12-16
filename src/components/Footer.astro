@@ -8,7 +8,6 @@ const { base = '' } = Astro.props;
 
 const settings = await getSettings(Astro.locals.supabase);
 const contact = (settings.contact ?? {}) as Record<string, string>;
-const social = (settings.social ?? {}) as Record<string, string>;
 const ft = (settings.footer ?? {}) as Record<string, string>;
 
 const whatsapp = contact.whatsapp || '6285177007772';
@@ -16,8 +15,10 @@ const email = contact.email || 'admin@yayasanalhidayah.com';
 const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat, Jawa Barat 40565';
 const addressLine = address.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).join(', ');
 const waDisplay =`0${whatsapp.replace(/^62/, '')}`;
-const igUrl = social.instagram || 'https://www.instagram.com/@aksibaikalhidayah';
-const fbUrl = social.facebook || 'https://www.facebook.com/Yas%20Alhidayah';
+// Social links are fixed (requested by the yayasan) — they override the admin
+// "social" setting, which held outdated URLs.
+const igUrl = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
+const fbUrl = 'https://www.facebook.com/share/1CZ5qoSV8g/';
 const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
 const legalitasRaw = ft.legalitas || 'Keputusan Menkumham RI|No. AHU-0000263.AH.01.05 Tahun 2026\nNIB|1226000131617\nNPWP|31.714.301.4421.000';
 const legalitas = legalitasRaw.split('\n').filter(Boolean).map(line => {

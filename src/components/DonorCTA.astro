@@ -9,8 +9,6 @@ const description = cta.description || 'Dengan menjadi <strong style="color: var
 const items = (cta.items || 'Kafarat dapat terus disalurkan kepada yang berhak.\nWakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan.').split('\n').filter(Boolean);
 const primaryText = cta.cta_primary_text || 'Donasi Sekarang';
 const primaryUrl = cta.cta_primary_url || '/program';
-const secondaryText = cta.cta_secondary_text || 'Hubungi Kami';
-const secondaryUrl = cta.cta_secondary_url || '#kontak';
 ---
 
 <section class="section-pad" id="donor">
@@ -24,9 +22,6 @@ const secondaryUrl = cta.cta_secondary_url || '#kontak';
           <div class="ctas" style="margin-top: 36px;">
             <a class="btn btn-primary" href={primaryUrl}>
               {primaryText} <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </a>
-            <a class="btn btn-ghost" href={secondaryUrl}>
-              {secondaryText}
             </a>
           </div>
         </div>

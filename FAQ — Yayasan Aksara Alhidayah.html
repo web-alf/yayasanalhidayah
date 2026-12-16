@@ -1,0 +1,897 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FAQ — Yayasan Aksara Alhidayah</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Halaman FAQ Yayasan Aksara Alhidayah Indonesia. Berisi pertanyaan dan jawaban seputar program kafarat, fidyah, wakaf Al-Quran, santunan yatim, cara donasi, dan legalitas yayasan. Didesain sesuai tampilan website resmi yayasanalhidayah.com.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+/* =============================================
+   DESIGN TOKENS
+   Layout: single-column editorial, accordion FAQ
+   Light-first: white #ffffff + blue #1E5FA3
+   ============================================= */
+:root {
+  --bg:          #ffffff;
+  --bg-section:  #f5f8fd;
+  --bg-card:     #ffffff;
+  --bg-hover:    #edf3fb;
+  --border:      rgba(30,95,163,0.12);
+  --border-soft: rgba(30,95,163,0.07);
+  --fg:          #0d2340;
+  --fg-muted:    rgba(13,35,64,0.58);
+  --fg-dim:      rgba(13,35,64,0.35);
+  --accent:      #1E5FA3;
+  --accent-mid:  #2d72bf;
+  --accent-soft: rgba(30,95,163,0.07);
+  --accent-line: rgba(30,95,163,0.22);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Fixed white background — tidak berubah meski OS dark mode */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ---- Header ---- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.5rem;
+}
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.logo-mark {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: 0.01em;
+}
+.logo-mark em { color: var(--accent); font-style: italic; }
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 2em;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--accent-line); color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Hero ---- */
+.hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 4rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-desc {
+  color: var(--fg-muted);
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---- Search ---- */
+.search-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 2rem;
+}
+.search-box { position: relative; }
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fg-dim);
+  pointer-events: none;
+  font-size: 14px;
+}
+#faq-search {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 0.85rem 1rem 0.85rem 2.8rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+#faq-search::placeholder { color: var(--fg-dim); }
+#faq-search:focus { border-color: var(--accent-line); }
+
+/* ---- Tabs ---- */
+.tabs-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs { display: flex; gap: 0.5rem; white-space: nowrap; }
+.tab {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 1rem;
+  border-radius: 2em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab:hover { border-color: var(--accent-line); color: var(--accent); }
+.tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Main content ---- */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+}
+
+/* ---- Section group ---- */
+.faq-section { margin-bottom: 3.5rem; }
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ---- Accordion item ---- */
+.faq-item { border-bottom: 1px solid var(--border); }
+
+.faq-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+.faq-btn:hover { color: var(--accent); }
+.faq-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--fg-dim);
+  transition: all 0.25s;
+  margin-top: 2px;
+}
+.faq-btn[aria-expanded="true"] .faq-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+.faq-answer-inner {
+  padding-bottom: 1.2rem;
+  color: var(--fg-muted);
+  font-size: 14px;
+  line-height: 1.75;
+  max-width: 640px;
+}
+.faq-answer-inner strong { color: var(--fg); font-weight: 600; }
+.faq-answer-inner a { color: var(--accent); text-decoration: none; }
+.faq-answer-inner a:hover { text-decoration: underline; }
+.faq-answer-inner ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.faq-answer-inner .highlight {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  margin-right: 0.3rem;
+}
+
+/* ---- Empty state ---- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+.empty-state strong { display: block; color: var(--fg-muted); margin-bottom: 0.4rem; }
+
+/* ---- CTA ---- */
+.cta-band {
+  border-top: 1px solid var(--border);
+  padding-block: 3rem;
+  text-align: center;
+}
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  color: var(--fg);
+}
+.cta-band h2 em { font-style: italic; color: var(--accent); }
+.cta-band p { color: var(--fg-muted); font-size: 14px; margin-bottom: 1.5rem; }
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1.8rem;
+  border-radius: 2em;
+  text-decoration: none;
+  transition: background 0.2s, opacity 0.2s;
+}
+.cta-btn:hover { background: var(--accent-mid); opacity: 1; }
+
+/* ---- Footer ---- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+.site-footer a { color: var(--fg-muted); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .hero { padding-block: 2.5rem 2rem; }
+  .hero h1 { font-size: 1.75rem; }
+  .faq-btn { font-size: 13.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer, .faq-icon { transition: none; }
+}
+</style>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <span class="logo-mark">Yayasan Aksara <em>Alhidayah</em></span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <p class="eyebrow">Pusat Bantuan · FAQ</p>
+  <h1>Pertanyaan yang <em>sering ditanyakan.</em></h1>
+  <p class="hero-desc">Kami kumpulkan jawaban atas pertanyaan seputar program kafarat, fidyah, wakaf, dan cara berdonasi agar bisa bergerak dengan keyakinan penuh.</p>
+</section>
+
+<!-- Search -->
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="faq-search" placeholder="Cari pertanyaan, misal: kafarat, cara donasi, penyaluran…" autocomplete="off">
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" data-cat="all">Semua</button>
+    <button class="tab" data-cat="umum">Umum</button>
+    <button class="tab" data-cat="kafarat">Kafarat</button>
+    <button class="tab" data-cat="fidyah">Fidyah</button>
+    <button class="tab" data-cat="wakaf">Wakaf Quran</button>
+    <button class="tab" data-cat="yatim">Santunan Yatim</button>
+    <button class="tab" data-cat="donasi">Cara Donasi</button>
+    <button class="tab" data-cat="transparansi">Transparansi</button>
+  </div>
+</div>
+
+<!-- FAQ Content -->
+<main class="main" id="faq-main">
+
+  <!-- Umum -->
+  <section class="faq-section" data-section="umum">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Tentang <em>Kami</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="umum" data-q="apa itu yayasan aksara alhidayah lembaga sosial keagamaan">
+      <button class="faq-btn" aria-expanded="false">
+        Apa itu Yayasan Aksara Alhidayah Indonesia?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Yayasan Aksara Alhidayah Indonesia adalah lembaga sosial dan keagamaan yang berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah, wakaf mushaf Al-Quran,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan penggiat dakwah. Setiap amanah yang dititipkan disalurkan langsung kepada penerima yang benar-benar membutuhkan.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="umum" data-q="apakah yayasan ini legal resmi berbadan hukum menkumham nib npwp">
+      <button class="faq-btn" aria-expanded="false">
+        Apakah Yayasan Aksara Alhidayah sudah legal dan berbadan hukum?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:
+          <ul>
+            <li>Keputusan Menkumham RI <strong>No. AHU-0000263.AH.01.05 Tahun 2026</strong></li>
+            <li>NIB: <strong>1226000131617</strong></li>
+            <li>NPWP: <strong>31.714.301.4421.000</strong></li>
+          </ul>
+          Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="umum" data-q="dimana lokasi yayasan kantor alamat bandung barat">
+      <button class="faq-btn" aria-expanded="false">
+        Di mana lokasi Yayasan Aksara Alhidayah?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Yayasan kami berlokasi di:<br><br>
+          <strong>Kampung Pamokolan RT 03/01, Desa Bunijaya, Kec. Gununghalu, Kabupaten Bandung Barat, Jawa Barat 40565.</strong><br><br>
+          Untuk kunjungan langsung, harap menghubungi kami terlebih dahulu melalui WhatsApp di <strong>085177007772</strong> agar dapat disambut dengan baik.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="umum" data-q="bagaimana cara menghubungi yayasan kontak whatsapp email instagram">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana cara menghubungi Yayasan Aksara Alhidayah?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Anda dapat menghubungi kami melalui:
+          <ul>
+            <li>📱 <strong>WhatsApp Admin:</strong> 085177007772</li>
+            <li>📧 <strong>Email:</strong> admin@yayasanalhidayah.com</li>
+            <li>📸 <strong>Instagram:</strong> @aksibaikalhidayah</li>
+          </ul>
+          Tim kami siap melayani pertanyaan Anda pada hari kerja, insya Allah.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kafarat -->
+  <section class="faq-section" data-section="kafarat">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Program <em>Kafarat</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="kafarat" data-q="apa itu kafarat pengertian definisi jenis sumpah jima ramadan">
+      <button class="faq-btn" aria-expanded="false">
+        Apa itu kafarat dan apa saja jenisnya?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kafarat adalah <strong>denda atau tebusan dalam Islam</strong> atas pelanggaran tertentu sebagai bentuk penebusan dosa dan tanda taubat. Program kafarat yang kami fasilitasi meliputi:
+          <ul>
+            <li><strong>Kafarat Sumpah</strong> — bagi yang melanggar sumpah atas nama Allah</li>
+            <li><strong>Kafarat Jima'</strong> — bagi yang melakukan hubungan suami istri saat berpuasa di siang hari Ramadan</li>
+          </ul>
+          Untuk pertanyaan mengenai jenis kafarat lainnya, silakan berkonsultasi dengan ulama atau dewan syariah.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="kafarat" data-q="berapa nominal biaya kafarat sumpah memberi makan orang miskin puasa">
+      <button class="faq-btn" aria-expanded="false">
+        Berapa nominal kafarat sumpah yang harus dibayarkan?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kafarat sumpah memiliki tiga pilihan yang dapat dipilih sesuai kemampuan:
+          <ul>
+            <li>Memberi makan <strong>10 orang miskin</strong>, atau</li>
+            <li>Memberi pakaian kepada <strong>10 orang miskin</strong>, atau</li>
+            <li>Memerdekakan seorang hamba sahaya (tidak berlaku di masa sekarang)</li>
+          </ul>
+          Jika tidak mampu ketiganya, berpuasa <strong>3 hari berturut-turut</strong>. Nominal rupiah mengikuti harga bahan pokok yang berlaku. Silakan cek halaman program donasi kami untuk nominal terkini.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="kafarat" data-q="bagaimana cara penyaluran kafarat kepada siapa fakir miskin">
+      <button class="faq-btn" aria-expanded="false">
+        Kepada siapa kafarat yang saya titipkan akan disalurkan?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kafarat Anda disalurkan langsung kepada <strong>fakir miskin yang memenuhi syarat penerima</strong>, sesuai ketentuan syariat Islam. Penyaluran dilakukan secara terverifikasi oleh tim kami di lapangan. Dokumentasi penyaluran akan kami bagikan kepada Anda sebagai bentuk amanah dan keterbukaan.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="kafarat" data-q="apakah kafarat saya diterima sah secara syariat fikih">
+      <button class="faq-btn" aria-expanded="false">
+        Apakah kafarat yang dibayarkan melalui yayasan sah secara syariat?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Penyaluran kafarat melalui lembaga amil yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fidyah -->
+  <section class="faq-section" data-section="fidyah">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Program <em>Fidyah</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="fidyah" data-q="apa itu fidyah siapa yang wajib membayar lansia sakit hamil menyusui">
+      <button class="faq-btn" aria-expanded="false">
+        Apa itu fidyah dan siapa yang wajib membayarnya?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Fidyah adalah <strong>denda pengganti puasa Ramadan</strong> bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun. Yang wajib membayar fidyah antara lain:
+          <ul>
+            <li>Lansia (orang tua renta) yang tidak mampu berpuasa</li>
+            <li>Orang sakit yang sulit atau tidak mungkin sembuh</li>
+            <li>Ibu hamil atau menyusui yang khawatir atas kondisi diri/bayi (menurut sebagian ulama)</li>
+          </ul>
+          Fidyah <strong>bukan pengganti qadha puasa</strong> bagi yang sakit sementara atau bepergian.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="fidyah" data-q="berapa nominal fidyah per hari puasa mud makanan pokok">
+      <button class="faq-btn" aria-expanded="false">
+        Berapa nominal fidyah yang harus dibayarkan per hari puasa?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Fidyah ditunaikan sebesar <strong>1 mud makanan pokok</strong> per hari puasa yang ditinggalkan. Nilainya setara dengan makanan yang dapat mengenyangkan satu orang miskin untuk satu hari. Nominal rupiah dapat berbeda tiap tahun mengikuti harga bahan pokok. Silakan kunjungi halaman program donasi kami untuk nominal fidyah yang berlaku saat ini.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="fidyah" data-q="fidyah hutang puasa belum dibayar bertahun tahun lama">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana jika saya punya hutang puasa bertahun-tahun yang belum ditunaikan fidyahnya?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Fidyah dapat ditunaikan sekaligus untuk seluruh hutang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini. Jangan tunda lagi — lebih cepat ditunaikan, lebih tenang hati Anda.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wakaf Quran -->
+  <section class="faq-section" data-section="wakaf">
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Wakaf <em>Al-Quran</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="wakaf" data-q="program wakaf quran mushaf alhidayah bagaimana cara kerja santri pesantren tpq">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana program Wakaf Mushaf Al-Quran Alhidayah bekerja?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Program Wakaf Mushaf Al-Quran kami menyalurkan mushaf kepada <strong>santri di pesantren, TPQ, dan masjid yang kekurangan mushaf</strong>, terutama di daerah pelosok. Alurnya sederhana:
+          <ul>
+            <li>Anda berdonasi sesuai nominal wakaf mushaf</li>
+            <li>Tim kami membeli dan mendistribusikan mushaf secara langsung</li>
+            <li>Dokumentasi penyaluran dibagikan sebagai laporan amanah</li>
+          </ul>
+          Setiap huruf Al-Quran yang dibaca dari mushaf wakaf Anda menjadi pahala jariyah yang terus mengalir, insya Allah.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="wakaf" data-q="untuk siapa mushaf wakaf quran disalurkan kemana pelosok">
+      <button class="faq-btn" aria-expanded="false">
+        Ke mana saja mushaf Al-Quran wakaf akan disalurkan?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Mushaf disalurkan kepada:
+          <ul>
+            <li>Santri pesantren yang kekurangan mushaf</li>
+            <li>TPQ dan majelis taklim di pelosok desa</li>
+            <li>Masjid dan musalla yang belum memiliki mushaf mencukupi</li>
+          </ul>
+          Prioritas penerima adalah lembaga dengan keterbatasan akses dan ekonomi. Setiap penyaluran didokumentasikan dan dapat Anda lihat di website serta media sosial kami.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="wakaf" data-q="boleh atas nama orang lain orang tua wakaf quran hadiah amal jariyah">
+      <button class="faq-btn" aria-expanded="false">
+        Bolehkah wakaf Al-Quran diniatkan atas nama orang tua atau orang yang sudah wafat?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Ya, boleh.</strong> Wakaf Al-Quran dapat diniatkan atas nama orang tua, saudara, atau orang yang sudah wafat sekalipun. Ini adalah salah satu bentuk amal jariyah terbaik yang pahalanya terus mengalir. Cukup tuliskan nama yang Anda niatkan saat berdonasi — insya Allah kami catat dan doakan bersama.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Santunan Yatim -->
+  <section class="faq-section" data-section="yatim">
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Santunan <em>Anak Yatim</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="yatim" data-q="santunan yatim untuk siapa kriteria penerima anak yatim">
+      <button class="faq-btn" aria-expanded="false">
+        Siapa saja yang menjadi penerima santunan anak yatim?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Santunan disalurkan kepada <strong>anak-anak yatim</strong> (yang telah kehilangan ayah sebelum baligh) yang berada dalam kondisi kurang mampu di wilayah sekitar Bandung Barat dan daerah jangkauan program kami. Verifikasi penerima dilakukan langsung oleh tim lapangan untuk memastikan bantuan tepat sasaran.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="yatim" data-q="bentuk santunan yatim apa saja uang sembako perlengkapan">
+      <button class="faq-btn" aria-expanded="false">
+        Dalam bentuk apa santunan anak yatim diberikan?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Santunan dapat berupa <strong>dana tunai, sembako, perlengkapan belajar,</strong> atau kebutuhan lain yang disesuaikan dengan kondisi penerima. Kami memastikan bantuan benar-benar menyentuh kebutuhan hari ini, bukan hanya seremonial.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donasi -->
+  <section class="faq-section" data-section="donasi">
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Cara <em>Berdonasi</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="donasi" data-q="bagaimana cara donasi bayar kafarat fidyah wakaf langkah proses">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana cara berdonasi atau membayar kafarat/fidyah melalui Alhidayah?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Caranya mudah:
+          <ul>
+            <li>Kunjungi halaman program di <strong>donasi.yayasanalhidayah.com</strong></li>
+            <li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Quran, dll.)</li>
+            <li>Masukkan nominal dan data Anda</li>
+            <li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li>
+            <li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li>
+          </ul>
+          Butuh panduan? Hubungi kami di WhatsApp <strong>085177007772</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="donasi" data-q="metode pembayaran apa saja tersedia transfer qris virtual account retail">
+      <button class="faq-btn" aria-expanded="false">
+        Metode pembayaran apa saja yang tersedia?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kami menerima pembayaran melalui berbagai metode yang aman dan mudah:
+          <ul>
+            <li><span class="highlight">QRIS</span> — scan & bayar dari semua e-wallet</li>
+            <li><span class="highlight">Virtual Account</span> — transfer via ATM atau mobile banking</li>
+            <li><span class="highlight">Retail Outlet</span> — Alfamart, Indomaret, dan lainnya</li>
+          </ul>
+          Semua transaksi diproses melalui <strong>Flip</strong> sebagai payment gateway yang terpercaya.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="donasi" data-q="apakah donasi saya aman terverifikasi konfirmasi bukti paid status">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana saya tahu donasi saya sudah diterima?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Setelah pembayaran selesai, status donasi Anda akan <strong>otomatis diperbarui ke "Paid"</strong> melalui sistem verifikasi mutasi bank kami. Anda juga akan menerima konfirmasi melalui WhatsApp. Jika dalam 1×24 jam belum ada konfirmasi, silakan hubungi admin kami.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="donasi" data-q="bisa donasi rutin bulanan tetap donatur">
+      <button class="faq-btn" aria-expanded="false">
+        Apakah saya bisa menjadi donatur tetap atau rutin?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Tentu saja.</strong> Dengan menjadi donatur tetap, Anda ikut menjaga agar program kebaikan ini berjalan berkelanjutan — kafarat tersalurkan tepat waktu, mushaf menjangkau lebih banyak santri. Silakan kunjungi halaman program kami atau hubungi admin untuk informasi lebih lanjut tentang skema donatur tetap.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparansi -->
+  <section class="faq-section" data-section="transparansi">
+    <div class="section-label">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Transparansi & <em>Kepercayaan</em></h2>
+    </div>
+
+    <div class="faq-item" data-cat="transparansi" data-q="bagaimana laporan penyaluran donasi transparansi dokumentasi bukti">
+      <button class="faq-btn" aria-expanded="false">
+        Bagaimana saya bisa memastikan donasi saya tersalurkan dengan benar?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kami berkomitmen pada <strong>transparansi penuh</strong>:
+          <ul>
+            <li>Dokumentasi foto dan video setiap kegiatan penyaluran dipublikasikan di website dan Instagram</li>
+            <li>Laporan penyaluran dikirimkan berkala kepada donatur</li>
+            <li>Anda dapat menghubungi kami kapan saja untuk meminta laporan spesifik</li>
+          </ul>
+          Prinsip kami: setiap amanah yang Anda titipkan wajib bisa dipertanggungjawabkan.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="transparansi" data-q="apakah data pribadi saya aman privasi donatur keamanan">
+      <button class="faq-btn" aria-expanded="false">
+        Apakah data pribadi saya aman?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). Kebijakan privasi lengkap tersedia di website kami.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="transparansi" data-q="apakah ada biaya administrasi potongan donasi fee">
+      <button class="faq-btn" aria-expanded="false">
+        Apakah ada biaya administrasi atau potongan dari donasi saya?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Kami berupaya agar donasi Anda tersalurkan semaksimal mungkin. Terdapat biaya transaksi kecil dari payment gateway (Flip) yang bersifat standar industri. Detail biaya dapat dilihat pada halaman donasi saat memilih metode pembayaran. Yayasan kami tidak mengambil keuntungan pribadi dari dana yang diamanahkan.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item" data-cat="transparansi" data-q="pertanyaan tidak ada di sini belum terjawab hubungi">
+      <button class="faq-btn" aria-expanded="false">
+        Pertanyaan saya tidak ada di sini. Ke mana saya harus bertanya?
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Silakan hubungi kami langsung melalui <strong>WhatsApp di 085177007772</strong> atau email ke <strong>admin@yayasanalhidayah.com</strong>. Tim kami dengan senang hati akan menjawab pertanyaan Anda, insya Allah. <em>Barakallahu fiikum.</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty state -->
+  <div id="empty-state" class="empty-state" hidden>
+    <strong>Tidak ada hasil ditemukan.</strong>
+    Coba kata kunci lain atau hubungi kami langsung.
+  </div>
+
+</main>
+
+<!-- CTA Band -->
+<section class="cta-band">
+  <h2>Masih ada pertanyaan? <em>Kami siap membantu.</em></h2>
+  <p>Hubungi tim kami atau langsung titipkan amanah Anda sekarang.</p>
+  <a class="cta-btn" href="https://wa.me/6285177007772?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia" target="_blank" rel="noopener">
+    Hubungi via WhatsApp
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>© 2026 Yayasan Aksara Alhidayah Indonesia ·
+    <a href="https://yayasanalhidayah.com/privacy-police" target="_blank" rel="noopener">Kebijakan Privasi</a> ·
+    <a href="https://yayasanalhidayah.com/syarat-dan-ketentuan" target="_blank" rel="noopener">Syarat & Ketentuan</a>
+  </p>
+</footer>
+
+<script>
+(function () {
+  /* Fixed light theme */
+  document.documentElement.setAttribute('data-theme', 'light');
+
+  /* ---- Accordion ---- */
+  document.querySelectorAll('.faq-btn').forEach(function(faqBtn) {
+    var answer = faqBtn.nextElementSibling;
+    answer.style.height = '0';
+    answer.style.overflow = 'hidden';
+    answer.style.transition = 'height 0.3s ease';
+
+    faqBtn.addEventListener('click', function() {
+      var isOpen = faqBtn.getAttribute('aria-expanded') === 'true';
+
+      // Close all others
+      document.querySelectorAll('.faq-btn[aria-expanded="true"]').forEach(function(b) {
+        if (b !== faqBtn) {
+          b.setAttribute('aria-expanded', 'false');
+          b.nextElementSibling.style.height = '0';
+        }
+      });
+
+      if (isOpen) {
+        faqBtn.setAttribute('aria-expanded', 'false');
+        answer.style.height = '0';
+      } else {
+        faqBtn.setAttribute('aria-expanded', 'true');
+        answer.style.height = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---- Tabs filter ---- */
+  document.querySelectorAll('.tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      filterItems();
+    });
+  });
+
+  /* ---- Search ---- */
+  document.getElementById('faq-search').addEventListener('input', filterItems);
+
+  function filterItems() {
+    var query = document.getElementById('faq-search').value.toLowerCase().trim();
+    var activeCat = (document.querySelector('.tab.active') || {}).dataset.cat || 'all';
+    var anyVisible = false;
+
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      var catMatch = activeCat === 'all' || item.dataset.cat === activeCat;
+      var qText = (item.dataset.q + ' ' +
+                   item.querySelector('.faq-btn').textContent + ' ' +
+                   (item.querySelector('.faq-answer-inner') ? item.querySelector('.faq-answer-inner').textContent : '')).toLowerCase();
+      var queryMatch = !query || qText.includes(query);
+
+      if (catMatch && queryMatch) {
+        item.hidden = false;
+        anyVisible = true;
+      } else {
+        item.hidden = true;
+        var b = item.querySelector('.faq-btn');
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.style.height = '0';
+      }
+    });
+
+    document.querySelectorAll('.faq-section').forEach(function(section) {
+      var hasVisible = Array.from(section.querySelectorAll('.faq-item')).some(function(i) { return !i.hidden; });
+      section.style.display = hasVisible ? '' : 'none';
+    });
+
+    document.getElementById('empty-state').hidden = anyVisible;
+  }
+})();
+</script>
+
+</body></html>
