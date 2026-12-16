@@ -67,10 +67,18 @@ const safeJsonLd = JSON.stringify(jsonLd)
 <meta property="og:url" content={seo.canonical} />
 <meta property="og:locale" content={seo.locale} />
 <meta property="og:site_name" content={seo.siteName} />
-{/* No og:image:width/height — the URL is CMS-overridable, so hardcoded
-    dimensions would lie for any custom image. Crawlers fetch and measure. */}
+{/* Dimensions/type only for the built-in default (/og-image.jpg, 1200x630):
+    the URL is CMS-overridable, so hardcoded sizes would lie for custom images.
+    Default is JPG because WhatsApp often drops WebP previews. */}
 <meta property="og:image" content={seo.ogImage} />
 {seo.ogImage.startsWith('https://') && <meta property="og:image:secure_url" content={seo.ogImage} />}
+{seo.ogImage.endsWith('/og-image.jpg') && (
+  <>
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
 <meta property="og:image:alt" content={seo.ogImageAlt} />
 {settings.facebook_app_id && <meta property="fb:app_id" content={settings.facebook_app_id} />}
 

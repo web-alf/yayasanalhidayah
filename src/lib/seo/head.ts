@@ -151,7 +151,7 @@ export function resolveSeo(
 
   // ── Social ───────────────────────────────────────────────────────────────
   const ogImage = absoluteUrl(
-    input.ogImage || override?.og_image || settings.default_og_image || '/hero/hero-1.webp',
+    input.ogImage || override?.og_image || settings.default_og_image || '/og-image.jpg',
     site,
   );
   const ogTitle = replaceVariables(input.ogTitle || override?.og_title || title, ctx);
