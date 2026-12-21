@@ -23,6 +23,12 @@
   "observability": {
     "enabled": true
   },
+  // Staging = Worker preview URL. `bun run deploy:preview` (from branch dev)
+  // uploads a version WITHOUT shifting production traffic and serves it at
+  // https://dev-yayasanalhidayah.<account-subdomain>.workers.dev. Same worker,
+  // same secrets, same Supabase as production. Middleware sends
+  // X-Robots-Tag: noindex on *.workers.dev so previews are never indexed.
+  "preview_urls": true,
   // No KV binding: auth uses Supabase cookies (not Astro Sessions), and the
   // null session driver in astro.config.mjs suppresses the adapter's SESSION KV
   // auto-provisioning (which otherwise fails deploy with code 10014).

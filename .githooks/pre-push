@@ -1,0 +1,9 @@
+#!/bin/sh
+# Tolak push ke main. main hanya berubah lewat PR dev→main di GitHub.
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "✖ Push langsung ke main tidak diizinkan. Push ke dev lalu buat PR dev→main."
+    exit 1
+  fi
+done
+exit 0

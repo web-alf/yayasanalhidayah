@@ -8,7 +8,12 @@ import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
 const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
 
 /** Security headers applied to admin HTML responses. */
-function applySecurityHeaders(response: Response, path: string): Response {
+function applySecurityHeaders(response: Response, path: string, host = ''): Response {
+  // Preview/staging (*.workers.dev, e.g. the "dev" preview alias) must never be
+  // indexed: it serves the same content as production.
+  if (host.endsWith('.workers.dev')) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (path.startsWith('/admin')) {
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     response.headers.set('Pragma', 'no-cache');
@@ -48,7 +53,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const { url: supaUrl, anonKey } = publicEnv(runtimeEnv);
   if (!supaUrl || !anonKey) {
     const response = await next();
-    return applySecurityHeaders(response, path);
+    return applySecurityHeaders(response, path, url.hostname);
   }
 
   const supabase = createSupabaseServer(cookies, runtimeEnv, request.headers.get('cookie'));
@@ -103,7 +108,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (!isSsr) {
     const response = await next();
     if (response.status === 404) await logMiss(supabase, url, request);
-    return applySecurityHeaders(response, path);
+    return applySecurityHeaders(response, path, url.hostname);
   }
 
   locals.supabase = supabase;
@@ -153,7 +158,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (isMarketing) {
     response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   }
-  return applySecurityHeaders(response, path);
+  return applySecurityHeaders(response, path, url.hostname);
 });
 
 async function logMiss(

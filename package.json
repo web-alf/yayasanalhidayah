@@ -4,11 +4,13 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "bun scripts/guard-branch.mjs main && astro build && wrangler deploy",
+    "deploy:preview": "bun scripts/guard-branch.mjs dev && astro build && wrangler versions upload --preview-alias dev --message \"preview dev\"",
     "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts",
     "smoke:seo": "bun scripts/verify-seo.mjs"
   },

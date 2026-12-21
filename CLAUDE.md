@@ -56,6 +56,14 @@
 
 ## Aturan kerja (tidak boleh dilanggar)
 
+### Branch & deploy (WAJIB)
+- **Tidak ada edit langsung di `main`.** Semua kerja di branch **`dev`**. `main` hanya berubah lewat **PR `dev`→`main`** di GitHub.
+- Git hook di `.githooks/` (aktif via `core.hooksPath`, di-set otomatis oleh `bun install` → script `prepare`) menolak commit dan push langsung ke `main`.
+- **Staging/preview**: dari `dev` → `bun run deploy:preview` → `wrangler versions upload --preview-alias dev`, URL `https://dev-yayasanalhidayah.<subdomain>.workers.dev`. Tidak menggeser traffic produksi.
+- **Produksi**: hanya dari `main` (setelah PR di-merge) → `bun run deploy`. `scripts/guard-branch.mjs` menolak deploy dari branch yang salah atau working tree yang kotor.
+- Preview memakai **Supabase produksi yang sama**: edit konten/admin di preview = edit data produksi. Uji perubahan kode/tampilan saja di preview, jangan uji coba data.
+- `*.workers.dev` dapat header `X-Robots-Tag: noindex` (di `middleware.ts`) supaya preview tidak terindeks.
+
 ### Keamanan & secret
 - **Service-role key HANYA** di `src/pages/api/**` (`createSupabaseAdmin(workerEnv())`).
 - `import.meta.env.PUBLIC_*` dibaca **saat build** → di `.env.production` (anon key aman, RLS-guarded).
@@ -110,7 +118,8 @@ supabase/migrations/                # numbered SQL, urut kronologis
 bun install
 bun run dev                # port 4321
 bun run build              # → dist/client + dist/server
-bunx wrangler deploy
+bun run deploy:preview      # dari dev → preview URL (staging)
+bun run deploy             # dari main saja → produksi
 bunx astro check           # typecheck
 bunx supabase gen types typescript --linked > src/lib/supabase/types.ts
 ```
