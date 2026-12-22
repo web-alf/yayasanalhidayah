@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import KegiatanGallery from '../components/KegiatanGallery.astro';
+import { LEGAL, LEGAL_ROWS, SK_FULL } from '../data/legal';
 
 const misi = [
   'Mendukung pendidikan santri penghafal Al-Qur\'an serta pembinaan adab dan karakter Islami.',
@@ -46,7 +47,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
     <!-- 2. Kredibilitas -->
     <div class="ab-trust">
       <div class="container ab-trust__row">
-        <div><strong>Berbadan Hukum</strong><small>Keputusan Menkumham No. AHU-0000263.AH.01.05 Tahun 2026</small></div>
+        <div><strong>Berbadan Hukum</strong><small>{LEGAL.sk.label} {SK_FULL}</small></div>
         <div><strong>539 Penerima Manfaat</strong></div>
         <div><strong>5 Program Berjalan</strong></div>
         <div><strong>Laporan Berkala</strong><small>Update informasi di channel WhatsApp resmi kami</small></div>
@@ -154,9 +155,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
           <div class="ab-card" data-reveal>
             <h3>Legalitas</h3>
             <ul class="ab-list ab-list--ul">
-              <li>Keputusan Menteri Hukum dan Hak Asasi Manusia Republik Indonesia: No. AHU-0000263.AH.01.05 Tahun 2026</li>
-              <li>NIB: 1226000131617</li>
-              <li>NPWP: 31.714.301.4421.000</li>
+              {LEGAL_ROWS.map((r) => <li>{r.label}: {r.value}</li>)}
             </ul>
           </div>
           <div class="ab-card" data-reveal>

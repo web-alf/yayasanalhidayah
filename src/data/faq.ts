@@ -19,6 +19,8 @@ export interface FaqSection {
   items: FaqItem[];
 }
 
+import { LEGAL_ROWS } from './legal';
+
 export const WA_NUMBER = '6285177007772';
 export const IG_URL = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
 
@@ -35,8 +37,8 @@ export const faqSections: FaqSection[] = [
       },
       {
         q: 'Apakah Yayasan Aksara Alhidayah sudah legal dan berbadan hukum?',
-        keywords: 'legal resmi berbadan hukum menkumham nib npwp',
-        answer: 'Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul><li>Keputusan Menkumham RI <strong>No. AHU-0000263.AH.01.05 Tahun 2026</strong></li><li>NIB: <strong>1226000131617</strong></li><li>NPWP: <strong>31.714.301.4421.000</strong></li></ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.',
+        keywords: 'legal resmi berbadan hukum sk kemenkumham ahu nib npwp bwi wakaf',
+        answer: `Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul>${LEGAL_ROWS.map((r) => `<li>${r.label}: <strong>${r.value}</strong></li>`).join('')}</ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.`,
       },
       {
         q: 'Di mana lokasi Yayasan Aksara Alhidayah?',

@@ -7,6 +7,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../supabase/types';
+import { LEGAL } from '../../data/legal';
 
 export type RobotsToken =
   | 'index' | 'noindex' | 'nofollow' | 'noarchive' | 'nosnippet' | 'noimageindex';
@@ -183,7 +184,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_email: '',
   org_phone: '+62-851-7700-7772',
   org_founding_date: '2025',
-  org_tax_id: '31.714.301.4-421.000',
+  org_tax_id: LEGAL.npwp,
   org_description:
     'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Quran, kafarat, dan bantuan sosial.',
   address_street: 'Kampung Pamokokolan RT 03/01, Desa Bunijaya',
