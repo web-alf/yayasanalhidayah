@@ -88,6 +88,5 @@ export const programs: Program[] = [
 ];
 
 // Homepage section 03 shows the 3 newest campaigns.
-export const latestPrograms = programs.slice(0, 5);
 
 export const categories = ['Kafarat', 'Fidyah', 'Kemanusiaan'] as const;
