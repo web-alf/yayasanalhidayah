@@ -187,7 +187,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_tax_id: LEGAL.npwp,
   org_description:
     'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Quran, kafarat, dan bantuan sosial.',
-  address_street: 'Kampung Pamokokolan RT 03/01, Desa Bunijaya',
+  address_street: 'Kampung Pamokolan RT 03/01, Desa Bunijaya',
   address_locality: 'Gununghalu',
   address_region: 'Kabupaten Bandung Barat',
   address_postal: '',

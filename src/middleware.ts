@@ -1,14 +1,17 @@
 import { defineMiddleware } from 'astro:middleware';
+import type { APIContext, MiddlewareNext } from 'astro';
 import { createSupabaseServer } from '@/lib/supabase/server';
 import { publicEnv } from '@/lib/supabase/env';
 import type { Role } from '@/lib/supabase/types';
 import { workerEnv } from '@/lib/supabase/runtime-env';
 import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
+import { SECURITY_HEADERS } from '@/lib/security-headers';
 
 const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
 
-/** Security headers applied to admin HTML responses. */
+/** Security headers for every Worker response; admin gets stricter overrides. */
 function applySecurityHeaders(response: Response, path: string, host = ''): Response {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
   // Preview/staging (*.workers.dev, e.g. the "dev" preview alias) must never be
   // indexed: it serves the same content as production.
   if (host.endsWith('.workers.dev')) {
@@ -17,8 +20,6 @@ function applySecurityHeaders(response: Response, path: string, host = ''): Resp
   if (path.startsWith('/admin')) {
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     response.headers.set('Pragma', 'no-cache');
-    response.headers.set('X-Frame-Options', 'DENY');
-    response.headers.set('X-Content-Type-Options', 'nosniff');
     response.headers.set('Referrer-Policy', 'no-referrer');
   }
   return response;
@@ -35,7 +36,13 @@ const SEO_ENDPOINTS = new Set([
   '/category-sitemap.xml', '/post_tag-sitemap.xml',
 ]);
 
+// Wraps every exit path (including redirects and 410s) with security headers.
 export const onRequest = defineMiddleware(async (context, next) => {
+  const response = await handleRequest(context, next);
+  return applySecurityHeaders(response, context.url.pathname, context.url.hostname);
+});
+
+async function handleRequest(context: APIContext, next: MiddlewareNext): Promise<Response> {
   const { cookies, locals, url, redirect, request } = context;
   const runtimeEnv = workerEnv();
 
@@ -52,8 +59,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const { url: supaUrl, anonKey } = publicEnv(runtimeEnv);
   if (!supaUrl || !anonKey) {
-    const response = await next();
-    return applySecurityHeaders(response, path, url.hostname);
+    return next();
   }
 
   const supabase = createSupabaseServer(cookies, runtimeEnv, request.headers.get('cookie'));
@@ -108,7 +114,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (!isSsr) {
     const response = await next();
     if (response.status === 404) await logMiss(supabase, url, request);
-    return applySecurityHeaders(response, path, url.hostname);
+    return response;
   }
 
   locals.supabase = supabase;
@@ -158,8 +164,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (isMarketing) {
     response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   }
-  return applySecurityHeaders(response, path, url.hostname);
-});
+  return response;
+}
 
 async function logMiss(
   supabase: ReturnType<typeof createSupabaseServer>,

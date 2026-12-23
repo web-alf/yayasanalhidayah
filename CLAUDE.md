@@ -72,7 +72,7 @@
 - Admin response: `Cache-Control: no-store` + `X-Frame-Options: DENY` (di `middleware.ts`).
 - Jangan pakai `error.message` Supabase mentah ke client — pakai pesan generic.
 - Password: min 8 char + 1 upper + 1 digit (`passwordStrengthError` di `src/lib/security.ts`).
-- CSP `public/_headers`: `form-action 'self'`, `base-uri 'self'`, `object-src 'none'`. No unsafe-inline.
+- Security header: SSR di `src/lib/security-headers.ts`, file statis di `public/_headers` (harus sama, dijaga test). **Tanpa CSP** (sengaja: memblokir pixel iklan dari GTM).
 
 ### Routing & render
 - Marketing = static; `/artikel/*` + `/admin/**` + `/api/**` = SSR (`export const prerender = false`).
@@ -98,7 +98,7 @@
 ```
 astro.config.mjs                    # output static, adapter v13, reactDomEdge, null session
 wrangler.jsonc                      # nodejs_compat_v2, vars, NO main/assets/KV
-public/_headers                     # CSP + security headers
+public/_headers                     # security headers file statis (tanpa CSP)
 src/middleware.ts                   # auth gate, security headers, ADMIN_ONLY_PREFIXES
 src/lib/supabase/runtime-env.ts     # workerEnv() — ganti locals.runtime.env (v13)
 src/lib/supabase/admin.ts           # createSupabaseAdmin (service role, api/** only)
