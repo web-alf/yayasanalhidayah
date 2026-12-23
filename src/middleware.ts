@@ -28,7 +28,7 @@ function applySecurityHeaders(response: Response, path: string, host = ''): Resp
 
 // Marketing routes served as SSR with a short edge cache so edits appear
 // within ~1 minute without a manual rebuild, while TTFB stays fast.
-const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/404'];
+const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
 
 // SEO endpoints that need locals.supabase (sitemaps, robots.txt, llms.txt).
 const SEO_ENDPOINTS = new Set([
@@ -60,7 +60,7 @@ async function handleRequest(context: APIContext, next: MiddlewareNext): Promise
   const isLogin = path === '/admin/login';
   const isApi = path.startsWith('/api/');
   // SSR scope: admin, api, blog, feeds, SEO endpoints, AND marketing.
-  const isMarketing = MARKETING_CACHE.includes(path);
+  const isMarketing = MARKETING_CACHE.includes(path.replace(/\/+$/, '') || '/');
   const isIndexNowKey = /^\/[a-f0-9]{8,128}\.txt$/i.test(path);
   const isPagedSitemap = /^\/post-sitemap\d+\.xml$/.test(path);
   const isSsr = needsAuth || isLogin || isApi || isMarketing || SEO_ENDPOINTS.has(path) || isIndexNowKey || isPagedSitemap

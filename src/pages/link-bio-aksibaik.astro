@@ -1,7 +1,7 @@
 ---
 // Link-in-bio "Aksi Baik Alhidayah" (dipakai di bio Instagram/TikTok/dll).
-// Statis: tidak butuh Supabase, rebuild kalau link berubah.
-export const prerender = true;
+// SSR (bukan prerender) supaya redirect http/www dan security header di middleware berlaku.
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 
 const WHATSAPP = '6285177007772';
