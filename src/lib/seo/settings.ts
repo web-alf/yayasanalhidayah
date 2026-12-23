@@ -162,7 +162,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   facebook_app_id: '',
   social_profiles: [
     'https://www.instagram.com/aksibaikalhidayah',
-    'https://www.facebook.com/Yas%20Alhidayah',
+    'https://www.facebook.com/aksibaikalhidayah/',
   ],
 
   gsc_verification: '',
