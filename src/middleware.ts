@@ -6,6 +6,7 @@ import type { Role } from '@/lib/supabase/types';
 import { workerEnv } from '@/lib/supabase/runtime-env';
 import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
 import { SECURITY_HEADERS } from '@/lib/security-headers';
+import { canonicalRedirect } from '@/lib/canonical-host';
 
 const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
 
@@ -38,7 +39,15 @@ const SEO_ENDPOINTS = new Set([
 
 // Wraps every exit path (including redirects and 410s) with security headers.
 export const onRequest = defineMiddleware(async (context, next) => {
-  const response = await handleRequest(context, next);
+  // http:// and www. → https://yayasanalhidayah.com in a single hop. 308 keeps the
+  // method and body of form/API posts, which a 301 would turn into a GET.
+  const canonical = canonicalRedirect(context.url.href);
+  const response = canonical
+    ? new Response(null, {
+        status: ['GET', 'HEAD'].includes(context.request.method) ? 301 : 308,
+        headers: { location: canonical },
+      })
+    : await handleRequest(context, next);
   return applySecurityHeaders(response, context.url.pathname, context.url.hostname);
 });
 
