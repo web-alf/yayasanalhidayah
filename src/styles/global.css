@@ -534,10 +534,22 @@ section { position: relative; }
   justify-content: flex-end;
 }
 .hero-overlay-content {
+  position: relative;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 48px;
   align-items: end;
+}
+/* Scrim tied to the text block (not the card), so it always covers the eyebrow
+   however tall the text gets. 0.8 keeps every hero text colour >= 4.5:1 even
+   over a pure white photo. */
+.hero-overlay-content::before {
+  content: '';
+  position: absolute;
+  inset: -80px -48px -48px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(6,10,20,0) 0, rgba(6,10,20,0.8) 76px);
+  pointer-events: none;
 }
 .hero-C .hero-h1 {
   font-size: clamp(40px, 5.6vw, 84px);
@@ -554,6 +566,19 @@ section { position: relative; }
 .hero-C .eyebrow { color: var(--ink-on-deep-2); margin-bottom: 20px; }
 .hero-C .hero-lede { color: var(--ink-on-deep-2); }
 .hero-C .ctas { justify-content: flex-start; margin-top: 24px; }
+/* Brand blue on gold is below 4.5:1; near-black keeps the CTA readable. */
+.hero-C .btn-primary { color: #060A14; }
+
+/* Desktop: lighter scrim so the photo stays visible. The lighter gold is what
+   lets it go this low while keeping hero text >= 4.5:1. */
+@media (min-width: 1025px) {
+  .hero-C .hero-bg::after { background: none; }
+  .hero-overlay-content::before {
+    inset: -120px -48px -48px;
+    background: linear-gradient(180deg, rgba(6,10,20,0) 0, rgba(6,10,20,0.75) 116px);
+  }
+  .hero-C .hero-h1 em { color: #E5C158; }
+}
 
 @media (max-width: 1024px) {
   .hero-C { min-height: 560px; }
@@ -575,7 +600,7 @@ section { position: relative; }
   .btn { padding: 12px 20px; font-size: 14px; gap: 8px; }
 }
 @media (max-width: 480px) {
-  .hero-C { min-height: 420px; }
+  .hero-C { min-height: 480px; }
   .hero-C .hero-overlay { bottom: 16px; left: 12px; right: 12px; }
   .hero-C .hero-h1 { font-size: clamp(24px, 6.5vw, 32px); }
   .hero-C .hero-lede { font-size: 14px; }
