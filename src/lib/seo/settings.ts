@@ -183,7 +183,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_url: 'https://yayasanalhidayah.com',
   org_email: '',
   org_phone: '+62-851-7700-7772',
-  org_founding_date: '2025',
+  org_founding_date: String(LEGAL.sk.year),
   org_tax_id: LEGAL.npwp,
   org_description:
     'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Quran, kafarat, dan bantuan sosial.',

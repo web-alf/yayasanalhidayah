@@ -42,4 +42,10 @@ describe('legal data', () => {
   test('JSON-LD taxID defaults to LEGAL.npwp', () => {
     expect(mergeSeoSettings(undefined).org_tax_id).toBe(LEGAL.npwp);
   });
+
+  test('founding year follows the SK, and 2025 appears nowhere in src', () => {
+    expect(mergeSeoSettings(undefined).org_founding_date).toBe(String(LEGAL.sk.year));
+    const offenders = files(SRC).filter((f) => /\b2025\b/.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
 });

@@ -175,7 +175,7 @@ export default function SeoForm({ initial }: Props) {
             <Field label="URL" type="url" value={s.org_url} onChange={(v) => set('org_url', v)} />
             <Field label="Email" type="email" value={s.org_email} onChange={(v) => set('org_email', v)} />
             <Field label="Telepon" value={s.org_phone} onChange={(v) => set('org_phone', v)} />
-            <Field label="Tanggal berdiri" value={s.org_founding_date} onChange={(v) => set('org_founding_date', v)} placeholder="2025" />
+            <Field label="Tanggal berdiri" value={s.org_founding_date} onChange={(v) => set('org_founding_date', v)} placeholder="2026" />
             <Field label="NPWP / Tax ID" value={s.org_tax_id} onChange={(v) => set('org_tax_id', v)} />
           </Section>
           <Section title="Alamat & wilayah" icon="map-pin">

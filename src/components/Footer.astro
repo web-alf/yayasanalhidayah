@@ -1,6 +1,6 @@
 ---
 import { getSettings } from '../lib/supabase/queries/marketing';
-import { LEGAL_ROWS } from '../data/legal';
+import { LEGAL, LEGAL_ROWS } from '../data/legal';
 
 interface Props {
   base?: string;
@@ -24,7 +24,7 @@ const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia ad
 // Legal data is fixed site-wide (src/data/legal.ts); the admin "legalitas"
 // footer setting is intentionally ignored so numbers can't drift.
 const legalitas = LEGAL_ROWS;
-const copyright = ft.copyright || '2025 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
+const copyright = ft.copyright || `${LEGAL.sk.year} Yayasan Aksara Alhidayah Indonesia · All Rights Reserved`;
 const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia`;
 ---
 
