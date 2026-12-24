@@ -11,9 +11,16 @@ const description = cta.description || 'Dengan menjadi <strong style="color: var
 const items = (cta.items || 'Wakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan.').split('\n').filter(Boolean);
 const primaryText = cta.cta_primary_text || 'Daftar Donatur Tetap';
 // Belum ada fitur donasi rutin, jadi pendaftaran donatur tetap dilayani admin lewat WhatsApp.
+const waUrl = (text: string) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
 const waText = "Assalamu'alaikum, saya ingin mendaftar sebagai Donatur Tetap Yayasan Aksara Alhidayah Indonesia. Mohon informasinya.";
-const primaryUrl = cta.cta_primary_url || `https://wa.me/${whatsapp}?text=${encodeURIComponent(waText)}`;
+const primaryUrl = cta.cta_primary_url || waUrl(waText);
 const newTab = /^https?:\/\//.test(primaryUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+
+// Kontak yang sama dengan footer (Admin → Pengaturan → Kontak).
+const kontakLinks = [
+  { label: 'Minta laporan kegiatan', text: "Assalamu'alaikum, saya ingin meminta laporan kegiatan Yayasan Aksara Alhidayah Indonesia." },
+  { label: 'Bahas kerja sama', text: "Assalamu'alaikum, saya ingin membahas kerja sama dengan Yayasan Aksara Alhidayah Indonesia." },
+];
 ---
 
 <section class="section-pad" id="donor">
@@ -28,6 +35,11 @@ const newTab = /^https?:\/\//.test(primaryUrl) ? { target: '_blank', rel: 'noope
             <a class="btn btn-primary" href={primaryUrl} {...newTab}>
               {primaryText} <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
+          </div>
+          <div class="ctas" style="margin-top: 12px;">
+            {kontakLinks.map((k) => (
+              <a class="btn btn-ghost" href={waUrl(k.text)} target="_blank" rel="noopener noreferrer">{k.label}</a>
+            ))}
           </div>
         </div>
         <ul class="donor-list">
