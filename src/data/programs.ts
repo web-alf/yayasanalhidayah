@@ -16,7 +16,7 @@ export const programs: Program[] = [
   {
     title: 'Kewajiban Itu Tidak Hilang Meski Sudah Lama Berlalu',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'kewajiban-itu-tidak-hilang-meski-sudah-lama-berlalu',
     image: '/program/program-kafarat-kewajiban.webp',
     alt: 'Kewajiban Kafarat yang Tidak Hilang',
@@ -34,7 +34,7 @@ export const programs: Program[] = [
   {
     title: 'Lunasi Hutang Puasamu, Bayar Fidyahmu!',
     category: 'Fidyah',
-    tag: 'Tebusan',
+    tag: 'Fidyah',
     slug: 'tunaikan-fidyah-bersama-alhidayah',
     image: '/program/program-fidyah.webp',
     alt: 'Lunasi Hutang Puasamu, Bayar Fidyahmu!',
@@ -43,7 +43,7 @@ export const programs: Program[] = [
   {
     title: 'Allah Tidak Menutup Pintu Ampunan, Bahkan untuk Kesalahan yang Berat Sekalipun',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'allah-tidak-menutup-ampunan',
     image: '/program/program-kafarat-ampunan.webp',
     alt: 'Allah Tidak Menutup Pintu Ampunan',
@@ -52,7 +52,7 @@ export const programs: Program[] = [
   {
     title: 'Raih Ampunan & Rahmat dengan Bayar Kafarat',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'raih-ampunan-dan-rahmat-dengan-bayar-kafarat',
     image: '/program/program-kafarat-rahmat.webp',
     alt: 'Raih Ampunan dan Rahmat dengan Bayar Kafarat',
@@ -61,7 +61,7 @@ export const programs: Program[] = [
   {
     title: 'Jangan Biarkan Kafarat Sumpahmu Menggantung Hingga Hari Kiamat',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'jangan-biarkan-kafarat-sumpahmu-menggantung-hingga-hari-kiamat',
     image: '/program/program-kafarat-sumpah.webp',
     alt: 'Jangan Biarkan Kafarat Sumpahmu Menggantung',
@@ -70,7 +70,7 @@ export const programs: Program[] = [
   {
     title: 'Tebus Sumpah yang Pernah Kamu Ucap',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'tebus-sumpah-yang-pernah-kamu-ucap',
     image: '/program/program-kafarat-tebus.webp',
     alt: 'Tebus Sumpah yang Pernah Kamu Ucap',
@@ -79,7 +79,7 @@ export const programs: Program[] = [
   {
     title: 'Sempurnakan Taubatmu, Tunaikan Kafarat',
     category: 'Kafarat',
-    tag: 'Tebusan',
+    tag: 'Kafarat',
     slug: 'sempurnakan-taubatmu-tunaikan-kafarat',
     image: '/program/program-kafarat.webp',
     alt: 'Sempurnakan Taubatmu, Tunaikan Kafarat',

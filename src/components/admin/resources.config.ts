@@ -42,8 +42,8 @@ export const RESOURCES: Record<string, ResourceDef> = {
     orderable: true, searchColumns: ['title', 'slug'],
     fields: [
       { name: 'title', label: 'Judul', type: 'text', required: true, listVisible: true },
-      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }] },
-      { name: 'tag', label: 'Tag', type: 'text', listVisible: true },
+      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }], help: 'Kemanusiaan = otomatis: program induk di /program (mis. Wakaf Qur\'an, Santunan Anak Yatim) ditentukan dari judul dan slug.' },
+      { name: 'tag', label: 'Tag', type: 'text', listVisible: true, help: 'Tidak tampil di situs. Label kartu di /program mengikuti program induk.' },
       { name: 'slug', label: 'Slug', type: 'text', required: true },
       { name: 'image', label: 'Gambar', type: 'image', required: true, bucket: 'media', listVisible: true },
       { name: 'alt', label: 'Alt Text', type: 'text' },

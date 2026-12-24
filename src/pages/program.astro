@@ -7,14 +7,22 @@ import ProgramCard from '../components/ProgramCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
+import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
 
 // SSR: list all published CMS campaigns; fall back to the static programs.ts
 // when the DB is empty / unreachable.
 const dbPrograms = await getPrograms(Astro.locals.supabase);
-const programs = dbPrograms.length > 0
+const rows = dbPrograms.length > 0
   ? dbPrograms
   : fallbackPrograms.map((p) => ({ ...p, donasi_url: donasiUrl(p.slug) }));
-const categories = ['Kafarat', 'Fidyah', 'Kemanusiaan'] as const;
+// Filter and card label both come from the parent program (data/program-induk.ts).
+const programs = rows.map((p) => {
+  const induk = programInduk(p);
+  return { ...p, category: induk, tag: induk };
+});
+const categories = PROGRAM_INDUK
+  .map((name) => ({ name, count: programs.filter((p) => p.category === name).length }))
+  .filter((c) => c.count > 0);
 
 // No aggregate "Terkumpul / Donatur" total here on purpose: summing the rows mixes
 // different sync dates and closed campaigns, so the sum has no single period. Put
@@ -24,7 +32,7 @@ const categories = ['Kafarat', 'Fidyah', 'Kemanusiaan'] as const;
 {/* Bare title — the SEO admin's page title template appends the site name. */}
 <Base
   title="Program Donasi"
-  description="Daftar lengkap program donasi Yayasan Aksara Alhidayah Indonesia: Kafarat, Fidyah, dan program kemanusiaan. Titipkan amanah Anda hari ini."
+  description="Daftar lengkap program donasi Yayasan Aksara Alhidayah Indonesia: kafarat, fidyah, wakaf Al-Qur'an, santunan anak yatim, dan sedekah subuh. Titipkan amanah Anda hari ini."
   breadcrumbs={[{ name: 'Beranda', url: '/' }, { name: 'Program Donasi', url: '/program' }]}
 >
   <Header base="/" />
@@ -56,9 +64,9 @@ const categories = ['Kafarat', 'Fidyah', 'Kemanusiaan'] as const;
             <span class="count">{programs.length}</span>
           </button>
           {categories.map((c) => (
-            <button class="filter-chip" role="tab" aria-selected="false" data-filter={c}>
-              {c}
-              <span class="count">{programs.filter((p) => p.category === c).length}</span>
+            <button class="filter-chip" role="tab" aria-selected="false" data-filter={c.name}>
+              {c.name}
+              <span class="count">{c.count}</span>
             </button>
           ))}
         </div>

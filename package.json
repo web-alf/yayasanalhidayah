@@ -11,7 +11,7 @@
     "check": "astro check",
     "deploy": "bun scripts/guard-branch.mjs main && bun run test:seo && astro build && wrangler deploy",
     "deploy:preview": "bun scripts/guard-branch.mjs dev && bun run test:seo && astro build && wrangler versions upload --preview-alias dev --message \"preview dev\"",
-    "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts src/data/legal.test.ts src/lib/security-headers.test.ts src/lib/canonical-host.test.ts src/lib/format.test.ts src/lib/seo/llms.test.ts src/lib/seo/page-seo.test.ts src/data/kegiatan.test.ts",
+    "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts src/data/legal.test.ts src/lib/security-headers.test.ts src/lib/canonical-host.test.ts src/lib/format.test.ts src/lib/seo/llms.test.ts src/lib/seo/page-seo.test.ts src/data/kegiatan.test.ts src/data/program-induk.test.ts",
     "smoke:seo": "bun scripts/verify-seo.mjs"
   },
   "dependencies": {
