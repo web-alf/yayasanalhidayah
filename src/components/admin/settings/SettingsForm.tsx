@@ -157,7 +157,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Copyright</Label>
-                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved" />
+                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Aksara Alhidayah Indonesia · Hak cipta dilindungi" />
               </div>
               <p className="text-xs text-muted-foreground">Alamat, WhatsApp, email diambil dari tab Kontak. Sosial media dari tab Sosial Media.</p>
             </CardContent>

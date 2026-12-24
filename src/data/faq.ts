@@ -157,8 +157,8 @@ export const faqSections: FaqSection[] = [
       },
       {
         q: 'Bagaimana saya tahu donasi saya sudah diterima?',
-        keywords: 'aman terverifikasi konfirmasi bukti paid status',
-        answer: 'Setelah pembayaran selesai, status donasi Anda akan <strong>otomatis diperbarui ke "Paid"</strong> melalui sistem verifikasi mutasi bank kami. Anda juga akan menerima konfirmasi melalui WhatsApp. Jika dalam 1×24 jam belum ada konfirmasi, silakan hubungi admin kami.',
+        keywords: 'aman terverifikasi konfirmasi bukti lunas paid status',
+        answer: 'Setelah pembayaran selesai, status donasi Anda akan <strong>otomatis diperbarui ke "Lunas"</strong> melalui sistem verifikasi mutasi bank kami. Anda juga akan menerima konfirmasi melalui WhatsApp. Jika dalam 1×24 jam belum ada konfirmasi, silakan hubungi admin kami.',
       },
       {
         q: 'Apakah saya bisa menjadi donatur tetap atau rutin?',
