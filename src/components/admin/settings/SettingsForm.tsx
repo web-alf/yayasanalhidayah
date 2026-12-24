@@ -131,11 +131,11 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Poin-poin (satu per baris)</Label>
-                <Textarea rows={4} value={donorcta.items ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, items: e.target.value }))} placeholder={"Kafarat dapat terus disalurkan kepada yang berhak.\nWakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan."} />
+                <Textarea rows={4} value={donorcta.items ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, items: e.target.value }))} placeholder={"Wakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan."} />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — Teks</Label><Input value={donorcta.cta_primary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_text: e.target.value }))} placeholder="Selesaikan Hari Ini" /></div>
-                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — URL</Label><Input value={donorcta.cta_primary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_url: e.target.value }))} placeholder="#program" /></div>
+                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — Teks</Label><Input value={donorcta.cta_primary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_text: e.target.value }))} placeholder="Daftar Donatur Tetap" /></div>
+                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — URL</Label><Input value={donorcta.cta_primary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_url: e.target.value }))} placeholder="Kosongkan untuk ke WhatsApp admin" /></div>
                 <div className="space-y-1.5"><Label className="text-xs">Tombol Sekunder — Teks</Label><Input value={donorcta.cta_secondary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_secondary_text: e.target.value }))} placeholder="Hubungi Kami" /></div>
                 <div className="space-y-1.5"><Label className="text-xs">Tombol Sekunder — URL</Label><Input value={donorcta.cta_secondary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_secondary_url: e.target.value }))} placeholder="#kontak" /></div>
               </div>
