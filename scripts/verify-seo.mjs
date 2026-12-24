@@ -29,6 +29,6 @@ assert.match(pages, /<urlset/);
 assert.match(pages, /https:\/\/yayasanalhidayah\.com\//);
 
 const llms = await text('/llms.txt', /text\/plain/);
-assert.match(llms, /^# Yayasan Alhidayah/m);
+assert.match(llms, /^# Yayasan Aksara Alhidayah Indonesia/m);
 
 console.log('SEO smoke checks passed:', site);
