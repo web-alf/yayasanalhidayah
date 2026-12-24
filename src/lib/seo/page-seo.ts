@@ -26,6 +26,29 @@ export interface PageSeo {
   updated_at?: string;
 }
 
+/**
+ * Code-owned routes that must be in the sitemap before anyone adds a `page_seo`
+ * row for them. A row with the same path always wins, so the admin can still
+ * change the priority or take the page out.
+ */
+const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
+  { path: '/kerja-sama', label: 'Kerja Sama' },
+];
+
+export function withBuiltInPages(rows: PageSeo[]): PageSeo[] {
+  const known = new Set(rows.map((r) => normalizePath(r.path)));
+  return [
+    ...rows,
+    ...BUILT_IN_PAGES.filter((p) => !known.has(p.path)).map((p) => ({
+      ...p,
+      title: null, description: null, canonical: null, robots: null,
+      og_title: null, og_description: null, og_image: null,
+      twitter_title: null, twitter_description: null, twitter_image: null,
+      schema_type: 'WebPage', sitemap_include: true, sitemap_priority: 0.5, sitemap_changefreq: 'weekly',
+    })),
+  ];
+}
+
 // Same short TTL as the settings cache — one DB round trip per isolate/minute
 // instead of one per request.
 const CACHE_TTL_MS = 60_000;

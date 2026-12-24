@@ -1,7 +1,7 @@
 export const prerender = false;
 import type { APIRoute } from 'astro';
 import {
-  getSeoSettings, listPageSeo, renderUrlset, sitemapResponse, isExcluded,
+  getSeoSettings, listPageSeo, withBuiltInPages, renderUrlset, sitemapResponse, isExcluded,
 } from '@/lib/seo';
 
 function sameOrigin(value: string, site: string): boolean {
@@ -10,7 +10,7 @@ function sameOrigin(value: string, site: string): boolean {
 }
 
 // Static/marketing routes. The list comes from `page_seo`, which the admin
-// screen manages, so adding a route to the sitemap is a CMS action.
+// screen manages, plus the code-owned routes in BUILT_IN_PAGES.
 export const GET: APIRoute = async ({ locals }) => {
   const supabase = locals.supabase;
   const settings = await getSeoSettings(supabase);
@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ locals }) => {
   }
 
   const site = settings.site_url;
-  const pages = await listPageSeo(supabase);
+  const pages = withBuiltInPages(await listPageSeo(supabase));
   const urls = pages
     .filter((p) => p.sitemap_include)
     .filter((p) => !(p.robots ?? []).includes('noindex'))

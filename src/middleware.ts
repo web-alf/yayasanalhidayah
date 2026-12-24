@@ -28,7 +28,7 @@ function applySecurityHeaders(response: Response, path: string, host = ''): Resp
 
 // Marketing routes served as SSR with a short edge cache so edits appear
 // within ~1 minute without a manual rebuild, while TTFB stays fast.
-const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
+const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/kerja-sama', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
 
 // SEO endpoints that need locals.supabase (sitemaps, robots.txt, llms.txt).
 const SEO_ENDPOINTS = new Set([
