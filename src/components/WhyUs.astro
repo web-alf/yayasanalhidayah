@@ -1,5 +1,6 @@
 ---
 import type { WhyUsItem } from '../lib/supabase/queries/marketing';
+import { LEGAL, SK_FULL } from '../data/legal';
 
 interface Props {
   reasons?: WhyUsItem[];
@@ -8,13 +9,13 @@ const fallbackPoints = [
   {
     n: '01',
     t: 'Legal Resmi & Berbadan Hukum',
-    d: 'Keputusan Menteri Hukum dan HAM RI No. AHU-0000263.AH.01.05 Tahun 2026. NIB 1226000131617. NPWP 31.714.301.4421.000.',
+    d: `${LEGAL.sk.label} ${SK_FULL}. NPWP ${LEGAL.npwp}. NIB ${LEGAL.nib}. BWI ${LEGAL.bwi}.`,
     icon: 'shield',
   },
   {
     n: '02',
     t: 'Amanah & Transparan',
-    d: 'Setiap dana muwakif dikelola secara terbuka dan dapat dipertanggungjawabkan. Laporan penyaluran penerima manfaat disampaikan berkala.',
+    d: 'Setiap dana yang dititipkan dikelola secara terbuka dan dapat dipertanggungjawabkan. Laporan penyaluran penerima manfaat disampaikan berkala.',
     icon: 'eye',
   },
   {

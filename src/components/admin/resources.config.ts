@@ -4,7 +4,6 @@
 
 import { z } from 'zod';
 import type { Database } from '@/lib/supabase/types';
-import { HOME_PROGRAMS_LIMIT } from '@/lib/supabase/queries/marketing';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'boolean' | 'select' | 'image' | 'url';
 
@@ -50,10 +49,11 @@ export const RESOURCES: Record<string, ResourceDef> = {
       { name: 'alt', label: 'Alt Text', type: 'text' },
       { name: 'description', label: 'Deskripsi', type: 'textarea', required: true },
       { name: 'donasi_url', label: 'URL Donasi', type: 'url', required: true, listVisible: true },
-      { name: 'is_published', label: 'Tampilkan', type: 'boolean' },
-      { name: 'show_on_home', label: 'Tampil di Beranda', type: 'boolean', listVisible: true, defaultValue: false, help: `Maks. ${HOME_PROGRAMS_LIMIT} program tampil di beranda, diurutkan sesuai urutan di daftar. Jika kurang dari ${HOME_PROGRAMS_LIMIT}, sisanya diisi otomatis oleh program dengan donasi terbanyak.` },
+      // No "Tampil di Beranda" toggle: the homepage program section is
+      // hardcoded in src/data/home-programs.ts.
+      { name: 'is_published', label: 'Tampilkan', type: 'boolean', help: 'Tampil di halaman /program. Program di beranda diatur terpisah (hardcode).' },
     ],
-    schema: z.object({ title: z.string().min(1), category: z.enum(['Kafarat', 'Fidyah', 'Kemanusiaan']), tag: z.string().optional().default(''), slug: z.string().min(1), image: z.string().min(1), alt: z.string().optional().default(''), description: z.string().min(1), donasi_url: z.string().url(), is_published: bool, show_on_home: z.boolean().default(false) }),
+    schema: z.object({ title: z.string().min(1), category: z.enum(['Kafarat', 'Fidyah', 'Kemanusiaan']), tag: z.string().optional().default(''), slug: z.string().min(1), image: z.string().min(1), alt: z.string().optional().default(''), description: z.string().min(1), donasi_url: z.string().url(), is_published: bool }),
   },
   trust_logos: {
     slug: 'trust_logos', table: 'trust_logos', label: 'Trust Logo', labelPlural: 'Trust Logo', icon: 'shield-check',

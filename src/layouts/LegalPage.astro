@@ -4,6 +4,7 @@
 import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { LEGAL, SK_FULL } from '../data/legal';
 
 interface Props {
   /** Bare page title (the SEO title template appends the site name). */
@@ -50,8 +51,8 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: title, url: path }];
       <aside class="legal-note">
         <strong>Pemberitahuan Hukum</strong>
         <p>
-          Situs ini dikelola oleh Yayasan Aksara Alhidayah Indonesia (Keputusan Menteri Hukum dan HAM RI No. AHU-0000263.AH.01.05 Tahun 2026).
-          &copy; 2025 Yayasan Aksara Alhidayah Indonesia. Hak cipta dilindungi.
+          Situs ini dikelola oleh Yayasan Aksara Alhidayah Indonesia ({LEGAL.sk.label} {SK_FULL}; NPWP {LEGAL.npwp}; NIB {LEGAL.nib}; BWI {LEGAL.bwi}).
+          &copy; {LEGAL.sk.year} Yayasan Aksara Alhidayah Indonesia. Hak cipta dilindungi.
         </p>
         <a class="btn btn-ghost legal-other" href={other.href}>{other.label}</a>
       </aside>

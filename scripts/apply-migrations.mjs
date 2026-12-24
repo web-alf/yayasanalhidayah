@@ -38,15 +38,6 @@ try {
   }
   await sql`notify pgrst, 'reload schema'`;
   console.log('OK  PostgREST schema cache reload');
-
-  const cols = await sql`
-    select column_name from information_schema.columns
-    where table_schema = 'public' and table_name = 'programs'
-      and column_name = 'show_on_home'
-    order by column_name`;
-  const featured = await sql`select count(*)::int as n from public.programs where show_on_home`;
-  console.log(`Kolom programs: ${cols.map((c) => c.column_name).join(', ') || '(tidak ada)'}`);
-  console.log(`Program tampil di beranda: ${featured[0].n}`);
 } catch (e) {
   console.error(`GAGAL: ${e.message}`);
   process.exitCode = 1;

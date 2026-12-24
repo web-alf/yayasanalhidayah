@@ -19,6 +19,8 @@ export interface FaqSection {
   items: FaqItem[];
 }
 
+import { LEGAL_ROWS } from './legal';
+
 export const WA_NUMBER = '6285177007772';
 export const IG_URL = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
 
@@ -35,8 +37,8 @@ export const faqSections: FaqSection[] = [
       },
       {
         q: 'Apakah Yayasan Aksara Alhidayah sudah legal dan berbadan hukum?',
-        keywords: 'legal resmi berbadan hukum menkumham nib npwp',
-        answer: 'Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul><li>Keputusan Menkumham RI <strong>No. AHU-0000263.AH.01.05 Tahun 2026</strong></li><li>NIB: <strong>1226000131617</strong></li><li>NPWP: <strong>31.714.301.4421.000</strong></li></ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.',
+        keywords: 'legal resmi berbadan hukum sk kemenkumham ahu nib npwp bwi wakaf',
+        answer: `Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul>${LEGAL_ROWS.map((r) => `<li>${r.label}: <strong>${r.value}</strong></li>`).join('')}</ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.`,
       },
       {
         q: 'Di mana lokasi Yayasan Aksara Alhidayah?',
@@ -73,7 +75,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apakah kafarat yang dibayarkan melalui yayasan sah secara syariat?',
         keywords: 'diterima sah syariat fikih',
-        answer: 'Penyaluran kafarat melalui lembaga amil yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
+        answer: 'Penyaluran kafarat melalui lembaga yang dipercaya sebagai wakil penyaluran yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
       },
     ],
   },
@@ -146,7 +148,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana cara berdonasi atau membayar kafarat/fidyah melalui Alhidayah?',
         keywords: 'cara donasi bayar langkah proses',
-        answer: `Caranya mudah:<ul><li>Kunjungi halaman program di <strong>donasi.yayasanalhidayah.com</strong></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Quran, dll.)</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
+        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Quran, dll.), lalu klik <strong>Titipkan amanah</strong> untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
       },
       {
         q: 'Metode pembayaran apa saja yang tersedia?',

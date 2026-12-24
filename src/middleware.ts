@@ -1,19 +1,26 @@
 import { defineMiddleware } from 'astro:middleware';
+import type { APIContext, MiddlewareNext } from 'astro';
 import { createSupabaseServer } from '@/lib/supabase/server';
 import { publicEnv } from '@/lib/supabase/env';
 import type { Role } from '@/lib/supabase/types';
 import { workerEnv } from '@/lib/supabase/runtime-env';
 import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
+import { SECURITY_HEADERS } from '@/lib/security-headers';
+import { canonicalRedirect } from '@/lib/canonical-host';
 
 const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
 
-/** Security headers applied to admin HTML responses. */
-function applySecurityHeaders(response: Response, path: string): Response {
+/** Security headers for every Worker response; admin gets stricter overrides. */
+function applySecurityHeaders(response: Response, path: string, host = ''): Response {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
+  // Preview/staging (*.workers.dev, e.g. the "dev" preview alias) must never be
+  // indexed: it serves the same content as production.
+  if (host.endsWith('.workers.dev')) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (path.startsWith('/admin')) {
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     response.headers.set('Pragma', 'no-cache');
-    response.headers.set('X-Frame-Options', 'DENY');
-    response.headers.set('X-Content-Type-Options', 'nosniff');
     response.headers.set('Referrer-Policy', 'no-referrer');
   }
   return response;
@@ -21,7 +28,7 @@ function applySecurityHeaders(response: Response, path: string): Response {
 
 // Marketing routes served as SSR with a short edge cache so edits appear
 // within ~1 minute without a manual rebuild, while TTFB stays fast.
-const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/404'];
+const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
 
 // SEO endpoints that need locals.supabase (sitemaps, robots.txt, llms.txt).
 const SEO_ENDPOINTS = new Set([
@@ -30,7 +37,21 @@ const SEO_ENDPOINTS = new Set([
   '/category-sitemap.xml', '/post_tag-sitemap.xml',
 ]);
 
+// Wraps every exit path (including redirects and 410s) with security headers.
 export const onRequest = defineMiddleware(async (context, next) => {
+  // http:// and www. → https://yayasanalhidayah.com in a single hop. 308 keeps the
+  // method and body of form/API posts, which a 301 would turn into a GET.
+  const canonical = canonicalRedirect(context.url.href);
+  const response = canonical
+    ? new Response(null, {
+        status: ['GET', 'HEAD'].includes(context.request.method) ? 301 : 308,
+        headers: { location: canonical },
+      })
+    : await handleRequest(context, next);
+  return applySecurityHeaders(response, context.url.pathname, context.url.hostname);
+});
+
+async function handleRequest(context: APIContext, next: MiddlewareNext): Promise<Response> {
   const { cookies, locals, url, redirect, request } = context;
   const runtimeEnv = workerEnv();
 
@@ -39,7 +60,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const isLogin = path === '/admin/login';
   const isApi = path.startsWith('/api/');
   // SSR scope: admin, api, blog, feeds, SEO endpoints, AND marketing.
-  const isMarketing = MARKETING_CACHE.includes(path);
+  const isMarketing = MARKETING_CACHE.includes(path.replace(/\/+$/, '') || '/');
   const isIndexNowKey = /^\/[a-f0-9]{8,128}\.txt$/i.test(path);
   const isPagedSitemap = /^\/post-sitemap\d+\.xml$/.test(path);
   const isSsr = needsAuth || isLogin || isApi || isMarketing || SEO_ENDPOINTS.has(path) || isIndexNowKey || isPagedSitemap
@@ -47,8 +68,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const { url: supaUrl, anonKey } = publicEnv(runtimeEnv);
   if (!supaUrl || !anonKey) {
-    const response = await next();
-    return applySecurityHeaders(response, path);
+    return next();
   }
 
   const supabase = createSupabaseServer(cookies, runtimeEnv, request.headers.get('cookie'));
@@ -103,7 +123,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (!isSsr) {
     const response = await next();
     if (response.status === 404) await logMiss(supabase, url, request);
-    return applySecurityHeaders(response, path);
+    return response;
   }
 
   locals.supabase = supabase;
@@ -153,8 +173,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (isMarketing) {
     response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   }
-  return applySecurityHeaders(response, path);
-});
+  return response;
+}
 
 async function logMiss(
   supabase: ReturnType<typeof createSupabaseServer>,

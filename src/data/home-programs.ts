@@ -6,6 +6,8 @@
 
 export interface HomeProgram {
   tag: string;
+  /** One neutral sentence for /llms.txt (not shown on the card). */
+  summary: string;
   title: string;
   image: string;
   alt: string;
@@ -17,6 +19,7 @@ export interface HomeProgram {
 export const homePrograms: HomeProgram[] = [
   {
     tag: 'Kafarat',
+    summary: "Penunaian kafarat, antara lain karena melanggar sumpah atau pelanggaran puasa Ramadan yang mewajibkan kafarat.",
     title: 'Pernah Melanggar Sumpah atau Melakukan Hubungan Suami Istri di Siang Hari Ramadan?',
     image: '/fav-program/1.webp',
     alt: 'Tunaikan kafarat, raih ampunan dan taubat',
@@ -30,6 +33,7 @@ export const homePrograms: HomeProgram[] = [
   },
   {
     tag: 'Fidyah',
+    summary: "Penunaian fidyah sebagai ganti puasa Ramadan bagi yang tidak mampu berpuasa karena uzur tertentu.",
     title: 'Lunasi Hutang Puasamu, Dengan Bayar Fidyahmu!',
     image: '/fav-program/2.webp',
     alt: 'Tunaikan fidyah bersama Al-Hidayah',
@@ -42,6 +46,7 @@ export const homePrograms: HomeProgram[] = [
   },
   {
     tag: "Wakaf Qur'an",
+    summary: "Wakaf mushaf Al-Qur'an untuk santri yang membutuhkan.",
     title: 'Siapkan Hadiah Terbaik Untuk Bekal Akhirat',
     image: '/fav-program/3.jpg',
     alt: "Wakaf Al-Qur'an untuk santri",
@@ -59,6 +64,7 @@ export const homePrograms: HomeProgram[] = [
   },
   {
     tag: 'Santunan Anak Yatim',
+    summary: "Santunan dan kepedulian bagi anak yatim.",
     title: 'Ikhtiarkan Doa Terbaik untuk Anak, Hadirkan Kebahagiaan bagi Anak Yatim',
     image: '/fav-program/4.webp',
     alt: 'Ikhtiarkan doa terbaik untuk anak tercinta, berbagi untuk anak yatim',
@@ -71,6 +77,7 @@ export const homePrograms: HomeProgram[] = [
   },
   {
     tag: 'Sedekah Subuh',
+    summary: "Sedekah di awal hari untuk membantu sesama.",
     title: 'Awali Pagi dengan Sedekah, Raih Keberkahan Sepanjang Hari',
     image: '/fav-program/5.webp',
     alt: 'Sedekah Subuh, awali pagi dengan sedekah',

@@ -19,6 +19,7 @@
   --brand-2: #2E7D5B;
   --brand-3: #1E5FA3;
   --accent: #C9A227;
+  --on-accent: #1A2238; /* text on gold: 6.5:1, brand blue is only 2.7:1 */
   --highlight: #F5E27A;
 
   --line: rgba(30, 95, 163, 0.10);
@@ -220,7 +221,7 @@ section { position: relative; }
 
 .on-deep .btn-primary {
   background: var(--accent);
-  color: var(--bg-deep);
+  color: var(--on-accent);
 }
 .on-deep .btn-primary:hover {
   background: #E0B83E;
@@ -335,7 +336,7 @@ section { position: relative; }
 /* Navbar di atas hero biru penuh (mis. /tentang-kami): terang sampai halaman di-scroll. */
 .nav--on-deep:not(.scrolled) .brand .logo-img { filter: brightness(0) invert(1); }
 .nav--on-deep:not(.scrolled) .theme-toggle { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-.nav--on-deep:not(.scrolled) .nav-donate { background: var(--accent); color: var(--bg-deep); }
+.nav--on-deep:not(.scrolled) .nav-donate { background: var(--accent); color: var(--on-accent); }
 .nav--on-deep:not(.scrolled) .nav-donate:hover { background: #E0B83E; }
 .nav--on-deep:not(.scrolled) .nav-toggle:not(.open) { color: #fff; }
 @media (min-width: 881px) {
@@ -534,10 +535,22 @@ section { position: relative; }
   justify-content: flex-end;
 }
 .hero-overlay-content {
+  position: relative;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 48px;
   align-items: end;
+}
+/* Scrim tied to the text block (not the card), so it always covers the eyebrow
+   however tall the text gets. 0.8 keeps every hero text colour >= 4.5:1 even
+   over a pure white photo. */
+.hero-overlay-content::before {
+  content: '';
+  position: absolute;
+  inset: -80px -48px -48px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(6,10,20,0) 0, rgba(6,10,20,0.8) 76px);
+  pointer-events: none;
 }
 .hero-C .hero-h1 {
   font-size: clamp(40px, 5.6vw, 84px);
@@ -554,6 +567,17 @@ section { position: relative; }
 .hero-C .eyebrow { color: var(--ink-on-deep-2); margin-bottom: 20px; }
 .hero-C .hero-lede { color: var(--ink-on-deep-2); }
 .hero-C .ctas { justify-content: flex-start; margin-top: 24px; }
+
+/* Desktop: lighter scrim so the photo stays visible. The lighter gold is what
+   lets it go this low while keeping hero text >= 4.5:1. */
+@media (min-width: 1025px) {
+  .hero-C .hero-bg::after { background: none; }
+  .hero-overlay-content::before {
+    inset: -120px -48px -48px;
+    background: linear-gradient(180deg, rgba(6,10,20,0) 0, rgba(6,10,20,0.75) 116px);
+  }
+  .hero-C .hero-h1 em { color: #E5C158; }
+}
 
 @media (max-width: 1024px) {
   .hero-C { min-height: 560px; }
@@ -575,7 +599,7 @@ section { position: relative; }
   .btn { padding: 12px 20px; font-size: 14px; gap: 8px; }
 }
 @media (max-width: 480px) {
-  .hero-C { min-height: 420px; }
+  .hero-C { min-height: 480px; }
   .hero-C .hero-overlay { bottom: 16px; left: 12px; right: 12px; }
   .hero-C .hero-h1 { font-size: clamp(24px, 6.5vw, 32px); }
   .hero-C .hero-lede { font-size: 14px; }
@@ -959,6 +983,14 @@ section { position: relative; }
   color: var(--ink-3);
   white-space: nowrap;
 }
+.program-progress .program-progress-period {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.program-progress-period a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+[data-theme="dark"] .program-progress-period a { color: var(--brand-3); }
 .program-progress-cta {
   margin: 10px 0 0;
   font-size: 12.5px;
@@ -1710,12 +1742,6 @@ body:has(.not-found) .nav-inner {
 .not-found-ctas {
   justify-content: center;
 }
-.not-found .btn-primary {
-  color: #FFFFFF;
-}
-.not-found .btn-primary:hover {
-  color: #FFFFFF;
-}
 @media (max-width: 480px) {
   .not-found { padding: 120px 0 60px; }
   .not-found-num-wrap { gap: 4px; margin-bottom: 28px; }
@@ -1779,40 +1805,6 @@ body:has(.not-found) .nav-inner {
   flex-shrink: 0;
 }
 .breadcrumb [aria-current="page"] { color: var(--ink); }
-
-/* Impact strip — aggregate social proof above the filter chips. */
-.impact-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 0 0 4px;
-}
-.impact-stat {
-  flex: 1 1 0;
-  min-width: 130px;
-  padding: 18px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--paper);
-}
-.impact-stat__value {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.6vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: var(--ink);
-}
-.impact-stat:first-child .impact-stat__value { color: var(--brand); }
-[data-theme="dark"] .impact-stat:first-child .impact-stat__value { color: var(--brand-3); }
-.impact-stat__label {
-  margin: 6px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
 
 .category-filter {
   display: flex;
@@ -1880,8 +1872,6 @@ body:has(.not-found) .nav-inner {
 }
 
 @media (max-width: 640px) {
-  .impact-stat { flex-basis: calc(50% - 7px); min-width: 0; padding: 14px 16px; }
-  .impact-stat:first-child { flex-basis: 100%; }
 }
 @media (max-width: 480px) {
   .program-page-head { margin-bottom: 36px; }
@@ -1890,5 +1880,4 @@ body:has(.not-found) .nav-inner {
   .category-filter { gap: 8px; }
   .programs-foot { margin-top: 36px; }
   .breadcrumb { font-size: 10px; letter-spacing: 0.12em; gap: 8px; }
-  .impact-strip { gap: 10px; }
 }

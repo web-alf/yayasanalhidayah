@@ -1,5 +1,5 @@
 ---
-import { formatRupiah, formatRupiahCompact } from '../lib/format';
+import { formatRupiahCompact, formatTanggal } from '../lib/format';
 
 // One program card. Renders the editorial body (image/tag/title/desc/CTA) plus,
 // when the row carries live donation stats from the WP sync (raised_amount /
@@ -19,6 +19,7 @@ export interface ProgramLike {
   target_amount?: number | null;
   days_left?: number | null;
   progress_pct?: number | null;
+  last_synced_at?: string | null;
 }
 
 interface Props {
@@ -31,12 +32,12 @@ const raised = p.raised_amount ?? null;
 const donatur = p.donatur_count ?? null;
 const target = p.target_amount ?? null;
 const pct = p.progress_pct ?? null;
-// Show the stats block for any DB-backed (synced) row — those carry the stat
-// columns, even when still at zero. Static fallback rows (programs.ts) omit
-// these keys entirely and render without the block.
-const isSynced = p.raised_amount !== undefined || p.donatur_count !== undefined;
+// Every public figure needs a period: show the stats only when we know the date
+// they were pulled from the donation site. Static fallback rows (programs.ts) and
+// never-synced rows have no such date and render without the block.
+const asOf = formatTanggal(p.last_synced_at);
 const hasDonations = (raised != null && raised > 0) || (donatur != null && donatur > 0);
-const hasStats = isSynced;
+const hasStats = asOf != null;
 const hasBar = hasDonations && target != null && target > 0 && pct != null;
 ---
 
@@ -61,6 +62,7 @@ const hasBar = hasDonations && target != null && target > 0 && pct != null;
           <span class="raised"><strong>{formatRupiahCompact(raised)}</strong> terkumpul</span>
           <span class="donatur">{donatur ?? 0} donatur</span>
         </div>
+        <p class="program-progress-period">Sejak program dibuka hingga {asOf}. Sumber: <a href={p.donasi_url} target="_blank" rel="noopener noreferrer">halaman donasi program ini</a></p>
         {!hasDonations && (
           <p class="program-progress-cta">Jadilah donatur pertama untuk program ini.</p>
         )}

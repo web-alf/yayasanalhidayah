@@ -1,5 +1,6 @@
 ---
 import { getSettings } from '../lib/supabase/queries/marketing';
+import { LEGAL, LEGAL_ROWS } from '../data/legal';
 
 interface Props {
   base?: string;
@@ -20,12 +21,10 @@ const waDisplay =`0${whatsapp.replace(/^62/, '')}`;
 const igUrl = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
 const fbUrl = 'https://www.facebook.com/share/1CZ5qoSV8g/';
 const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
-const legalitasRaw = ft.legalitas || 'Keputusan Menkumham RI|No. AHU-0000263.AH.01.05 Tahun 2026\nNIB|1226000131617\nNPWP|31.714.301.4421.000';
-const legalitas = legalitasRaw.split('\n').filter(Boolean).map(line => {
-  const [label, value] = line.split('|');
-  return { label: label?.trim() || '', value: value?.trim() || '' };
-});
-const copyright = ft.copyright || '2025 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved';
+// Legal data is fixed site-wide (src/data/legal.ts); the admin "legalitas"
+// footer setting is intentionally ignored so numbers can't drift.
+const legalitas = LEGAL_ROWS;
+const copyright = ft.copyright || `${LEGAL.sk.year} Yayasan Aksara Alhidayah Indonesia · All Rights Reserved`;
 const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20Yayasan%20Aksara%20Alhidayah%20Indonesia`;
 ---
 
