@@ -62,7 +62,7 @@ const hasBar = hasDonations && target != null && target > 0 && pct != null;
           <span class="raised"><strong>{formatRupiahCompact(raised)}</strong> terkumpul</span>
           <span class="donatur">{donatur ?? 0} donatur</span>
         </div>
-        <p class="program-progress-period">Sejak program dibuka hingga {asOf}. Sumber: donasi.yayasanalhidayah.com</p>
+        <p class="program-progress-period">Sejak program dibuka hingga {asOf}. Sumber: <a href={p.donasi_url} target="_blank" rel="noopener noreferrer">halaman donasi program ini</a></p>
         {!hasDonations && (
           <p class="program-progress-cta">Jadilah donatur pertama untuk program ini.</p>
         )}
