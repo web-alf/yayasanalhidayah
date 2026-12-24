@@ -32,12 +32,12 @@ export const programs: Program[] = [
     description: 'Musibah datang tanpa aba-aba. Bersama Anda, kami siapkan dana siaga agar bantuan logistik, obat, dan kebutuhan pokok bisa bergerak cepat saat bencana terjadi.',
   },
   {
-    title: 'Lunasi Hutang Puasa Anda, Bayar Fidyah Anda!',
+    title: 'Lunasi Utang Puasa Anda, Bayar Fidyah Anda!',
     category: 'Fidyah',
     tag: 'Fidyah',
     slug: 'tunaikan-fidyah-bersama-alhidayah',
     image: '/program/program-fidyah.webp',
-    alt: 'Lunasi Hutang Puasa Anda, Bayar Fidyah Anda!',
+    alt: 'Lunasi Utang Puasa Anda, Bayar Fidyah Anda!',
     description: 'Tidak mampu berpuasa karena sakit berkepanjangan atau usia lanjut? Tunaikan fidyah Anda — kami salurkan langsung kepada fakir miskin yang berhak menerimanya.',
   },
   {
@@ -83,7 +83,7 @@ export const programs: Program[] = [
     slug: 'sempurnakan-taubatmu-tunaikan-kafarat',
     image: '/program/program-kafarat.webp',
     alt: 'Sempurnakan Taubat Anda, Tunaikan Kafarat',
-    description: 'Pernahkah mengucap sumpah atas nama Allah SWT dan melanggarnya? Atau melakukan jima\' siang hari di bulan Ramadhan? Tunaikan Kafarat Anda Segera...!! Jangan biarkan kesalahan masa lalu tetap menghantui — sekarang adalah waktu memperbaiki diri.',
+    description: 'Pernahkah mengucap sumpah atas nama Allah SWT dan melanggarnya? Atau melakukan jima\' siang hari di bulan Ramadan? Tunaikan Kafarat Anda Segera...!! Jangan biarkan kesalahan masa lalu tetap menghantui — sekarang adalah waktu memperbaiki diri.',
   },
 ];
 

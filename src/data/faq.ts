@@ -33,7 +33,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apa itu Yayasan Aksara Alhidayah Indonesia?',
         keywords: 'lembaga sosial keagamaan',
-        answer: 'Yayasan Aksara Alhidayah Indonesia adalah lembaga sosial dan keagamaan yang berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah, wakaf mushaf Al-Quran,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan penggiat dakwah. Setiap amanah yang dititipkan disalurkan langsung kepada penerima yang benar-benar membutuhkan.',
+        answer: 'Yayasan Aksara Alhidayah Indonesia adalah lembaga sosial dan keagamaan yang berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah, wakaf mushaf Al-Qur\'an,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan pegiat dakwah. Setiap amanah yang dititipkan disalurkan langsung kepada penerima yang benar-benar membutuhkan.',
       },
       {
         q: 'Apakah Yayasan Aksara Alhidayah sudah legal dan berbadan hukum?',
@@ -59,7 +59,7 @@ export const faqSections: FaqSection[] = [
     items: [
       {
         q: 'Apa itu kafarat dan apa saja jenisnya?',
-        keywords: 'pengertian definisi jenis sumpah jima ramadan',
+        keywords: 'pengertian definisi jenis sumpah jima\' ramadan',
         answer: "Kafarat adalah <strong>denda atau tebusan dalam Islam</strong> atas pelanggaran tertentu sebagai bentuk penebusan dosa dan tanda taubat. Program kafarat yang kami fasilitasi meliputi:<ul><li><strong>Kafarat Sumpah</strong> — bagi yang melanggar sumpah atas nama Allah</li><li><strong>Kafarat Jima'</strong> — bagi yang melakukan hubungan suami istri saat berpuasa di siang hari Ramadan</li></ul>Untuk pertanyaan mengenai jenis kafarat lainnya, silakan berkonsultasi dengan ulama atau dewan syariah.",
       },
       {
@@ -95,31 +95,31 @@ export const faqSections: FaqSection[] = [
         answer: 'Fidyah ditunaikan sebesar <strong>1 mud makanan pokok</strong> per hari puasa yang ditinggalkan. Nilainya setara dengan makanan yang dapat mengenyangkan satu orang miskin untuk satu hari. Nominal rupiah dapat berbeda tiap tahun mengikuti harga bahan pokok. Silakan kunjungi <a href="/program">halaman program donasi</a> kami untuk nominal fidyah yang berlaku saat ini.',
       },
       {
-        q: 'Bagaimana jika saya punya hutang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
-        keywords: 'hutang puasa belum dibayar bertahun tahun lama',
-        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh hutang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini. Jangan tunda lagi — lebih cepat ditunaikan, lebih tenang hati Anda.',
+        q: 'Bagaimana jika saya punya utang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
+        keywords: 'utang puasa belum dibayar bertahun tahun lama',
+        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh utang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini. Jangan tunda lagi — lebih cepat ditunaikan, lebih tenang hati Anda.',
       },
     ],
   },
   {
     id: 'wakaf',
-    tab: 'Wakaf Quran',
-    title: 'Wakaf <em>Al-Quran</em>',
+    tab: 'Wakaf Al-Qur\'an',
+    title: 'Wakaf <em>Al-Qur\'an</em>',
     items: [
       {
-        q: 'Bagaimana program Wakaf Mushaf Al-Quran Alhidayah bekerja?',
-        keywords: 'wakaf quran mushaf cara kerja santri pesantren tpq',
-        answer: 'Program Wakaf Mushaf Al-Quran kami menyalurkan mushaf kepada <strong>santri di pesantren, TPQ, dan masjid yang kekurangan mushaf</strong>, terutama di daerah pelosok. Alurnya sederhana:<ul><li>Anda berdonasi sesuai nominal wakaf mushaf</li><li>Tim kami membeli dan mendistribusikan mushaf secara langsung</li><li>Dokumentasi penyaluran dibagikan sebagai laporan amanah</li></ul>Setiap huruf Al-Quran yang dibaca dari mushaf wakaf Anda menjadi pahala jariyah yang terus mengalir, insya Allah.',
+        q: 'Bagaimana program Wakaf Mushaf Al-Qur\'an Alhidayah bekerja?',
+        keywords: 'wakaf Al-Qur\'an mushaf cara kerja santri pesantren tpq',
+        answer: 'Program Wakaf Mushaf Al-Qur\'an kami menyalurkan mushaf kepada <strong>santri di pesantren, TPQ, dan masjid yang kekurangan mushaf</strong>, terutama di daerah pelosok. Alurnya sederhana:<ul><li>Anda berdonasi sesuai nominal wakaf mushaf</li><li>Tim kami membeli dan mendistribusikan mushaf secara langsung</li><li>Dokumentasi penyaluran dibagikan sebagai laporan amanah</li></ul>Setiap huruf Al-Qur\'an yang dibaca dari mushaf wakaf Anda menjadi pahala jariyah yang terus mengalir, insya Allah.',
       },
       {
-        q: 'Ke mana saja mushaf Al-Quran wakaf akan disalurkan?',
+        q: 'Ke mana saja mushaf Al-Qur\'an wakaf akan disalurkan?',
         keywords: 'untuk siapa disalurkan kemana pelosok',
         answer: 'Mushaf disalurkan kepada:<ul><li>Santri pesantren yang kekurangan mushaf</li><li>TPQ dan majelis taklim di pelosok desa</li><li>Masjid dan musalla yang belum memiliki mushaf mencukupi</li></ul>Prioritas penerima adalah lembaga dengan keterbatasan akses dan ekonomi. Setiap penyaluran didokumentasikan dan dapat Anda lihat di website serta media sosial kami.',
       },
       {
-        q: 'Bolehkah wakaf Al-Quran diniatkan atas nama orang tua atau orang yang sudah wafat?',
+        q: 'Bolehkah wakaf Al-Qur\'an diniatkan atas nama orang tua atau orang yang sudah wafat?',
         keywords: 'atas nama orang lain orang tua hadiah amal jariyah',
-        answer: '<strong>Ya, boleh.</strong> Wakaf Al-Quran dapat diniatkan atas nama orang tua, saudara, atau orang yang sudah wafat sekalipun. Ini adalah salah satu bentuk amal jariyah terbaik yang pahalanya terus mengalir. Cukup tuliskan nama yang Anda niatkan saat berdonasi — insya Allah kami catat dan doakan bersama.',
+        answer: '<strong>Ya, boleh.</strong> Wakaf Al-Qur\'an dapat diniatkan atas nama orang tua, saudara, atau orang yang sudah wafat sekalipun. Ini adalah salah satu bentuk amal jariyah terbaik yang pahalanya terus mengalir. Cukup tuliskan nama yang Anda niatkan saat berdonasi — insya Allah kami catat dan doakan bersama.',
       },
     ],
   },
@@ -148,7 +148,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana cara berdonasi atau membayar kafarat/fidyah melalui Alhidayah?',
         keywords: 'cara donasi bayar langkah proses',
-        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Quran, dll.), lalu klik <strong>Titipkan amanah</strong> untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
+        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Al-Qur'an, dll.), lalu klik <strong>Titipkan amanah</strong> untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
       },
       {
         q: 'Metode pembayaran apa saja yang tersedia?',

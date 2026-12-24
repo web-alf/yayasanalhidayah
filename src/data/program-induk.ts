@@ -5,7 +5,7 @@
 export const PROGRAM_INDUK = [
   'Kafarat',
   'Fidyah',
-  "Wakaf Qur'an",
+  "Wakaf Al-Qur'an",
   'Santunan Anak Yatim',
   'Sedekah Subuh',
   'Kemanusiaan',
@@ -27,7 +27,7 @@ export interface CampaignRef {
 const BY_SLUG: Record<string, ProgramInduk> = {
   'allah-tidak-menutup-ampunan': 'Kafarat',
   'kewajiban-itu-tidak-hilang-meski-sudah-lama-berlalu': 'Kafarat',
-  'siapkan-hadiah-terbaik-untuk-orangtua': "Wakaf Qur'an",
+  'siapkan-hadiah-terbaik-untuk-orangtua': "Wakaf Al-Qur'an",
   'awali-pagi-dengan-sedekah': 'Sedekah Subuh',
 };
 
@@ -36,7 +36,7 @@ const BY_SLUG: Record<string, ProgramInduk> = {
 const RULES: [RegExp, ProgramInduk][] = [
   [/kafarat|kaffarah|sumpah/i, 'Kafarat'],
   [/fidya|h?utang[\s-]+puasa/i, 'Fidyah'],
-  [/wakaf|mushaf|qur.?an/i, "Wakaf Qur'an"],
+  [/wakaf|mushaf|qur.?an/i, "Wakaf Al-Qur'an"],
   [/yatim/i, 'Santunan Anak Yatim'],
   [/subuh/i, 'Sedekah Subuh'],
 ];

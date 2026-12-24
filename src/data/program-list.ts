@@ -1,3 +1,5 @@
+import { ejaanBaku } from '../lib/ejaan';
+
 // Tidies the campaign list for /program. Only the page is affected: the DB rows
 // and the WordPress campaign pages stay as they are.
 
@@ -22,6 +24,9 @@ export function sapaanAnda(text: string): string {
     .replace(/(?<!\p{L})(kamu|kalian)(?!\p{L})/giu, 'Anda')
     .replace(/(?<!\p{L})(\p{L}{2,})mu(?!\p{L})/giu, (w, noun) => (NOT_YOUR.test(w) ? w : `${noun} Anda`));
 }
+
+/** Everything a campaign title/description from WordPress needs before display. */
+export const tidyCopy = (text: string) => ejaanBaku(sapaanAnda(tidyTitle(text)));
 
 // Near-identical titles, checked by hand: hidden slug → the campaign shown instead.
 // Both hidden campaigns no longer have a donation page (checked 24 Dec 2026).

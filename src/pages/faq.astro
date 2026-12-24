@@ -14,7 +14,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <Base
   title="FAQ"
-  description="Pertanyaan yang sering ditanyakan seputar kafarat, fidyah, wakaf Al-Quran, santunan anak yatim, cara berdonasi, dan legalitas Yayasan Aksara Alhidayah Indonesia."
+  description="Pertanyaan yang sering ditanyakan seputar kafarat, fidyah, wakaf Al-Qur'an, santunan anak yatim, cara berdonasi, dan legalitas Yayasan Aksara Alhidayah Indonesia."
   breadcrumbs={crumbs}
   schemaType="FAQPage"
   article={{ title: 'FAQ — Yayasan Aksara Alhidayah Indonesia', schemaData: { faqs } }}
@@ -113,11 +113,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       });
     });
 
+    // Old spellings (h+utang, ramad+h+an) and apostrophes still match.
+    function norm(s) {
+      return s.toLowerCase().replace(/['’]/g, '').replace(/\bh(?=utang)/g, '').replace(/(ramad)h(?=an)/g, '$1').replace(/-/g, ' ').trim();
+    }
+
     function filter() {
-      var q = input.value.toLowerCase().trim();
+      var q = norm(input.value);
       var any = false;
       items.forEach(function (d) {
-        var hay = d.dataset.q + ' ' + d.textContent.toLowerCase();
+        var hay = norm(d.dataset.q + ' ' + d.textContent);
         var show = (cat === 'all' || d.dataset.cat === cat) && (!q || hay.indexOf(q) !== -1);
         d.hidden = !show;
         if (!show) d.open = false;

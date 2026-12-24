@@ -51,7 +51,7 @@ const CAMPAIGNS: Partial<Record<ProgramInduk, [string, string][]>> = {
     ["alhidayah-tunaikan-fidyah-sesuai-syariat", "Pastikan Kewajiban Fidyah Anda, Tunaikan Sesuai Syariat"],
     ["tunaikan-fidyah-salurkan-kebaikan", "Tunaikan Fidyah, Salurkan Kebaikan Melalui Pangan"],
   ],
-  "Wakaf Qur'an": [
+  "Wakaf Al-Qur'an": [
     ["siapkan-hadiah-terbaik-untuk-orangtua", "Siapkan Hadiah Terbaik Untuk Bekal Akhirat"],
   ],
   "Santunan Anak Yatim": [

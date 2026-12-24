@@ -87,9 +87,9 @@ export const kegiatanList: Kegiatan[] = [
   },
   {
     key: 'wakaf-quran',
-    label: 'Implementasi Wakaf Quran Alhidayah',
+    label: 'Implementasi Wakaf Al-Qur\'an Alhidayah',
     tahap: 'Penyaluran',
-    acara: 'Wakaf Qur\'an Alhidayah',
+    acara: 'Wakaf Al-Qur\'an Alhidayah',
     foto: [
       'Santri bersama mushaf Al-Qur\'an yang diterima.',
       'Foto bersama santri dengan mushaf Al-Qur\'an.',

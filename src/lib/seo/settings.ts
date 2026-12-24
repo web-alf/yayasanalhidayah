@@ -142,7 +142,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   capitalize_titles: false,
   homepage_title: 'Yayasan Aksara Alhidayah Indonesia — Amanah, Tepat Sasaran, Sesuai Syariat',
   homepage_description:
-    'Yayasan Aksara Alhidayah Indonesia — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Quran, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan penggiat dakwah.',
+    'Yayasan Aksara Alhidayah Indonesia — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Qur\'an, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan pegiat dakwah.',
   article_title_template: '%title% %sep% %sitename%',
   article_description_template: '%excerpt%',
   page_title_template: '%title% %sep% %sitename%',
@@ -186,7 +186,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_founding_date: String(LEGAL.sk.year),
   org_tax_id: LEGAL.npwp,
   org_description:
-    'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Quran, kafarat, dan bantuan sosial.',
+    'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Qur\'an, kafarat, dan bantuan sosial.',
   address_street: 'Kampung Pamokolan RT 03/01, Desa Bunijaya',
   address_locality: 'Gununghalu',
   address_region: 'Kabupaten Bandung Barat',

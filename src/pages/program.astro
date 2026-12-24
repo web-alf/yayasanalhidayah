@@ -9,7 +9,7 @@ import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
 import { PROGRAM_COUNT } from '../data/home-programs';
 import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
-import { dedupeCampaigns, sapaanAnda, tidyTitle } from '../data/program-list';
+import { dedupeCampaigns, tidyCopy } from '../data/program-list';
 
 // SSR: list all published CMS campaigns; fall back to the static programs.ts
 // when the DB is empty / unreachable.
@@ -22,9 +22,9 @@ const programs = dedupeCampaigns(rows).map((p) => {
   const induk = programInduk(p);
   return {
     ...p,
-    title: sapaanAnda(tidyTitle(p.title)),
-    alt: sapaanAnda(tidyTitle(p.alt)),
-    description: sapaanAnda(p.description),
+    title: tidyCopy(p.title),
+    alt: tidyCopy(p.alt),
+    description: tidyCopy(p.description),
     category: induk,
     tag: induk,
   };
@@ -119,7 +119,11 @@ const categories = PROGRAM_INDUK
 
       var narrow = window.matchMedia('(max-width: 640px)');
       var filter = 'all', page = 1;
-      var norm = function(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+      // Old spellings (h+utang, ramad+h+an) and apostrophes still match.
+      var norm = function(s) {
+        return s.toLowerCase().replace(/['’]/g, '').replace(/\bh(?=utang)/g, '').replace(/(ramad)h(?=an)/g, '$1')
+          .replace(/[^a-z0-9]+/g, ' ').trim();
+      };
       var texts = cards.map(function(c) {
         return norm(c.querySelector('h3').textContent + ' ' + c.getAttribute('data-category'));
       });
