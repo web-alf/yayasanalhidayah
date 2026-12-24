@@ -183,9 +183,14 @@ export const faqSections: FaqSection[] = [
         answer: '<strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). <a href="/privacy-police">Kebijakan privasi</a> lengkap tersedia di website kami.',
       },
       {
+        q: 'Bagaimana kebijakan dana operasional di Alhidayah?',
+        keywords: 'kebijakan dana operasional alokasi persen 50% penyaluran program',
+        answer: 'Dalam pengelolaan dana program, Alhidayah menetapkan alokasi sebesar <strong>50% dari total dana yang terkumpul untuk mendukung kebutuhan operasional program</strong>. Alokasi ini digunakan untuk menunjang proses pengelolaan amanah, mulai dari administrasi, pendataan dan verifikasi penerima manfaat, pengadaan kebutuhan program, koordinasi lapangan, hingga pelaksanaan dan pelaporan kegiatan.<br/><br/>Sementara itu, <strong>50% lainnya</strong> dialokasikan untuk pemenuhan kebutuhan utama program dan penyaluran manfaat kepada penerima yang sesuai dengan ketentuan masing-masing program.',
+      },
+      {
         q: 'Apakah ada biaya administrasi atau potongan dari donasi saya?',
         keywords: 'biaya administrasi potongan donasi fee',
-        answer: 'Kami berupaya agar donasi Anda tersalurkan semaksimal mungkin. Terdapat biaya transaksi kecil dari payment gateway (Flip) yang bersifat standar industri. Detail biaya dapat dilihat pada halaman donasi saat memilih metode pembayaran. Yayasan kami tidak mengambil keuntungan pribadi dari dana yang diamanahkan.',
+        answer: '<strong>Ya.</strong> Sebesar 50% dari dana program yang terkumpul dialokasikan untuk kebutuhan operasional program, sebagaimana dijelaskan pada kebijakan dana operasional di atas. Selain itu, terdapat biaya transaksi kecil dari payment gateway (Flip) yang bersifat standar industri. Detail biaya dapat dilihat pada halaman donasi saat memilih metode pembayaran. Yayasan kami tidak mengambil keuntungan pribadi dari dana yang diamanahkan.',
       },
       {
         q: 'Pertanyaan saya tidak ada di sini. Ke mana saya harus bertanya?',
