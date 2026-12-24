@@ -75,7 +75,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apakah kafarat yang dibayarkan melalui yayasan sah secara syariat?',
         keywords: 'diterima sah syariat fikih',
-        answer: 'Penyaluran kafarat melalui lembaga amil yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
+        answer: 'Penyaluran kafarat melalui lembaga yang dipercaya sebagai wakil penyaluran yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
       },
     ],
   },

@@ -20,3 +20,17 @@ export function formatRupiahCompact(n: number | null | undefined): string {
   if (n >= 1_000) return `Rp ${Math.round(n / 1000)} rb`;
   return `Rp ${n}`;
 }
+
+const tanggalWib = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Asia/Jakarta',
+});
+
+/** "11 Desember 2026" (WIB). Missing or invalid → null. */
+export function formatTanggal(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : tanggalWib.format(d);
+}
