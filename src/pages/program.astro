@@ -8,6 +8,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
 import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
+import { dedupeCampaigns, tidyTitle } from '../data/program-list';
 
 // SSR: list all published CMS campaigns; fall back to the static programs.ts
 // when the DB is empty / unreachable.
@@ -16,9 +17,9 @@ const rows = dbPrograms.length > 0
   ? dbPrograms
   : fallbackPrograms.map((p) => ({ ...p, donasi_url: donasiUrl(p.slug) }));
 // Filter and card label both come from the parent program (data/program-induk.ts).
-const programs = rows.map((p) => {
+const programs = dedupeCampaigns(rows).map((p) => {
   const induk = programInduk(p);
-  return { ...p, category: induk, tag: induk };
+  return { ...p, title: tidyTitle(p.title), alt: tidyTitle(p.alt), category: induk, tag: induk };
 });
 const categories = PROGRAM_INDUK
   .map((name) => ({ name, count: programs.filter((p) => p.category === name).length }))
@@ -55,7 +56,7 @@ const categories = PROGRAM_INDUK
           Semua program yang<br/>bisa Anda <em>titipkan</em>.
         </h1>
         <p class="lede program-page-lede">
-          Pilih kategori untuk menyaring program, atau lihat semua sekaligus. Setiap program adalah jembatan antara niat baik Anda dan mereka yang sedang menunggu bantuan.
+          Pilih kategori atau cari judul program. Setiap program adalah jembatan antara niat baik Anda dan mereka yang sedang menunggu bantuan.
         </p>
 
         <div class="category-filter" role="tablist" aria-label="Filter kategori program">
@@ -70,6 +71,15 @@ const categories = PROGRAM_INDUK
             </button>
           ))}
         </div>
+
+        {/* Search and paging need JS: without it all cards are simply listed. */}
+        <div class="program-tools" id="program-tools" hidden>
+          <label class="program-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="program-search" aria-label="Cari program" placeholder="Cari program, mis. kafarat sumpah" autocomplete="off" />
+          </label>
+          <p class="program-status" id="program-status" role="status" tabindex="-1"></p>
+        </div>
       </div>
 
       <div class="programs-grid" id="programs-grid">
@@ -77,8 +87,14 @@ const categories = PROGRAM_INDUK
       </div>
 
       <div class="program-empty" id="programs-empty" hidden>
-        <p>Tidak ada program untuk kategori ini.</p>
+        <p>Tidak ada program yang cocok. Coba kata lain atau pilih kategori Semua.</p>
       </div>
+
+      <nav class="program-pager" id="program-pager" aria-label="Halaman daftar program" hidden>
+        <button type="button" class="btn btn-ghost" id="program-prev">← Sebelumnya</button>
+        <span id="program-page"></span>
+        <button type="button" class="btn btn-ghost" id="program-next">Selanjutnya →</button>
+      </nav>
     </div>
   </section>
 
@@ -86,27 +102,64 @@ const categories = PROGRAM_INDUK
 
   <script is:inline>
     (function() {
+      var $ = function(id) { return document.getElementById(id); };
       var chips = document.querySelectorAll('.filter-chip');
-      var cards = document.querySelectorAll('#programs-grid .program-card');
-      var empty = document.getElementById('programs-empty');
-      if (!chips.length || !cards.length) return;
-      function apply(filter) {
-        var visible = 0;
-        cards.forEach(function(c) {
-          var match = filter === 'all' || c.getAttribute('data-category') === filter;
-          c.hidden = !match;
-          if (match) visible++;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#programs-grid .program-card'));
+      var search = $('program-search'), status = $('program-status'), pager = $('program-pager');
+      var prev = $('program-prev'), next = $('program-next');
+      if (!cards.length) return;
+
+      var narrow = window.matchMedia('(max-width: 640px)');
+      var filter = 'all', page = 1;
+      var norm = function(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+      var texts = cards.map(function(c) {
+        return norm(c.querySelector('h3').textContent + ' ' + c.getAttribute('data-category'));
+      });
+
+      function render() {
+        var words = norm(search.value).split(' ');
+        var size = narrow.matches ? 4 : 6;
+        var hits = cards.filter(function(c, i) {
+          return (filter === 'all' || c.getAttribute('data-category') === filter) &&
+            words.every(function(w) { return texts[i].indexOf(w) !== -1; });
         });
-        if (empty) empty.hidden = visible > 0;
+        var pages = Math.max(1, Math.ceil(hits.length / size));
+        page = Math.min(page, pages);
+        var from = (page - 1) * size;
+        var shown = hits.slice(from, from + size);
+        cards.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
+        $('programs-empty').hidden = hits.length > 0;
+        status.textContent = hits.length
+          ? 'Menampilkan ' + (from + 1) + '–' + (from + shown.length) + ' dari ' + hits.length + ' program'
+          : '0 program';
+        pager.hidden = pages < 2;
+        $('program-page').textContent = 'Halaman ' + page + ' dari ' + pages;
+        prev.disabled = page === 1;
+        next.disabled = page === pages;
       }
+      function go(step) {
+        page += step;
+        render();
+        status.focus({ preventScroll: true });
+        $('program-tools').scrollIntoView({ block: 'start' });
+      }
+
       chips.forEach(function(chip) {
         chip.addEventListener('click', function() {
           chips.forEach(function(c) { c.classList.remove('is-active'); c.setAttribute('aria-selected', 'false'); });
           chip.classList.add('is-active');
           chip.setAttribute('aria-selected', 'true');
-          apply(chip.getAttribute('data-filter'));
+          filter = chip.getAttribute('data-filter');
+          page = 1;
+          render();
         });
       });
+      search.addEventListener('input', function() { page = 1; render(); });
+      prev.addEventListener('click', function() { go(-1); });
+      next.addEventListener('click', function() { go(1); });
+      narrow.addEventListener('change', render);
+      $('program-tools').hidden = false;
+      render();
     })();
   </script>
 </Base>

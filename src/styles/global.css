@@ -1860,6 +1860,58 @@ body:has(.not-found) .nav-inner {
 
 .program-card[hidden] { display: none; }
 
+/* /program list: banners are about 2:1 and carry text, so don't crop them to 4:3. */
+#programs-grid .program-card { grid-column: auto; }
+#programs-grid .program-img { aspect-ratio: 2 / 1; }
+#programs-grid .program-body { padding: 22px 24px 24px; }
+#programs-grid .program-body h3 { font-size: 22px; line-height: 1.15; }
+
+.program-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+  scroll-margin-top: 110px;
+}
+.program-tools[hidden], .program-pager[hidden] { display: none; }
+.program-search { position: relative; flex: 0 1 420px; }
+.program-search svg {
+  position: absolute;
+  left: 14px; top: 50%;
+  width: 18px; height: 18px;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.program-search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+}
+.program-search input::placeholder { color: var(--ink-2); opacity: 1; }
+.program-search input:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+.program-status { margin: 0; font-size: 14px; color: var(--ink-2); outline: none; }
+.program-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 32px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.program-pager .btn { padding: 12px 20px; }
+.program-pager .btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+
 .program-empty {
   text-align: center;
   padding: 64px 0;
@@ -1877,6 +1929,8 @@ body:has(.not-found) .nav-inner {
   .program-page-head .display { font-size: clamp(28px, 7vw, 36px); }
   .filter-chip { padding: 8px 14px; font-size: 11px; }
   .category-filter { gap: 8px; }
+  .program-search { flex-basis: 100%; }
+  .program-pager span { order: -1; flex-basis: 100%; text-align: center; }
   .programs-foot { margin-top: 36px; }
   .breadcrumb { font-size: 10px; letter-spacing: 0.12em; gap: 8px; }
 }
