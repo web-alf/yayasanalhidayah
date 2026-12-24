@@ -90,3 +90,9 @@ export const homePrograms: HomeProgram[] = [
     donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/awali-pagi-dengan-sedekah',
   },
 ];
+
+/**
+ * The one program count shown on the homepage, /program and /tentang-kami. A
+ * program is a parent program; the donation pages under it are "kampanye".
+ */
+export const PROGRAM_COUNT = homePrograms.length;

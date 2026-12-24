@@ -7,6 +7,7 @@ import ProgramCard from '../components/ProgramCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
+import { PROGRAM_COUNT } from '../data/home-programs';
 import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
 import { dedupeCampaigns, tidyTitle } from '../data/program-list';
 
@@ -56,7 +57,7 @@ const categories = PROGRAM_INDUK
           Semua program yang<br/>bisa Anda <em>titipkan</em>.
         </h1>
         <p class="lede program-page-lede">
-          Pilih kategori atau cari judul program. Setiap program adalah jembatan antara niat baik Anda dan mereka yang sedang menunggu bantuan.
+          Ada <strong>{PROGRAM_COUNT} program</strong> dengan {programs.length} kampanye donasi. Pilih program atau cari judul kampanyenya. Setiap program adalah jembatan antara niat baik Anda dan mereka yang sedang menunggu bantuan.
         </p>
 
         <div class="category-filter" role="tablist" aria-label="Filter kategori program">
@@ -76,7 +77,7 @@ const categories = PROGRAM_INDUK
         <div class="program-tools" id="program-tools" hidden>
           <label class="program-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input type="search" id="program-search" aria-label="Cari program" placeholder="Cari program, mis. kafarat sumpah" autocomplete="off" />
+            <input type="search" id="program-search" aria-label="Cari kampanye" placeholder="Cari kampanye, mis. kafarat sumpah" autocomplete="off" />
           </label>
           <p class="program-status" id="program-status" role="status" tabindex="-1"></p>
         </div>
@@ -87,10 +88,10 @@ const categories = PROGRAM_INDUK
       </div>
 
       <div class="program-empty" id="programs-empty" hidden>
-        <p>Tidak ada program yang cocok. Coba kata lain atau pilih kategori Semua.</p>
+        <p>Tidak ada kampanye yang cocok. Coba kata lain atau pilih Semua.</p>
       </div>
 
-      <nav class="program-pager" id="program-pager" aria-label="Halaman daftar program" hidden>
+      <nav class="program-pager" id="program-pager" aria-label="Halaman daftar kampanye" hidden>
         <button type="button" class="btn btn-ghost" id="program-prev">← Sebelumnya</button>
         <span id="program-page"></span>
         <button type="button" class="btn btn-ghost" id="program-next">Selanjutnya →</button>
@@ -130,8 +131,8 @@ const categories = PROGRAM_INDUK
         cards.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
         $('programs-empty').hidden = hits.length > 0;
         status.textContent = hits.length
-          ? 'Menampilkan ' + (from + 1) + '–' + (from + shown.length) + ' dari ' + hits.length + ' program'
-          : '0 program';
+          ? 'Menampilkan ' + (from + 1) + '–' + (from + shown.length) + ' dari ' + hits.length + ' kampanye'
+          : '0 kampanye';
         pager.hidden = pages < 2;
         $('program-page').textContent = 'Halaman ' + page + ' dari ' + pages;
         prev.disabled = page === 1;

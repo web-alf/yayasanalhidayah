@@ -1,6 +1,7 @@
 ---
 import type { HeroSlide } from '../lib/supabase/types';
 import { LEGAL } from '../data/legal';
+import { PROGRAM_COUNT } from '../data/home-programs';
 
 interface Props {
   slides?: HeroSlide[];
@@ -67,7 +68,7 @@ const images = (slides && slides.length > 0)
         <div class="lbl">Berbadan Hukum</div>
       </div>
       <div class="hero-meta-item hero-fade" style="--d:4">
-        <div class="num" data-counter="5"></div>
+        <div class="num" data-counter={PROGRAM_COUNT}></div>
         <div class="lbl">Program Aktif</div>
       </div>
     </div>
