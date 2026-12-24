@@ -9,7 +9,7 @@ import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
 import { PROGRAM_COUNT } from '../data/home-programs';
 import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
-import { dedupeCampaigns, tidyTitle } from '../data/program-list';
+import { dedupeCampaigns, sapaanAnda, tidyTitle } from '../data/program-list';
 
 // SSR: list all published CMS campaigns; fall back to the static programs.ts
 // when the DB is empty / unreachable.
@@ -20,7 +20,14 @@ const rows = dbPrograms.length > 0
 // Filter and card label both come from the parent program (data/program-induk.ts).
 const programs = dedupeCampaigns(rows).map((p) => {
   const induk = programInduk(p);
-  return { ...p, title: tidyTitle(p.title), alt: tidyTitle(p.alt), category: induk, tag: induk };
+  return {
+    ...p,
+    title: sapaanAnda(tidyTitle(p.title)),
+    alt: sapaanAnda(tidyTitle(p.alt)),
+    description: sapaanAnda(p.description),
+    category: induk,
+    tag: induk,
+  };
 });
 const categories = PROGRAM_INDUK
   .map((name) => ({ name, count: programs.filter((p) => p.category === name).length }))

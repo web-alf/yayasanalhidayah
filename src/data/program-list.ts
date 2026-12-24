@@ -13,6 +13,16 @@ export function tidyTitle(title: string): string {
     i > 0 && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1));
 }
 
+// Words ending in -mu where it is not "your".
+const NOT_YOUR = /^(ilmu|berilmu|temu|bertemu|ketemu|tamu|bertamu|jamu|semu|jemu|assalamu)$/i;
+
+/** Campaign copy synced from WordPress mixes "kamu" and "Anda"; the site uses "Anda". */
+export function sapaanAnda(text: string): string {
+  return text
+    .replace(/(?<!\p{L})(kamu|kalian)(?!\p{L})/giu, 'Anda')
+    .replace(/(?<!\p{L})(\p{L}{2,})mu(?!\p{L})/giu, (w, noun) => (NOT_YOUR.test(w) ? w : `${noun} Anda`));
+}
+
 // Near-identical titles, checked by hand: hidden slug → the campaign shown instead.
 // Both hidden campaigns no longer have a donation page (checked 24 Dec 2026).
 const DUPLICATE_OF: Record<string, string> = {

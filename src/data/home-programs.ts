@@ -34,7 +34,7 @@ export const homePrograms: HomeProgram[] = [
   {
     tag: 'Fidyah',
     summary: "Penunaian fidyah sebagai ganti puasa Ramadan bagi yang tidak mampu berpuasa karena uzur tertentu.",
-    title: 'Lunasi Hutang Puasamu, Dengan Bayar Fidyahmu!',
+    title: 'Lunasi Hutang Puasa Anda dengan Membayar Fidyah',
     image: '/fav-program/2.webp',
     alt: 'Tunaikan fidyah bersama Al-Hidayah',
     body: [
@@ -51,13 +51,13 @@ export const homePrograms: HomeProgram[] = [
     image: '/fav-program/3.jpg',
     alt: "Wakaf Al-Qur'an untuk santri",
     body: [
-      'Masih banyak santri yang harus:',
+      'Masih banyak santri yang:',
       [
-        'Ngaji pakai mushaf yang lusuh dan sobek',
-        'Gantian karena mushafnya terbatas banget',
-        'Belum punya Al-Qur’an sendiri...',
+        'Mengaji dengan mushaf yang lusuh dan sobek',
+        'Bergantian karena jumlah mushaf sangat terbatas',
+        'Belum memiliki Al-Qur’an sendiri',
       ],
-      'Mereka butuh bantuan kita. Dan wakaf kamu bisa jadi jawaban.',
+      'Mereka membutuhkan bantuan kita, dan wakaf Anda bisa menjadi jawabannya.',
     ],
     cta: 'Ikut Berwakaf',
     donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/siapkan-hadiah-terbaik-untuk-orangtua',
