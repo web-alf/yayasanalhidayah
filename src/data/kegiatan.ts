@@ -1,30 +1,109 @@
-// Dokumentasi kegiatan di halaman /tentang-kami.
+// Dokumentasi kegiatan di beranda dan /tentang-kami.
 //
 // Struktur folder: public/kegiatan/<key>/<key>-<nomor>.webp  (nomor mulai dari 1,
 // berurutan). Contoh: public/kegiatan/packing-sembako/packing-sembako-3.webp
 //
-// Menambah foto: taruh file dengan pola nama di atas, lalu naikkan `count`.
-// Menambah kegiatan: buat folder baru, lalu tambah satu baris di `kegiatanList`.
+// Menambah foto: taruh file dengan pola nama di atas, lalu tambah satu caption di
+// `foto` dengan urutan yang sama. Menambah kegiatan: buat folder baru, lalu tambah
+// satu entri di `kegiatanList`.
+//
+// Caption hanya menulis yang terlihat di foto. `tanggal` diisi hanya kalau ada
+// buktinya (artikel, laporan); kalau belum pasti, kosongkan, jangan ditebak.
 //
 // Catatan privasi: foto memuat wajah penerima manfaat (termasuk anak). Pastikan
 // ada persetujuan dari yang bersangkutan/wali sebelum dipublikasikan.
+export type Tahap = 'Persiapan paket' | 'Penyaluran' | 'Kunjungan';
+
 export interface Kegiatan {
   key: string;
   label: string;
-  /** Jumlah foto di folder kegiatan ini. */
-  count: number;
+  tahap: Tahap;
+  /** Nama kegiatan yang tampil di caption tiap foto. */
+  acara: string;
+  tanggal?: string;
+  /** Satu caption per foto, urut sesuai nomor file. */
+  foto: string[];
 }
 
 export const kegiatanList: Kegiatan[] = [
-  { key: 'santunan-yatim', label: 'Santunan Anak Yatim', count: 5 },
-  { key: 'kunjungan-darul-falah', label: 'Kunjungan Ponpes Darul Falah', count: 5 },
-  { key: 'distribusi-kafarat', label: 'Distribusi Kafarat', count: 5 },
-  { key: 'packing-sembako', label: 'Packing Sembako', count: 10 },
-  { key: 'wakaf-quran', label: 'Implementasi Wakaf Quran Alhidayah', count: 2 },
+  {
+    key: 'santunan-yatim',
+    label: 'Santunan Anak Yatim',
+    tahap: 'Penyaluran',
+    acara: 'Santunan anak yatim, Haul Akbar Masyayikh Ponpes Darul Falah',
+    tanggal: '11 Oktober 2026',
+    foto: [
+      'Anak-anak penerima santunan bersama pendamping di atas panggung.',
+      'Pendamping menyapa anak-anak penerima santunan.',
+      'Foto bersama penerima santunan dengan bingkisan yayasan.',
+      'Penerima santunan dengan bingkisan di depan mereka.',
+      'Kelompok penerima santunan lainnya di atas panggung.',
+    ],
+  },
+  {
+    key: 'kunjungan-darul-falah',
+    label: 'Kunjungan Ponpes Darul Falah',
+    tahap: 'Kunjungan',
+    acara: 'Kunjungan ke Ponpes Darul Falah',
+    foto: [
+      'Perbincangan bersama saat kunjungan.',
+      'Suasana pertemuan di ruang belajar.',
+      'Obrolan bersama di ruang belajar.',
+      'Suasana akrab saat berbincang.',
+      'Diskusi bersama dalam kunjungan.',
+    ],
+  },
+  {
+    key: 'distribusi-kafarat',
+    label: 'Distribusi Kafarat',
+    tahap: 'Penyaluran',
+    acara: 'Distribusi kafarat',
+    tanggal: 'Februari 2026',
+    foto: [
+      'Paket diserahkan kepada warga di dekat rumahnya.',
+      'Warga menerima paket di halaman rumah.',
+      'Warga menerima paket di samping rumahnya.',
+      'Dua warga menerima paket di teras rumah.',
+      'Tim penyalur bersama warga di depan rumah.',
+    ],
+  },
+  {
+    key: 'packing-sembako',
+    label: 'Packing Sembako',
+    tahap: 'Persiapan paket',
+    acara: 'Packing sembako',
+    foto: [
+      'Bahan makanan disortir untuk isi paket.',
+      'Bahan makanan dibagi ke dalam kantong paket.',
+      'Kantong paket mulai terkumpul di selasar.',
+      'Kantong paket diisi secara bergantian.',
+      'Minyak goreng dan makanan kaleng disiapkan untuk paket.',
+      'Kantong paket diisi di samping kardus minyak goreng.',
+      'Paket diisi satu per satu.',
+      'Kantong paket yang sudah terisi dikumpulkan.',
+      'Kantong paket ditata di lantai.',
+      'Paket yang sudah dikemas, sebelum disalurkan.',
+    ],
+  },
+  {
+    key: 'wakaf-quran',
+    label: 'Implementasi Wakaf Quran Alhidayah',
+    tahap: 'Penyaluran',
+    acara: 'Wakaf Qur\'an Alhidayah',
+    foto: [
+      'Santri bersama mushaf Al-Qur\'an yang diterima.',
+      'Foto bersama santri dengan mushaf Al-Qur\'an.',
+    ],
+  },
 ];
 
+/** "Packing sembako" atau "Distribusi kafarat · Februari 2026". */
+export const keterangan = (k: Pick<Kegiatan, 'acara' | 'tanggal'>) =>
+  [k.acara, k.tanggal].filter(Boolean).join(' · ');
+
 export const kegiatanImages = (k: Kegiatan) =>
-  Array.from({ length: k.count }, (_, i) => ({
+  k.foto.map((caption, i) => ({
     src: `/kegiatan/${k.key}/${k.key}-${i + 1}.webp`,
-    alt: `${k.label} - dokumentasi ${i + 1}`,
+    alt: `${k.tahap}: ${caption}`,
+    caption,
   }));

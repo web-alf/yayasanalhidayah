@@ -3,7 +3,7 @@
 // Tiap kartu berisi carousel fotonya sendiri (satu foto per tampilan, panah + penghitung).
 // Baris kartu digeser horizontal (scroll-snap) untuk melihat kartu lainnya.
 // Data: src/data/kegiatan.ts. Dipakai di beranda dan /tentang-kami.
-import { kegiatanList, kegiatanImages } from '../data/kegiatan';
+import { kegiatanList, kegiatanImages, keterangan } from '../data/kegiatan';
 const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k) }));
 ---
 
@@ -15,6 +15,11 @@ const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k)
           {k.images.map((img, n) => (
             <figure class="kg-slide" aria-roledescription="slide" aria-label={`${n + 1} dari ${k.images.length}`}>
               <img src={img.src} alt={img.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async" width="640" height="480" />
+              <figcaption>
+                <span class={`kg-tahap${k.tahap === 'Penyaluran' ? ' kg-tahap--salur' : ''}`}>{k.tahap}</span>
+                <span class="kg-cap">{img.caption}</span>
+                <span class="kg-info">{keterangan(k)}</span>
+              </figcaption>
             </figure>
           ))}
         </div>
@@ -87,10 +92,19 @@ const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k)
   }
   .kg-track::-webkit-scrollbar { display: none; }
   .kg-track:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-  .kg-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+  .kg-slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; }
   .kg-slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .kg-slide figcaption { flex: 1; padding: 12px 16px 14px; background: var(--paper); }
+  .kg-tahap {
+    display: inline-block; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
+    font-size: 11.5px; font-weight: 600; background: var(--accent); color: var(--on-accent);
+  }
+  .kg-tahap--salur { background: #1E5FA3; color: #fff; }
+  .kg-cap { display: block; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .kg-info { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+  /* Tengah foto (rasio 4:3 = 75% lebar), bukan tengah foto + caption. */
   .kg-nav {
-    position: absolute; top: 50%; transform: translateY(-50%);
+    position: absolute; top: 0; margin-top: 37.5%; transform: translateY(-50%);
     width: 34px; height: 34px; border-radius: 10px; border: none; cursor: pointer;
     display: grid; place-items: center;
     background: rgba(255, 255, 255, 0.92); color: #1A2238;
@@ -103,7 +117,7 @@ const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k)
   .kg-nav--prev { left: 8px; }
   .kg-nav--next { right: 8px; }
   .kg-count {
-    position: absolute; right: 8px; bottom: 8px; padding: 3px 9px; border-radius: 8px;
+    position: absolute; right: 8px; top: 8px; padding: 3px 9px; border-radius: 8px;
     background: rgba(14, 21, 37, 0.72); color: #fff; font-size: 11px; letter-spacing: 0.04em;
   }
   .kg-body { padding: 14px 16px 16px; border-top: 1px solid var(--line-strong); }

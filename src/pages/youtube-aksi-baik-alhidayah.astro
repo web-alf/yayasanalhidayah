@@ -69,10 +69,10 @@ const faq = [
 // Real penyaluran photos (Feb 2026). Alt text stays factual — it describes only
 // what is visible, not a program name the photo cannot prove.
 const galeri = [
-  { src: '/dokumentasi/dok-1.webp', alt: 'Serah terima bantuan kepada penerima manfaat' },
-  { src: '/dokumentasi/dok-2.webp', alt: 'Penyaluran bantuan di halaman rumah warga' },
-  { src: '/dokumentasi/dok-3.webp', alt: 'Bantuan diterima langsung oleh penerima manfaat' },
-  { src: '/dokumentasi/dok-4.webp', alt: 'Penyerahan bantuan kepada penerima manfaat' },
+  { src: '/dokumentasi/dok-1.webp', alt: 'Tim penyalur bersama warga di rumahnya.' },
+  { src: '/dokumentasi/dok-2.webp', alt: 'Warga menerima paket di samping rumahnya.' },
+  { src: '/dokumentasi/dok-3.webp', alt: 'Warga menerima paket di depan rumahnya.' },
+  { src: '/dokumentasi/dok-4.webp', alt: 'Warga menerima paket di teras rumah.' },
 ];
 
 // Bare title — the SEO admin's page template appends the site name.
@@ -265,7 +265,7 @@ const description = 'Masih memiliki kewajiban kafarat? Pelajari, hitung dengan k
           {galeri.map((g) => (
             <figure class="kf-shot">
               <img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="720" height="960" />
-              <figcaption>{g.alt}</figcaption>
+              <figcaption><strong>Penyaluran</strong> · {g.alt}<br />Distribusi kafarat · Februari 2026</figcaption>
             </figure>
           ))}
         </div>
