@@ -20,13 +20,13 @@ export const homePrograms: HomeProgram[] = [
   {
     tag: 'Kafarat',
     summary: "Penunaian kafarat, antara lain karena melanggar sumpah atau pelanggaran puasa Ramadan yang mewajibkan kafarat.",
-    title: 'Pernah Melanggar Sumpah atau Melakukan Hubungan Suami Istri di Siang Hari Ramadan?',
+    title: 'Kafarat Sumpah & Kafarat Ramadan',
     image: '/fav-program/1.webp',
     alt: 'Tunaikan kafarat, raih ampunan dan taubat',
     body: [
-      'Ada pelanggaran tertentu yang memiliki ketentuan kafarat dalam Islam.',
-      'Jika pernah melanggar sumpah atas nama Allah atau melakukan hubungan suami istri pada siang hari Ramadan saat berpuasa dan memenuhi syarat yang mewajibkan kafarat, penting untuk memahami ketentuan penunaiannya.',
+      'Ada pelanggaran tertentu yang memiliki ketentuan kafarat dalam Islam, antara lain melanggar sumpah atas nama Allah dan pelanggaran tertentu saat puasa Ramadan.',
       'Jangan sampai kewajiban yang seharusnya dipahami justru terabaikan karena kurangnya pengetahuan.',
+      'Jenis, ketentuan, dan cara perhitungannya dijelaskan di halaman program.',
     ],
     cta: 'Bayar Kafarat',
     donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/raih-ampunan-dan-rahmat-dengan-bayar-kafarat',
