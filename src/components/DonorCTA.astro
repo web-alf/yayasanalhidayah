@@ -6,7 +6,7 @@ const cta = (settings.donorcta ?? {}) as Record<string, string>;
 const contact = (settings.contact ?? {}) as Record<string, string>;
 const whatsapp = contact.whatsapp || '6285177007772';
 
-const heading = cta.heading || 'Jangan pulang dengan <em>kewajiban</em><br/>yang belum selesai.';
+const heading = cta.heading || 'Jaga kebaikan<br/>tetap <em>berlanjut</em>.';
 const description = cta.description || 'Dengan menjadi <strong style="color: var(--accent); font-weight: 600;">donatur tetap</strong>, Anda ikut menjaga agar setiap amanah hari ini tidak berhenti di hari esok.';
 const items = (cta.items || 'Wakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan.').split('\n').filter(Boolean);
 const primaryText = cta.cta_primary_text || 'Daftar Donatur Tetap';

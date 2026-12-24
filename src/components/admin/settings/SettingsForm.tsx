@@ -123,7 +123,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
             <CardContent className="space-y-3">
               <div className="space-y-1.5">
                 <Label className="text-xs">Heading</Label>
-                <Input value={donorcta.heading ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, heading: e.target.value }))} placeholder="Jangan pulang dengan kewajiban yang belum selesai." />
+                <Input value={donorcta.heading ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, heading: e.target.value }))} placeholder="Jaga kebaikan tetap berlanjut." />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Deskripsi</Label>

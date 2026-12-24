@@ -20,7 +20,7 @@ export const programs: Program[] = [
     slug: 'kewajiban-itu-tidak-hilang-meski-sudah-lama-berlalu',
     image: '/program/program-kafarat-kewajiban.webp',
     alt: 'Kewajiban Kafarat yang Tidak Hilang',
-    description: 'Sumpah yang terlanjur terucap dan terlanggar tetap menjadi tanggungan, meski waktu telah lama berlalu. Tunaikan kafaratnya sekarang dan lepaskan beban yang selama ini menggelayuti hati.',
+    description: 'Sumpah yang terucap lalu terlanggar memiliki ketentuan kafarat. Penunaiannya dapat Anda titipkan melalui kampanye ini.',
   },
   {
     title: 'Dana Siaga Bencana: Siapkan Bantuan Sebelum Musibah Terjadi',
@@ -59,13 +59,13 @@ export const programs: Program[] = [
     description: 'Setiap kafarat yang ditunaikan adalah jalan meraih ampunan sekaligus rahmat — menebus diri, sekaligus menolong saudara sesama yang berhak menerima.',
   },
   {
-    title: 'Jangan Biarkan Kafarat Sumpah Anda Menggantung Hingga Hari Kiamat',
+    title: 'Selesaikan Kafarat Sumpah Anda',
     category: 'Kafarat',
     tag: 'Kafarat',
     slug: 'jangan-biarkan-kafarat-sumpahmu-menggantung-hingga-hari-kiamat',
     image: '/program/program-kafarat-sumpah.webp',
-    alt: 'Jangan Biarkan Kafarat Sumpah Anda Menggantung',
-    description: 'Sumpah yang belum ditebus terus menggantung sebagai tanggungan. Selesaikan sekarang juga, sebelum terlambat dan menanggung bebannya lebih lama.',
+    alt: 'Selesaikan Kafarat Sumpah Anda',
+    description: 'Kafarat sumpah Anda dapat dititipkan melalui kampanye ini untuk disalurkan kepada yang berhak menerimanya.',
   },
   {
     title: 'Tebus Sumpah yang Pernah Anda Ucap',
@@ -83,7 +83,7 @@ export const programs: Program[] = [
     slug: 'sempurnakan-taubatmu-tunaikan-kafarat',
     image: '/program/program-kafarat.webp',
     alt: 'Sempurnakan Taubat Anda, Tunaikan Kafarat',
-    description: 'Pernahkah mengucap sumpah atas nama Allah SWT dan melanggarnya? Atau melakukan jima\' siang hari di bulan Ramadan? Tunaikan Kafarat Anda Segera...!! Jangan biarkan kesalahan masa lalu tetap menghantui — sekarang adalah waktu memperbaiki diri.',
+    description: 'Untuk Anda yang melanggar sumpah atas nama Allah SWT atau melakukan jima\' pada siang hari di bulan Ramadan, kafaratnya dapat ditunaikan melalui kampanye ini.',
   },
 ];
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { Glob } from 'bun';
 import { ejaanBaku, ejaanBakuHtml } from '../lib/ejaan';
-import { dedupeCampaigns, sapaanAnda, tidyCopy, tidyTitle } from './program-list';
+import { campaignCopy, dedupeCampaigns, sapaanAnda, tidyCopy, tidyTitle } from './program-list';
 
 test('ALL CAPS titles become Title Case, others are untouched', () => {
   expect(tidyTitle("JANGAN BIARKAN KAFARAT JIMA' TERUS MENJADI TANGGUNGAN")).toBe("Jangan Biarkan Kafarat Jima' Terus Menjadi Tanggungan");
@@ -58,6 +58,29 @@ test('no informal address or non-standard spelling in the copy of public pages',
         .replace(/\/[\w./-]+/g, '')
         .replace(/(['"])(jima|wakaf-quran)\1|^\s*jima:/g, ''); // ids and object keys
       if (/(?<!\p{L})(kak|kakak|banget)(?!\p{L})/iu.test(copy) || sapaanAnda(copy) !== copy || ejaanBaku(copy) !== copy) hits.push(`${path}:${i + 1} ${line.trim()}`);
+    });
+  }
+  expect(hits).toEqual([]);
+});
+
+// Wording that presses on guilt or fear.
+const PRESSURE = /menunda kehidupan|jangan (pulang|biarkan|sampai|tunda|tunggu|abaikan|hanya menyesali)|menggantung|kiamat|sebelum terlambat|menghantui|menggelayuti|(?<!\p{L})segera(?!\p{L})|!!/iu;
+
+test('campaign copy that presses on guilt is replaced', () => {
+  const show = (slug: string, title: string, description = '') => Object.values(campaignCopy({ slug, title, alt: title, description })).join(' ');
+  expect(show('jangan-biarkan-kafaratmu-menggantung-hingga-hari-kiamat', 'Jangan Biarkan Kafaratmu Menggantung Hingga Hari Kiamat')).not.toMatch(PRESSURE);
+  expect(show('sempurnakan-taubatmu-tunaikan-kafarat', 'Sempurnakan Taubatmu, Tunaikan Kafarat', 'Tunaikan Kafaratmu Segera...!!')).not.toMatch(PRESSURE);
+  expect(show('lain', 'Bayar Fidyahmu!')).toContain('Bayar Fidyah Anda!');
+});
+
+test('no pressuring wording in the copy of public pages', async () => {
+  const hits: string[] = [];
+  for await (const f of new Glob('{pages,components,layouts,data,lib/seo}/**/*.{astro,ts,tsx}').scan('src')) {
+    const path = f.replaceAll('\\', '/');
+    if (/\.test\.ts$|\/admin\/|\/api\//.test(path)) continue;
+    (await Bun.file(`src/${path}`).text()).split('\n').forEach((line, i) => {
+      const copy = line.replace(/[\w-]*-[\w-]*-[\w-]*/g, '').replace(/!!(?=[\w(])/g, ''); // slugs, and !! in code
+      if (PRESSURE.test(copy)) hits.push(`${path}:${i + 1} ${line.trim()}`);
     });
   }
   expect(hits).toEqual([]);

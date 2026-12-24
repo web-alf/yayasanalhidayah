@@ -97,7 +97,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana jika saya punya utang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
         keywords: 'utang puasa belum dibayar bertahun tahun lama',
-        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh utang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini. Jangan tunda lagi — lebih cepat ditunaikan, lebih tenang hati Anda.',
+        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh utang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini.',
       },
     ],
   },

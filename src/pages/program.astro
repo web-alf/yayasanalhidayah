@@ -9,7 +9,7 @@ import { getPrograms } from '../lib/supabase/queries/marketing';
 import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
 import { PROGRAM_COUNT } from '../data/home-programs';
 import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
-import { dedupeCampaigns, tidyCopy } from '../data/program-list';
+import { campaignCopy, dedupeCampaigns } from '../data/program-list';
 
 // SSR: list all published CMS campaigns; fall back to the static programs.ts
 // when the DB is empty / unreachable.
@@ -22,9 +22,7 @@ const programs = dedupeCampaigns(rows).map((p) => {
   const induk = programInduk(p);
   return {
     ...p,
-    title: tidyCopy(p.title),
-    alt: tidyCopy(p.alt),
-    description: tidyCopy(p.description),
+    ...campaignCopy(p),
     category: induk,
     tag: induk,
   };

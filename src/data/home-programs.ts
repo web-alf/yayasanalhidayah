@@ -25,7 +25,6 @@ export const homePrograms: HomeProgram[] = [
     alt: 'Tunaikan kafarat, raih ampunan dan taubat',
     body: [
       'Ada pelanggaran tertentu yang memiliki ketentuan kafarat dalam Islam, antara lain melanggar sumpah atas nama Allah dan pelanggaran tertentu saat puasa Ramadan.',
-      'Jangan sampai kewajiban yang seharusnya dipahami justru terabaikan karena kurangnya pengetahuan.',
       'Jenis, ketentuan, dan cara perhitungannya dijelaskan di halaman program.',
     ],
     cta: 'Bayar Kafarat',

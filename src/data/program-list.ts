@@ -28,6 +28,42 @@ export function sapaanAnda(text: string): string {
 /** Everything a campaign title/description from WordPress needs before display. */
 export const tidyCopy = (text: string) => ejaanBaku(sapaanAnda(tidyTitle(text)));
 
+// WordPress copy that presses on guilt or fear, rewritten by hand: slug → neutral
+// text. The campaign keeps its subject; its WordPress page still has the old title.
+const NEUTRAL_COPY: Record<string, { title?: string; description?: string }> = {
+  'tunaikan-kafarat-sebelum-terlambat': { title: 'Tunaikan Kafarat Anda' },
+  'jangan-biarkan-kafarat-terus-menjadi-tanggungan': { title: 'Selesaikan Tanggungan Kafarat Anda' },
+  'kewajiban-itu-tidak-hilang-meski-sudah-lama-berlalu': {
+    description: 'Sumpah yang terucap lalu terlanggar memiliki ketentuan kafarat. Penunaiannya dapat Anda titipkan melalui kampanye ini.',
+  },
+  'sempurnakan-taubatmu-tunaikan-kafarat': {
+    description: 'Untuk Anda yang melanggar sumpah atas nama Allah SWT atau melakukan jima\' pada siang hari di bulan Ramadan, kafaratnya dapat ditunaikan melalui kampanye ini.',
+  },
+  'sempurnakan-taubatmu-tunaikan-kafarat-segera': { title: 'Sempurnakan Taubat Anda, Tunaikan Kafarat' },
+  'jangan-biarkan-kafarat-sumpahmu-menggantung-hingga-hari-kiamat': {
+    title: 'Selesaikan Kafarat Sumpah Anda',
+    description: 'Kafarat sumpah Anda dapat dititipkan melalui kampanye ini untuk disalurkan kepada yang berhak menerimanya.',
+  },
+  'jangan-biarkan-kafaratmu-menggantung-hingga-hari-kiamat': { title: 'Selesaikan Kafarat Anda' },
+  'tuntaskan-hutang-puasa-dengan-fidyah': { title: 'Tuntaskan Utang Puasa dengan Fidyah' },
+  'jangan-abaikan-kewajiban-kafarat-jima': { title: "Kafarat Jima': Kewajiban atas Pelanggaran Puasa Ramadan" },
+  'jangan-menunda-kafarat-ikhtiarkan-penunaiannya': { title: 'Pahami Ketentuan Kafarat dan Ikhtiarkan Penunaiannya' },
+  'jangan-biarkan-kafarat-menjadi-tanggungan': { title: "Selesaikan Tanggungan Kafarat Jima' Anda" },
+  'tunaikan-kafarat-jima-anda': { title: "Selesaikan Tanggungan Kafarat Jima' Anda" },
+  'tunaikan-kafarat-sumpah': { title: 'Masih Punya Tanggungan Sumpah? Tunaikan Kafaratnya' },
+  'alhidayah-tunaikan-kafarat-sekarang': { title: 'Tunaikan Kewajiban Kafarat Anda' },
+};
+
+/** The title, image alt and description of a campaign as the site shows them. */
+export function campaignCopy(p: { slug: string; title: string; alt: string; description: string }) {
+  const neutral = NEUTRAL_COPY[p.slug];
+  return {
+    title: neutral?.title ?? tidyCopy(p.title),
+    alt: neutral?.title ?? tidyCopy(p.alt),
+    description: neutral?.description ?? tidyCopy(p.description),
+  };
+}
+
 // Near-identical titles, checked by hand: hidden slug → the campaign shown instead.
 // Both hidden campaigns no longer have a donation page (checked 24 Dec 2026).
 const DUPLICATE_OF: Record<string, string> = {
