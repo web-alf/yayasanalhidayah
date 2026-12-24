@@ -19,6 +19,7 @@
   --brand-2: #2E7D5B;
   --brand-3: #1E5FA3;
   --accent: #C9A227;
+  --on-accent: #1A2238; /* text on gold: 6.5:1, brand blue is only 2.7:1 */
   --highlight: #F5E27A;
 
   --line: rgba(30, 95, 163, 0.10);
@@ -220,7 +221,7 @@ section { position: relative; }
 
 .on-deep .btn-primary {
   background: var(--accent);
-  color: var(--bg-deep);
+  color: var(--on-accent);
 }
 .on-deep .btn-primary:hover {
   background: #E0B83E;
@@ -335,7 +336,7 @@ section { position: relative; }
 /* Navbar di atas hero biru penuh (mis. /tentang-kami): terang sampai halaman di-scroll. */
 .nav--on-deep:not(.scrolled) .brand .logo-img { filter: brightness(0) invert(1); }
 .nav--on-deep:not(.scrolled) .theme-toggle { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-.nav--on-deep:not(.scrolled) .nav-donate { background: var(--accent); color: var(--bg-deep); }
+.nav--on-deep:not(.scrolled) .nav-donate { background: var(--accent); color: var(--on-accent); }
 .nav--on-deep:not(.scrolled) .nav-donate:hover { background: #E0B83E; }
 .nav--on-deep:not(.scrolled) .nav-toggle:not(.open) { color: #fff; }
 @media (min-width: 881px) {
@@ -566,8 +567,6 @@ section { position: relative; }
 .hero-C .eyebrow { color: var(--ink-on-deep-2); margin-bottom: 20px; }
 .hero-C .hero-lede { color: var(--ink-on-deep-2); }
 .hero-C .ctas { justify-content: flex-start; margin-top: 24px; }
-/* Brand blue on gold is below 4.5:1; near-black keeps the CTA readable. */
-.hero-C .btn-primary { color: #060A14; }
 
 /* Desktop: lighter scrim so the photo stays visible. The lighter gold is what
    lets it go this low while keeping hero text >= 4.5:1. */
@@ -1742,12 +1741,6 @@ body:has(.not-found) .nav-inner {
 }
 .not-found-ctas {
   justify-content: center;
-}
-.not-found .btn-primary {
-  color: #FFFFFF;
-}
-.not-found .btn-primary:hover {
-  color: #FFFFFF;
 }
 @media (max-width: 480px) {
   .not-found { padding: 120px 0 60px; }
