@@ -24,7 +24,7 @@ const sizes = new Map<string, Promise<[number, number] | null>>();
 function imageSize(url: string): Promise<[number, number] | null> {
   let size = sizes.get(url);
   if (!size) {
-    size = fetch(url, { headers: { Range: 'bytes=0-65535' }, signal: AbortSignal.timeout(3000) })
+    size = fetch(url, { headers: { Range: 'bytes=0-65535' }, signal: AbortSignal.timeout(2000), cf: { cacheEverything: true, cacheTtl: 2592000 } } as RequestInit)
       .then(async (r) => (r.ok ? parseImageSize(new Uint8Array(await r.arrayBuffer())) : null))
       .catch(() => null)
       .then((s) => { if (!s) sizes.delete(url); return s; });

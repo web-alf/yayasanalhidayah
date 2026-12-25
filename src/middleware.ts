@@ -8,6 +8,7 @@ import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
 import { movedPath } from '@/lib/seo/moved';
 import { SECURITY_HEADERS } from '@/lib/security-headers';
 import { canonicalRedirect } from '@/lib/canonical-host';
+import { edgeCacheKey, withEdgeCache } from '@/lib/edge-cache';
 
 const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
 
@@ -47,9 +48,27 @@ export const onRequest = defineMiddleware(async (context, next) => {
         status: ['GET', 'HEAD'].includes(context.request.method) ? 301 : 308,
         headers: { location: canonical },
       })
-    : await handleRequest(context, next);
+    : await respond(context, next);
   return applySecurityHeaders(response, context.url.pathname, context.url.hostname);
 });
+
+/** Article pages come from the edge cache when possible; everything else is rendered. */
+async function respond(context: APIContext, next: MiddlewareNext): Promise<Response> {
+  const key = import.meta.env.PROD ? edgeCacheKey(context.request, __BUILD_ID__) : null;
+  const render = () => handleRequest(context, next);
+  const waitUntil = (p: Promise<unknown>) => context.locals.cfContext.waitUntil(p);
+  const response = key
+    ? await withEdgeCache((caches as unknown as { default: Cache }).default, key, render, waitUntil)
+    : await render();
+
+  // Counted here, not in the page, so cached views count too.
+  const slug = context.url.pathname.match(/^\/artikel\/([^/]+)\/?$/)?.[1];
+  if (slug && response.status === 200 && context.request.method === 'GET') {
+    const supabase = context.locals.supabase ?? createSupabaseServer(context.cookies, workerEnv(), null);
+    waitUntil(Promise.resolve((supabase.rpc as any)('increment_view', { p_slug: decodeURIComponent(slug) })).catch(() => {}));
+  }
+  return response;
+}
 
 async function handleRequest(context: APIContext, next: MiddlewareNext): Promise<Response> {
   const { cookies, locals, url, redirect, request } = context;

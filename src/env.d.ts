@@ -9,6 +9,8 @@ import type { AppEnv } from '@/lib/supabase/env';
 type Runtime = import('@astrojs/cloudflare').Runtime<AppEnv>;
 
 declare global {
+  /** Set at build time in astro.config.mjs. */
+  const __BUILD_ID__: string;
   namespace App {
     interface Locals extends Runtime {
       supabase: SupabaseClient<Database>;

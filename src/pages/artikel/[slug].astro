@@ -16,9 +16,6 @@ if (!article) {
   return new Response(notFound.body, { status: 404, statusText: 'Not Found', headers: notFound.headers });
 }
 
-// Fire-and-forget view count bump.
-(Astro.locals.supabase.rpc as any)('increment_view', { p_slug: slug! }).then(() => {});
-
 const [related, contentHtml, cover] = await Promise.all([
   getRelatedArticles(Astro.locals.supabase, { categoryId: article.category_id, excludeId: article.id }),
   articleImages(article.content_html ?? ''),

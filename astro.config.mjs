@@ -44,6 +44,8 @@ export default defineConfig({
   },
   compressHTML: true,
   vite: {
+    // Separates the article cache of one deploy from the next (src/lib/edge-cache.ts).
+    define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
     plugins: [tailwindcss(), reactDomEdge()],
     build: {
       chunkSizeWarningLimit: 1200,
