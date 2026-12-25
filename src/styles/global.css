@@ -1507,27 +1507,17 @@ section { position: relative; }
   .hero-fade { animation: none; }
 }
 
-/* Animations — scroll reveal */
+/* Animations — scroll reveal. Movement only, never opacity: content must be
+   readable right after an anchor jump, and without JS. */
 [data-reveal] {
-  opacity: 0;
   transform: translateY(18px);
-  transition: opacity 600ms var(--ease-emph), transform 600ms var(--ease-emph);
+  transition: transform 600ms var(--ease-emph);
 }
-[data-reveal].in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-[data-reveal-img] {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1200ms var(--ease-emph);
-}
-[data-reveal-img].in {
-  clip-path: inset(0 0 0 0);
-}
+[data-reveal].in { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal], [data-reveal-img] { opacity: 1; transform: none; clip-path: none; }
+  html { scroll-behavior: auto; }
+  [data-reveal] { transform: none; transition: none; }
 }
 
 /* Marquee */
@@ -1563,6 +1553,9 @@ section { position: relative; }
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 @media (max-width: 480px) {
   .marquee { padding: 14px 0; }

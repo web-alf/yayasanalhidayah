@@ -158,7 +158,7 @@ const jsonLd = buildSchemaGraph(
           if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('[data-reveal],[data-reveal-img]').forEach(function(el) { io.observe(el); });
+      document.querySelectorAll('[data-reveal]').forEach(function(el) { io.observe(el); });
     })();
   </script>
   <script is:inline>
@@ -167,12 +167,13 @@ const jsonLd = buildSchemaGraph(
         function r() { img.classList.add('loaded'); var p = img.closest('.skeleton'); if (p) p.classList.remove('skeleton'); }
         if (img.complete) r(); else img.addEventListener('load', r);
       });
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var hs = document.querySelectorAll('.hero-slide');
-      if (hs.length > 1) { var c = 0; setInterval(function() { hs[c].classList.remove('active'); c = (c + 1) % hs.length; hs[c].classList.add('active'); }, 3000); }
+      if (hs.length > 1 && !still) { var c = 0; setInterval(function() { hs[c].classList.remove('active'); c = (c + 1) % hs.length; hs[c].classList.add('active'); }, 3000); }
       var cio = new IntersectionObserver(function(entries) {
         entries.forEach(function(e) {
           if (!e.isIntersecting) return;
-          var el = e.target, t = +el.getAttribute('data-counter'), s = el.getAttribute('data-suffix') || '', d = t > 100 ? 2000 : 1200, st = 0;
+          var el = e.target, t = +el.getAttribute('data-counter'), s = el.getAttribute('data-suffix') || '', d = still ? 1 : t > 100 ? 2000 : 1200, st = 0;
           el.textContent = '0' + s;
           (function step(ts) { if (!st) st = ts; var p = Math.min((ts - st) / d, 1), c1 = 1.70158, v = Math.min(Math.round((1 + (c1+1) * Math.pow(p-1,3) + c1 * Math.pow(p-1,2)) * t), t); el.textContent = v + s; p < 1 ? requestAnimationFrame(step) : (el.textContent = t + s, el.classList.add('counter-done')); })(performance.now());
           cio.unobserve(el);
