@@ -3,6 +3,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../types';
 import { ejaanBaku, ejaanBakuHtml } from '../../ejaan';
+import { normalizeHeadings } from '../../headings';
 
 type DB = SupabaseClient<Database>;
 
@@ -20,7 +21,7 @@ const TEXT_FIELDS = [
 function rapikan<T extends object>(row: T): T {
   const out = { ...row } as Record<string, any>;
   for (const f of TEXT_FIELDS) if (typeof out[f] === 'string') out[f] = ejaanBaku(out[f]);
-  if (out.content_html) out.content_html = ejaanBakuHtml(out.content_html);
+  if (out.content_html) out.content_html = normalizeHeadings(ejaanBakuHtml(out.content_html));
   if (out.secondary_keywords) out.secondary_keywords = out.secondary_keywords.map(ejaanBaku);
   if (out.category) out.category = { ...out.category, name: ejaanBaku(out.category.name) };
   return out as T;
