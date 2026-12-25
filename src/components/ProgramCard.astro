@@ -1,5 +1,6 @@
 ---
 import { formatRupiahCompact, formatTanggal } from '../lib/format';
+import { programImage } from '../data/program-images';
 
 // One program card. Renders the editorial body (image/tag/title/desc/CTA) plus,
 // when the row carries live donation stats from the WP sync (raised_amount /
@@ -43,7 +44,7 @@ const hasBar = target != null && target > 0 && pct != null;
 
 <article class="program-card" data-reveal data-category={category}>
   <div class="program-img skeleton">
-    <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="800" height="600" />
+    <img {...programImage(p.image)} sizes="(min-width: 1025px) 380px, (min-width: 641px) 50vw, calc(100vw - 42px)" alt={p.alt} loading="lazy" decoding="async" />
     <span class="program-tag">{p.tag}</span>
   </div>
   <div class="program-body">

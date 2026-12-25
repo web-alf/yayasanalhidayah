@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getArticleBySlug, getRelatedArticles } from '@/lib/supabase/queries/articles';
+import { articleImages, fullImage } from '@/lib/image';
 import { articleSeoTitle } from '@/data/seo-copy';
 
 const { slug } = Astro.params;
@@ -18,10 +19,11 @@ if (!article) {
 // Fire-and-forget view count bump.
 (Astro.locals.supabase.rpc as any)('increment_view', { p_slug: slug! }).then(() => {});
 
-const related = await getRelatedArticles(Astro.locals.supabase, {
-  categoryId: article.category_id,
-  excludeId: article.id,
-});
+const [related, contentHtml, cover] = await Promise.all([
+  getRelatedArticles(Astro.locals.supabase, { categoryId: article.category_id, excludeId: article.id }),
+  articleImages(article.content_html ?? ''),
+  article.cover_image ? fullImage(article.cover_image) : null,
+]);
 
 const siteUrl = 'https://yayasanalhidayah.com';
 const ogImage = article.og_image || article.cover_image || `${siteUrl}/hero/hero-1.webp`;
@@ -48,6 +50,7 @@ function coverAspectCss(r: string): string {
   if (r === 'original') return 'auto';
   return '16 / 9';
 }
+const COVER_WIDTH: Record<string, number> = { medium: 720, small: 480 };
 const [fx, fy] = coverFocal.split(',').map((n) => Number(n));
 const coverObjectPosition = `${Number.isNaN(fx) ? 50 : fx}% ${Number.isNaN(fy) ? 50 : fy}%`;
 const coverStyle = `aspect-ratio:${coverAspectCss(coverRatio)};object-position:${coverObjectPosition};`;
@@ -123,13 +126,13 @@ const breadcrumbs = [
         </div>
       </header>
 
-      {article.cover_image && (
+      {cover && (
         <div class={`article__cover article__cover--${coverSize} container`}>
-          <img src={article.cover_image} alt={article.title} style={coverStyle} />
+          <img {...cover} sizes={`(min-width: 800px) ${COVER_WIDTH[coverSize] ?? 1248}px, calc(100vw - 40px)`} alt={article.title} style={coverStyle} fetchpriority="high" />
         </div>
       )}
 
-      <div class="article__body container article__narrow" set:html={article.content_html ?? ''} />
+      <div class="article__body container article__narrow" set:html={contentHtml} />
 
       {tags.length > 0 && (
         <div class="article__tags container article__narrow">
@@ -195,6 +198,7 @@ const breadcrumbs = [
   }
   .article__cover img {
     width: 100%;
+    height: auto;
     max-height: 520px;
     object-fit: cover;
     border-radius: var(--r-lg);

@@ -14,7 +14,7 @@ const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k)
         <div class="kg-track" tabindex="0">
           {k.images.map((img, n) => (
             <figure class="kg-slide" aria-roledescription="slide" aria-label={`${n + 1} dari ${k.images.length}`}>
-              <img src={img.src} alt={img.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async" width="640" height="480" />
+              <img src={img.src} alt={img.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async" width={img.width} height={img.height} />
               <figcaption>
                 <span class={`kg-tahap${k.tahap === 'Penyaluran' ? ' kg-tahap--salur' : ''}`}>{k.tahap}</span>
                 <span class="kg-cap">{img.caption}</span>

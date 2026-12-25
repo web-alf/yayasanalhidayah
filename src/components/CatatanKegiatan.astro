@@ -3,6 +3,7 @@
 // LatestArticles. The date is the day of the activity, not the publish date.
 import { catatanKegiatan } from '@/data/kegiatan';
 import { formatTanggal } from '@/lib/format';
+import { cardImage } from '@/lib/image';
 import { getArticleCards } from '@/lib/supabase/queries/articles';
 
 const articles = await getArticleCards(Astro.locals.supabase, catatanKegiatan.map((k) => k.artikel));
@@ -22,7 +23,7 @@ const notes = catatanKegiatan.flatMap((k) => {
       <div class="notes-grid">
         {notes.map((n) => (
           <a href={`/artikel/${n.artikel}`} class="note-card" data-reveal>
-            {n.cover && <img src={n.cover} alt={n.judul} loading="lazy" decoding="async" width="1280" height="640" />}
+            {n.cover && <img {...cardImage(n.cover, 1280, 640)} sizes="(min-width: 881px) 560px, calc(100vw - 42px)" alt={n.judul} loading="lazy" decoding="async" />}
             <div class="note-body">
               <time datetime={n.tanggal}>{formatTanggal(n.tanggal)}</time>
               <h3>{n.judul}</h3>

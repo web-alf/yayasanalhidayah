@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { FOTO, FOTO_WAKAF } from '../data/kegiatan';
 import { getSettings } from '../lib/supabase/queries/marketing';
 
 // Kontak sama dengan footer (Admin → Pengaturan → Kontak).
@@ -26,6 +27,7 @@ const mailLink = `mailto:${email}?subject=${encodeURIComponent('Pengajuan kerja 
 const contoh = [
   {
     img: '/kegiatan/santunan-yatim/santunan-yatim-3.webp',
+    ukuran: FOTO,
     alt: 'Foto bersama penerima santunan dengan bingkisan yayasan',
     info: '11 Oktober 2026',
     t: 'Santunan 65 anak yatim',
@@ -34,6 +36,7 @@ const contoh = [
   },
   {
     img: '/kegiatan/wakaf-quran/wakaf-quran-2.webp',
+    ukuran: FOTO_WAKAF,
     alt: 'Foto bersama santri dengan mushaf Al-Qur\'an',
     info: 'Laporan 25 September 2026',
     t: 'Penyaluran wakaf Al-Qur\'an',
@@ -42,6 +45,7 @@ const contoh = [
   },
   {
     img: '/kegiatan/kunjungan-darul-falah/kunjungan-darul-falah-2.webp',
+    ukuran: FOTO,
     alt: 'Suasana pertemuan di ruang belajar Pondok Pesantren Darul Falah',
     info: 'Kunjungan',
     t: 'Kunjungan ke pesantren',
@@ -94,7 +98,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Kerja Sama', url: '/kerj
         <div class="ks-grid ks-grid--3">
           {contoh.map((c) => (
             <article class="ks-card ks-card--foto" data-reveal>
-              <img src={c.img} alt={c.alt} width="640" height="400" loading="lazy" decoding="async" />
+              <img src={c.img} alt={c.alt} width={c.ukuran[0]} height={c.ukuran[1]} loading="lazy" decoding="async" />
               <div class="ks-card__body">
                 <p class="ks-info">{c.info}</p>
                 <h3>{c.t}</h3>

@@ -1,4 +1,6 @@
 ---
+import { cardImage } from '@/lib/image';
+
 // Blog card — yayasanalhidayah public theme (uses global.css tokens, not shadcn).
 interface Props {
   slug: string;
@@ -22,7 +24,7 @@ function formatDate(iso: string | null | undefined): string {
 <a href={`/artikel/${slug}`} class="blog-card" data-reveal data-slot="blog-card">
   <div class="blog-card__img">
     {cover_image ? (
-      <img src={cover_image} alt={title} loading="lazy" />
+      <img {...cardImage(cover_image, 1280, 720)} sizes="(min-width: 1025px) 360px, (min-width: 700px) 50vw, calc(100vw - 42px)" alt={title} loading="lazy" decoding="async" />
     ) : (
       <div class="blog-card__placeholder">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="blog-card__icon">

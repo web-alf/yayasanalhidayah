@@ -14,6 +14,10 @@
 // ada persetujuan dari yang bersangkutan/wali sebelum dipublikasikan.
 export type Tahap = 'Persiapan paket' | 'Penyaluran' | 'Kunjungan';
 
+/** Pixel size of the photo files (checked by lib/image.test.ts). */
+export const FOTO = [1200, 675] as const;
+export const FOTO_WAKAF = [1200, 555] as const;
+
 export interface Kegiatan {
   key: string;
   label: string;
@@ -23,6 +27,8 @@ export interface Kegiatan {
   tanggal?: string;
   /** Satu caption per foto, urut sesuai nomor file. */
   foto: string[];
+  /** Ukuran file kalau bukan FOTO. */
+  ukuran?: readonly [number, number];
 }
 
 export const kegiatanList: Kegiatan[] = [
@@ -87,6 +93,7 @@ export const kegiatanList: Kegiatan[] = [
   },
   {
     key: 'wakaf-quran',
+    ukuran: FOTO_WAKAF,
     label: 'Implementasi Wakaf Al-Qur\'an Alhidayah',
     tahap: 'Penyaluran',
     acara: 'Wakaf Al-Qur\'an Alhidayah',
@@ -132,4 +139,6 @@ export const kegiatanImages = (k: Kegiatan) =>
     src: `/kegiatan/${k.key}/${k.key}-${i + 1}.webp`,
     alt: `${k.tahap}: ${caption}`,
     caption,
+    width: (k.ukuran ?? FOTO)[0],
+    height: (k.ukuran ?? FOTO)[1],
   }));

@@ -33,7 +33,7 @@ const images = (slides && slides.length > 0)
             fetchpriority={i === 0 ? 'high' : undefined}
             decoding={i === 0 ? 'sync' : 'async'}
             width="1200"
-            height="750"
+            height={img.src === '/hero/hero-1.webp' ? 750 : 675}
             data-hero-slide={i}
           />
         ))}
