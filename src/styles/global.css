@@ -180,7 +180,7 @@ section { position: relative; }
   font-size: 15px;
   letter-spacing: -0.005em;
   border: 1px solid transparent;
-  transition: all 280ms var(--ease);
+  transition: color 280ms var(--ease), background-color 280ms var(--ease), border-color 280ms var(--ease), transform 280ms var(--ease), box-shadow 280ms var(--ease);
   white-space: nowrap;
 }
 .btn-primary {
@@ -247,7 +247,6 @@ section { position: relative; }
   top: 0; left: 0; right: 0;
   z-index: 80;
   padding: 18px 0;
-  transition: all 380ms var(--ease);
   pointer-events: none;
 }
 .nav-inner {
@@ -260,7 +259,7 @@ section { position: relative; }
   background: rgba(255, 255, 240, 0.0);
   backdrop-filter: blur(0px);
   border: 1px solid transparent;
-  transition: all 380ms var(--ease);
+  transition: background-color 380ms var(--ease), border-color 380ms var(--ease), box-shadow 380ms var(--ease), backdrop-filter 380ms var(--ease);
   pointer-events: auto;
 }
 .nav.scrolled .nav-inner {
@@ -327,7 +326,7 @@ section { position: relative; }
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-2);
-  transition: all 240ms var(--ease);
+  transition: color 240ms var(--ease), background-color 240ms var(--ease);
 }
 .nav-links a:hover { color: var(--ink); background: var(--bg-alt); }
 .nav-links a.active { color: var(--ink); }
@@ -1238,7 +1237,7 @@ section { position: relative; }
   background: var(--line-strong);
   padding: 0;
   cursor: pointer;
-  transition: all 300ms var(--ease);
+  transition: width 300ms var(--ease), background-color 300ms var(--ease);
 }
 .testi-dot.active {
   width: 28px;
@@ -1436,7 +1435,7 @@ section { position: relative; }
   width: 36px; height: 36px; border-radius: 10px;
   border: 1px solid var(--line-strong);
   display: grid; place-items: center;
-  transition: all 240ms var(--ease);
+  transition: color 240ms var(--ease), background-color 240ms var(--ease), border-color 240ms var(--ease);
   color: var(--ink);
 }
 .foot-social a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -1613,7 +1612,7 @@ section { position: relative; }
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: all 280ms var(--ease);
+  transition: color 280ms var(--ease), background-color 280ms var(--ease), border-color 280ms var(--ease);
   color: var(--ink);
   flex-shrink: 0;
 }
@@ -1818,7 +1817,7 @@ body:has(.not-found) .nav-inner {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 240ms var(--ease);
+  transition: color 240ms var(--ease), background-color 240ms var(--ease), border-color 240ms var(--ease);
 }
 .filter-chip:hover {
   border-color: var(--ink);
@@ -1835,7 +1834,7 @@ body:has(.not-found) .nav-inner {
   color: var(--ink-2);
   font-size: 10px;
   letter-spacing: 0.05em;
-  transition: all 240ms var(--ease);
+  transition: color 240ms var(--ease), background-color 240ms var(--ease);
 }
 .filter-chip.is-active {
   background: var(--brand);
