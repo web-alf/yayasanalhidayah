@@ -52,7 +52,7 @@ export const kegiatanList: Kegiatan[] = [
     tahap: 'Kunjungan',
     acara: 'Kunjungan ke Ponpes Darul Falah',
     foto: [
-      'Perbincangan di ruang belajar. Belajar tidak selalu nyaman, tapi selalu bermakna.',
+      'Perbincangan bersama saat kunjungan.',
       'Suasana pertemuan di ruang belajar.',
       'Obrolan bersama di ruang belajar.',
       'Suasana akrab saat berbincang.',
