@@ -1,0 +1,89 @@
+---
+export const prerender = false;
+import LaporanPage from '../../layouts/LaporanPage.astro';
+import { angka, jumlahDana, laporanList, ringkasanTahunan } from '../../data/laporan';
+import { formatRupiah } from '../../lib/format';
+
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Laporan', url: '/laporan' }];
+---
+
+<LaporanPage
+  title="Transparansi & Laporan Penyaluran"
+  description="Rekap penyaluran amanah per periode dan ringkasan dana penyaluran tahunan Yayasan Aksara Alhidayah Indonesia."
+  eyebrow="Transparansi"
+  crumbs={crumbs}
+>
+  <Fragment slot="judul">
+    <h1 class="display">Laporan <em>penyaluran</em></h1>
+    <p>Pertanggungjawaban kami atas amanah yang Anda titipkan: apa yang disalurkan, kepada siapa, dan berapa dana yang digunakan.</p>
+  </Fragment>
+
+  <section class="section-pad" id="periode">
+    <div class="container lap-narrow">
+      <h2 class="display lap-h2">Rekap per <em>periode</em></h2>
+      <ul class="lap-list">
+        {laporanList.map((l) => (
+          <li>
+            <a href={`/laporan/${l.slug}`}>
+              <h3>{l.periode}</h3>
+              <p>{l.rekap.map((r) => `${r.program}: ${angka(r.jumlah)} ${r.satuan}`).join(' · ')}</p>
+              <p class="lap-dana">{jumlahDana(l.rekap) ? formatRupiah(jumlahDana(l.rekap)) : 'Dana belum dicantumkan'}</p>
+              <span class="lap-buka">Buka laporan</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-pad lap-alt" id="keuangan">
+    <div class="container lap-narrow">
+      {ringkasanTahunan().map((y) => (
+        <div>
+          <h2 class="display lap-h2">Keuangan penyaluran <em>{y.tahun}</em></h2>
+          <p class="lede">Jumlah dari laporan periode yang sudah terbit di halaman ini.</p>
+          <table class="lap-table">
+            <thead><tr><th scope="col">Program</th><th scope="col">Penyaluran</th><th scope="col" class="num">Dana penyaluran</th></tr></thead>
+            <tbody>
+              {y.program.map((p) => (
+                <tr><th scope="row">{p.program}</th><td>{angka(p.jumlah)} {p.satuan}</td><td class="num">{formatRupiah(p.dana ?? 0)}</td></tr>
+              ))}
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num">{formatRupiah(y.total)}</td></tr></tfoot>
+          </table>
+          {y.belumAda.length > 0 && <p class="lap-note">Total belum termasuk dana periode {y.belumAda.join(', ')} karena belum dicantumkan di laporannya.</p>}
+          <p class="lap-note">Angka di atas adalah dana yang digunakan untuk penyaluran program, bukan total penerimaan dana yayasan. Penggunaan dana dicatat menurut peruntukan masing-masing program.</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container lap-narrow">
+      <h2 class="display lap-h2">Cara kami <em>mencatat</em></h2>
+      <p class="lede">Setiap penyaluran melalui pendataan dan verifikasi penerima manfaat, persiapan kebutuhan program, dokumentasi, lalu pencatatan.</p>
+      <p class="lap-note">Cocokkan data lembaga dan nomor rekening kami di halaman <a class="lap-link" href="/legalitas">Legalitas &amp; Rekening Resmi</a>.</p>
+      <div class="ctas" style="margin-top: 24px;">
+        <a class="btn btn-primary" href="/program">Lihat Program Donasi</a>
+        <a class="btn btn-ghost" href="/faq">Baca FAQ</a>
+      </div>
+    </div>
+  </section>
+</LaporanPage>
+
+<style>
+  .lap-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .lap-list li { border-bottom: 1px solid var(--line-strong); }
+  .lap-list a { display: grid; grid-template-columns: 180px 1fr auto 110px; align-items: center; gap: 4px 24px; padding: 20px 0; color: var(--ink); text-decoration: none; }
+  .lap-list a:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+  .lap-list h3 { margin: 0; font-size: 20px; font-weight: 600; }
+  .lap-list p { margin: 0; color: var(--ink-2); }
+  .lap-list .lap-dana { font-variant-numeric: tabular-nums; }
+  .lap-buka { text-align: right; font-weight: 600; color: var(--brand); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+  .lap-list a:hover .lap-buka { text-decoration-color: currentColor; }
+  @media (max-width: 820px) {
+    .lap-list a { grid-template-columns: 1fr auto; }
+    .lap-list p { grid-column: 1 / -1; }
+    .lap-buka { grid-column: 2; grid-row: 1; }
+  }
+</style>

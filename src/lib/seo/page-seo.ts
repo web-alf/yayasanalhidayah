@@ -5,6 +5,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../supabase/types';
 import type { RobotsToken } from './settings';
+import { laporanList } from '../../data/laporan';
 import { movedPath } from './moved';
 
 export interface PageSeo {
@@ -39,6 +40,8 @@ const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
   { path: '/artikel', label: 'Artikel' },
   { path: '/tentang-kami', label: 'Tentang Kami' },
   { path: '/legalitas', label: 'Legalitas & Rekening Resmi' },
+  { path: '/laporan', label: 'Laporan Penyaluran' },
+  ...laporanList.map((l) => ({ path: `/laporan/${l.slug}`, label: `Laporan ${l.periode}` })),
   { path: '/faq', label: 'FAQ' },
   { path: '/kerja-sama', label: 'Kerja Sama' },
   { path: '/kebijakan-privasi', label: 'Kebijakan Privasi' },

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { laporanList } from '../../data/laporan';
 import { movedPath } from './moved';
 import { withBuiltInPages, type PageSeo } from './page-seo';
 
@@ -13,7 +14,7 @@ describe('withBuiltInPages', () => {
   test('every public page is listed, except the social bio link list', () => {
     const files = readdirSync(join(import.meta.dir, '../../pages')).filter((f) => f.endsWith('.astro'));
     const routes = files.map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
-    const expected = [...routes, '/artikel'].filter((p) => !['/404', '/link-bio-aksibaik'].includes(p));
+    const expected = [...routes, '/artikel', '/laporan', ...laporanList.map((l) => `/laporan/${l.slug}`)].filter((p) => !['/404', '/link-bio-aksibaik'].includes(p));
     expect(withBuiltInPages([]).map((p) => p.path).sort()).toEqual(expected.sort());
   });
 

@@ -175,7 +175,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana saya bisa memastikan donasi saya tersalurkan dengan benar?',
         keywords: 'laporan penyaluran transparansi dokumentasi bukti',
-        answer: 'Kami berkomitmen pada <strong>transparansi penuh</strong>:<ul><li>Dokumentasi foto dan video setiap kegiatan penyaluran dipublikasikan di website dan Instagram</li><li>Laporan penyaluran dikirimkan berkala kepada donatur</li><li>Anda dapat menghubungi kami kapan saja untuk meminta laporan spesifik</li></ul>Prinsip kami: setiap amanah yang Anda titipkan wajib bisa dipertanggungjawabkan.',
+        answer: 'Kami berkomitmen pada <strong>transparansi penuh</strong>:<ul><li>Dokumentasi foto dan video setiap kegiatan penyaluran dipublikasikan di website dan Instagram</li><li>Laporan penyaluran dikirimkan berkala kepada donatur, dan rekap per periode bisa dibaca di halaman <a href="/laporan">Laporan</a></li><li>Anda dapat menghubungi kami kapan saja untuk meminta laporan spesifik</li></ul>Prinsip kami: setiap amanah yang Anda titipkan wajib bisa dipertanggungjawabkan.',
       },
       {
         q: 'Apakah data pribadi saya aman?',
