@@ -20,6 +20,20 @@ const alasan = [
   { t: 'Mendekatkan Al-Qur\'an ke Pelosok', d: 'Kami berupaya memperluas akses masyarakat terhadap mushaf Al-Qur\'an, khususnya di wilayah-wilayah pelosok yang masih sulit dijangkau.' },
   { t: 'Menyalurkan Amanah dengan Tepat', d: 'Kafarat, fidyah, dan bantuan sosial kami salurkan kepada yang berhak menerima sesuai ketentuan syariat, dengan pengelolaan yang transparan dan bertanggung jawab.' },
 ];
+// Only events backed by a report or an article. The founding story is still to come
+// from the yayasan (audit data D05); don't fill it in without their text.
+const sejarah = [
+  { w: 'Februari 2026', d: 'Penyaluran sembako kepada warga dhuafa di wilayah Desa Bunijaya.', href: '/laporan/februari-2026', link: 'Laporan Februari 2026' },
+  { w: 'April 2026', d: 'Penyaluran beras dan telur kepada warga dhuafa di wilayah Desa Bunijaya.', href: '/laporan/april-2026', link: 'Laporan April 2026' },
+  { w: LEGAL.sk.date, d: `${LEGAL.sk.label} ${LEGAL.sk.number} terbit.`, href: '/legalitas', link: 'Data legalitas' },
+  { w: '20 September 2026', d: 'Pengajian akbar disertai penyaluran sembako kepada warga dhuafa dan anak yatim.', href: '/laporan/september-2026', link: 'Laporan September 2026' },
+  { w: '25 September 2026', d: 'Kabar tersampaikannya wakaf Al-Qur\'an pertama dari donatur kepada santri Pondok Pesantren Darul Falah.', href: '/artikel/alhamdulillah-wakaf-al-quran-pertama-dari-donatur-yayasan-alhidayah-telah-sampai-di-pondok-pesantren-darul-falah', link: 'Artikel wakaf' },
+  { w: '11 Oktober 2026', d: 'Santunan 65 anak yatim bersama Pondok Pesantren Darul Falah Pasir Satu.', href: '/laporan/oktober-2026', link: 'Laporan Oktober 2026' },
+];
+const wilayah = [
+  { t: 'Desa Bunijaya', p: 'Warga dhuafa dan anak yatim', b: 'Sembako' },
+  { t: 'Desa Tamanjaya', p: 'Anak yatim dan santri Pondok Pesantren Darul Falah', b: 'Sembako dan mushaf Al-Qur\'an' },
+];
 const mapSrc = 'https://maps.google.com/maps?q=Kampung%20Pamokolan%2C%20Desa%20Bunijaya%2C%20Gununghalu%2C%20Kabupaten%20Bandung%20Barat%2040565&t=m&z=13&output=embed&iwloc=near';
 const waLink = "https://wa.me/6285177007772?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20program%20Yayasan%20Aksara%20Alhidayah%20Indonesia.";
 const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/tentang-kami' }];
@@ -27,7 +41,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
 
 <Base
   title="Tentang Kami"
-  description="Tentang Yayasan Aksara Alhidayah Indonesia: visi, misi, legalitas, dan cara berdonasi atau berkunjung."
+  description="Tentang Yayasan Aksara Alhidayah Indonesia: sejarah singkat, wilayah penerima bantuan, visi, misi, legalitas, dan alamat."
   breadcrumbs={crumbs}
 >
   <Header base="/" onDeep />
@@ -79,8 +93,43 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
       </div>
     </section>
 
-    <!-- 4. Dokumentasi kegiatan -->
+    <!-- 4. Sejarah singkat & wilayah penerima -->
     <section class="section-pad ab-alt">
+      <div class="container ab-sw">
+        <div id="sejarah" data-reveal>
+          <div class="eyebrow"><span class="section-num">Sejarah</span></div>
+          <h2 class="display ab-h2">Sejarah <em>singkat</em></h2>
+          <p class="lede ab-lede">Linimasa ini disusun dari laporan dan artikel kegiatan kami.</p>
+          <ol class="ab-time">
+            {sejarah.map((s) => (
+              <li>
+                <strong>{s.w}</strong>
+                <p>{s.d} <a href={s.href}>{s.link}</a></p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div id="wilayah" data-reveal>
+          <div class="eyebrow"><span class="section-num">Wilayah</span></div>
+          <h2 class="display ab-h2">Wilayah <em>penerima</em></h2>
+          <p class="lede ab-lede">Penyaluran yang tercatat di halaman <a href="/laporan">Laporan</a> berada di Kecamatan Gununghalu, Kabupaten Bandung Barat, Jawa Barat.</p>
+          <div class="ab-wil">
+            {wilayah.map((w) => (
+              <div class="ab-card">
+                <h3>{w.t}</h3>
+                <dl>
+                  <div><dt>Penerima</dt><dd>{w.p}</dd></div>
+                  <div><dt>Bantuan</dt><dd>{w.b}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Dokumentasi kegiatan -->
+    <section class="section-pad">
       <div class="container">
         <div data-reveal>
           <div class="eyebrow"><span class="section-num">Dokumentasi</span></div>
@@ -92,8 +141,8 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
       </div>
     </section>
 
-    <!-- 5. Mengapa kami hadir -->
-    <section class="section-pad">
+    <!-- 6. Mengapa kami hadir -->
+    <section class="section-pad ab-alt">
       <div class="container">
         <div data-reveal>
           <div class="eyebrow"><span class="section-num">Alasan Kami Berdiri</span></div>
@@ -112,8 +161,8 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
       </div>
     </section>
 
-    <!-- 6. Lokasi -->
-    <section class="section-pad ab-alt">
+    <!-- 7. Lokasi -->
+    <section class="section-pad">
       <div class="container">
         <div data-reveal>
           <div class="eyebrow"><span class="section-num">Lokasi</span></div>
@@ -134,7 +183,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
       </div>
     </section>
 
-    <!-- 7. CTA donasi -->
+    <!-- 8. CTA donasi -->
     <section class="ab-cta on-deep" id="bantu">
       <div class="container ab-cta__inner">
         <p class="eyebrow no-rule ab-on-deep">Mari Berbagi Kebaikan</p>
@@ -146,7 +195,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
       </div>
     </section>
 
-    <!-- 8. Legalitas & kontak -->
+    <!-- 9. Legalitas & kontak -->
     <section class="section-pad">
       <div class="container">
         <div data-reveal>
@@ -227,12 +276,29 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Tentang Kami', url: '/te
     background: var(--brand); color: #fff; font-weight: 700;
   }
 
+  /* History & service area */
+  .ab-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 6vw, 88px); }
+  .ab-sw > div { min-width: 0; scroll-margin-top: 110px; }
+  .ab-sw a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  :global([data-theme="dark"]) .ab-sw a { color: var(--brand-3); }
+  .ab-time { list-style: none; margin: 28px 0 0; padding: 0; }
+  .ab-time li { position: relative; padding: 0 0 24px 28px; }
+  .ab-time li::before { content: ''; position: absolute; left: 0; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--brand); }
+  .ab-time li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 24px; bottom: -1px; width: 1px; background: var(--line-strong); }
+  .ab-time strong { color: var(--ink); font-weight: 600; }
+  .ab-time p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.65; overflow-wrap: anywhere; }
+  .ab-wil { display: grid; gap: 16px; margin-top: 28px; }
+  .ab-wil dl { margin: 0; display: grid; gap: 8px; }
+  .ab-wil dl > div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; }
+  .ab-wil dt { color: var(--ink-2); }
+  .ab-wil dd { margin: 0; color: var(--ink); }
+
   /* Location */
   .ab-loc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; align-items: stretch; }
   .ab-map { min-height: 320px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--bg-alt); }
   .ab-map iframe { display: block; width: 100%; height: 100%; min-height: 320px; border: 0; }
 
   @media (max-width: 760px) {
-    .ab-vm, .ab-why, .ab-loc { grid-template-columns: 1fr; }
+    .ab-vm, .ab-why, .ab-loc, .ab-sw { grid-template-columns: 1fr; }
   }
 </style>
