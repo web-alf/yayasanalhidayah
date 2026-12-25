@@ -1,8 +1,7 @@
 ---
 import HomeProgramCard from './HomeProgramCard.astro';
 // Homepage programs are hardcoded (curated copy + banners in public/fav-program).
-// Edit src/data/home-programs.ts to change them. The /program page lists
-// every published campaign (kampanye) under these programs, from Supabase.
+// Edit src/data/home-programs.ts to change them; /program shows the same programs.
 import { homePrograms } from '../data/home-programs';
 ---
 
@@ -23,7 +22,7 @@ import { homePrograms } from '../data/home-programs';
     </div>
     <div class="programs-foot" data-reveal>
       <a href="/program" class="btn btn-ghost">
-        Lihat Semua Kampanye Donasi
+        Lihat Halaman Program
         <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>

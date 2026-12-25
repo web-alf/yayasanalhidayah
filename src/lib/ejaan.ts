@@ -22,3 +22,13 @@ export function ejaanBakuHtml(html: string): string {
     open + text.replaceAll('&#39;', "'").split(/(\S*\/\S*)/).map((part: string, i: number) =>
       i % 2 ? part : ejaanBaku(part)).join('')); // odd parts are URLs or paths written as text
 }
+
+// Words ending in -mu where it is not "your".
+const NOT_YOUR = /^(ilmu|berilmu|temu|bertemu|ketemu|tamu|bertamu|jamu|semu|jemu|assalamu)$/i;
+
+/** The site addresses the reader as "Anda", not "kamu". Checked on all public pages by a test. */
+export function sapaanAnda(text: string): string {
+  return text
+    .replace(/(?<!\p{L})(kamu|kalian)(?!\p{L})/giu, 'Anda')
+    .replace(/(?<!\p{L})(\p{L}{2,})mu(?!\p{L})/giu, (w, noun) => (NOT_YOUR.test(w) ? w : `${noun} Anda`));
+}

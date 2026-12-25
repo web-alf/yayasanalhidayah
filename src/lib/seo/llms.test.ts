@@ -13,7 +13,8 @@ describe('llms.txt', () => {
   });
 
   test('links only the pillar programs, not every campaign', () => {
-    expect(txt.match(/\/campaign\//g)).toHaveLength(homePrograms.length);
+    for (const p of homePrograms) expect(txt).toContain(`- [${p.tag}](${p.donasi_url})`);
+    expect(txt.match(/\/campaign\//g)).toHaveLength(homePrograms.filter((p) => p.donasi_url.includes('/campaign/')).length);
     expect(txt).not.toContain('/program#');
   });
 

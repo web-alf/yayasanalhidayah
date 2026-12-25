@@ -42,16 +42,16 @@ export const RESOURCES: Record<string, ResourceDef> = {
     orderable: true, searchColumns: ['title', 'slug'],
     fields: [
       { name: 'title', label: 'Judul', type: 'text', required: true, listVisible: true },
-      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }], help: 'Kemanusiaan = otomatis: program induk di /program (mis. Wakaf Al-Qur\'an, Santunan Anak Yatim) ditentukan dari judul dan slug.' },
-      { name: 'tag', label: 'Tag', type: 'text', listVisible: true, help: 'Tidak tampil di situs. Label kartu di /program mengikuti program induk.' },
+      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }], help: 'Kemanusiaan = semua kampanye selain kafarat dan fidyah.' },
+      { name: 'tag', label: 'Tag', type: 'text', listVisible: true, help: 'Tidak tampil di situs.' },
       { name: 'slug', label: 'Slug', type: 'text', required: true },
       { name: 'image', label: 'Gambar', type: 'image', required: true, bucket: 'media', listVisible: true },
       { name: 'alt', label: 'Alt Text', type: 'text' },
       { name: 'description', label: 'Deskripsi', type: 'textarea', required: true },
       { name: 'donasi_url', label: 'URL Donasi', type: 'url', required: true, listVisible: true },
-      // No "Tampil di Beranda" toggle: the homepage program section is
-      // hardcoded in src/data/home-programs.ts.
-      { name: 'is_published', label: 'Tampilkan', type: 'boolean', help: 'Tampil di halaman /program. Program di beranda diatur terpisah (hardcode).' },
+      // No "Tampil di Beranda" toggle: the homepage and /program show only the
+      // pillar programs, hardcoded in src/data/home-programs.ts.
+      { name: 'is_published', label: 'Tampilkan', type: 'boolean', help: 'Tidak memengaruhi situs: beranda dan /program hanya menampilkan program pilar yang diatur di kode.' },
     ],
     schema: z.object({ title: z.string().min(1), category: z.enum(['Kafarat', 'Fidyah', 'Kemanusiaan']), tag: z.string().optional().default(''), slug: z.string().min(1), image: z.string().min(1), alt: z.string().optional().default(''), description: z.string().min(1), donasi_url: z.string().url(), is_published: bool }),
   },

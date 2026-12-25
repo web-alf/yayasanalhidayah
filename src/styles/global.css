@@ -929,19 +929,6 @@ section { position: relative; }
 }
 .program-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease); }
 .program-card:hover .program-img img { transform: scale(1.04); }
-.program-tag {
-  position: absolute;
-  top: 16px; left: 16px;
-  padding: 6px 12px;
-  background: var(--paper);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  border: 1px solid var(--line);
-}
 .program-body { padding: 28px 28px 30px; flex: 1; display: flex; flex-direction: column; }
 .program-body h3 {
   font-family: var(--font-display);
@@ -976,60 +963,6 @@ section { position: relative; }
 [data-theme="dark"] .program-cta { color: var(--brand-3); border-color: var(--brand-3); }
 .program-card:hover .program-cta { gap: 14px; }
 
-/* Live donation stats from the WP sync. Sits between the description and the
-   CTA inside .program-body. */
-.program-progress {
-  margin: 0 0 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.program-progress-bar {
-  position: relative;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--line-strong);
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-.program-progress-bar > span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  display: block;
-  border-radius: 999px;
-  background: var(--brand-2);
-  transition: width 600ms var(--ease);
-}
-.program-progress-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.program-progress-meta .raised strong {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.program-progress-meta .donatur {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
-  white-space: nowrap;
-}
-.program-progress .program-progress-period {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-.program-progress-period a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
-[data-theme="dark"] .program-progress-period a { color: var(--brand-3); }
-
 @media (max-width: 1024px) {
   .programs-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .programs-grid .program-card:last-child { grid-column: 1 / -1; }
@@ -1043,7 +976,7 @@ section { position: relative; }
   .programs-grid .program-card:last-child { grid-column: auto; }
 }
 
-/* Homepage programs (up to 5): 3 per row on desktop; an incomplete last row is
+/* Pillar programs (homepage and /program): 3 per row on desktop; an incomplete last row is
    centered instead of left-aligned (5 cards → 3 + 2 centered). */
 @media (min-width: 1025px) {
   .programs-grid--home { grid-template-columns: repeat(6, 1fr); }
@@ -1055,6 +988,19 @@ section { position: relative; }
    don't crop them to 4:3; tag sits above the title; multi-paragraph body. */
 .program-card--home .program-img { aspect-ratio: 2 / 1; }
 .program-card--home:hover .program-img img { transform: none; }
+.program-card--home .program-img--text {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #1E5FA3;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
 .program-eyebrow {
   display: inline-block;
   align-self: flex-start;
@@ -1832,132 +1778,9 @@ body:has(.not-found) .nav-inner {
 }
 .breadcrumb [aria-current="page"] { color: var(--ink); }
 
-.category-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 32px;
-}
-.filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 240ms var(--ease), background-color 240ms var(--ease), border-color 240ms var(--ease);
-}
-.filter-chip:hover {
-  border-color: var(--ink);
-  background: var(--bg-alt);
-}
-.filter-chip .count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--bg-alt);
-  color: var(--ink-2);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  transition: color 240ms var(--ease), background-color 240ms var(--ease);
-}
-.filter-chip.is-active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #FFFFFF;
-}
-.filter-chip.is-active .count {
-  background: rgba(255,255,255,0.22);
-  color: #FFFFFF;
-}
-[data-theme="dark"] .filter-chip.is-active {
-  background: var(--brand-3);
-  border-color: var(--brand-3);
-}
-
-.program-card[hidden] { display: none; }
-
-/* /program list: banners are about 2:1 and carry text, so don't crop them to 4:3. */
-#programs-grid .program-card { grid-column: auto; }
-#programs-grid .program-img { aspect-ratio: 2 / 1; }
-#programs-grid .program-body { padding: 22px 24px 24px; }
-#programs-grid .program-body h3 { font-size: 22px; line-height: 1.15; }
-
-.program-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-top: 20px;
-  scroll-margin-top: 110px;
-}
-.program-tools[hidden], .program-pager[hidden] { display: none; }
-.program-search { position: relative; flex: 0 1 420px; }
-.program-search svg {
-  position: absolute;
-  left: 14px; top: 50%;
-  width: 18px; height: 18px;
-  transform: translateY(-50%);
-  color: var(--ink-2);
-  pointer-events: none;
-}
-.program-search input {
-  width: 100%;
-  height: 46px;
-  padding: 0 14px 0 42px;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px; /* below 16px iOS zooms the page on focus */
-}
-.program-search input::placeholder { color: var(--ink-2); opacity: 1; }
-.program-search input:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
-.program-status { margin: 0; font-size: 14px; color: var(--ink-2); outline: none; }
-.program-pager {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px 20px;
-  margin-top: 32px;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.program-pager .btn { padding: 12px 20px; }
-.program-pager .btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
-
-.program-empty {
-  text-align: center;
-  padding: 64px 0;
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 640px) {
-}
 @media (max-width: 480px) {
   .program-page-head { margin-bottom: 36px; }
   .program-page-head .display { font-size: clamp(32px, 8.4vw, 36px); }
-  .filter-chip { padding: 8px 14px; font-size: 11px; }
-  .category-filter { gap: 8px; }
-  .program-search { flex-basis: 100%; }
-  .program-pager span { order: -1; flex-basis: 100%; text-align: center; }
   .programs-foot { margin-top: 36px; }
   .breadcrumb { font-size: 10px; letter-spacing: 0.12em; gap: 8px; }
 }

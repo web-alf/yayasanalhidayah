@@ -1,20 +1,24 @@
-// Homepage "Program" section — hardcoded (not from the CMS / WP sync).
-// Images live in public/fav-program/ (2:1 banners). Edit this file to change
-// the homepage cards; the /program page still lists programs from Supabase.
+// The yayasan's pillar programs: the only programs shown on the homepage and on
+// /program (hardcoded, not from the CMS / WP sync). Keep it at 5 to 7. The other
+// campaigns stay reachable on the donation site and through their own links.
+// Images live in public/fav-program/ (2:1 banners).
 //
 // `body` blocks render in order: a string = paragraph, a string[] = bullet list.
+import { KONTAK } from './kontak';
 
 export interface HomeProgram {
   tag: string;
   /** One neutral sentence for /llms.txt (not shown on the card). */
   summary: string;
   title: string;
-  image: string;
+  /** Without a banner the card shows the program name on a blue panel. */
+  image?: string;
   /** File width; above 720 there is also a `-720.webp` copy next to it. */
-  imageWidth: number;
-  alt: string;
+  imageWidth?: number;
+  alt?: string;
   body: (string | string[])[];
   cta: string;
+  /** The main campaign page, or WhatsApp while a program has no campaign yet. */
   donasi_url: string;
 }
 
@@ -95,10 +99,19 @@ export const homePrograms: HomeProgram[] = [
     cta: 'Ikut Bersedekah',
     donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/awali-pagi-dengan-sedekah',
   },
+  {
+    tag: 'Sedekah Istiqomah',
+    summary: 'Sedekah yang ditunaikan secara rutin sesuai kemampuan.',
+    title: 'Sedekah Rutin Sesuai Kemampuan Anda',
+    body: [
+      'Istiqomah berarti teguh dan terus-menerus.',
+      'Melalui Sedekah Istiqomah, Anda menyisihkan sebagian rezeki secara rutin, dengan jumlah yang sesuai kemampuan.',
+      'Untuk mengikuti program ini, silakan hubungi admin kami melalui WhatsApp.',
+    ],
+    cta: 'Hubungi Admin',
+    donasi_url: `https://wa.me/${KONTAK.whatsapp}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin mengikuti program Sedekah Istiqomah.")}`,
+  },
 ];
 
-/**
- * The one program count shown on the homepage, /program and /tentang-kami. A
- * program is a parent program; the donation pages under it are "kampanye".
- */
+/** The one program count shown on the homepage, /program and /tentang-kami. */
 export const PROGRAM_COUNT = homePrograms.length;

@@ -12,15 +12,6 @@ export function formatRupiah(n: number | null | undefined): string | null {
   return rupiah0.format(n);
 }
 
-/** Compact rupiah for tight spaces: "Rp 44,5 jt", "Rp 300 rb", "Rp 0". */
-export function formatRupiahCompact(n: number | null | undefined): string {
-  if (n == null || !Number.isFinite(n)) return 'Rp 0';
-  if (n >= 1_000_000_000) return `Rp ${(n / 1_000_000_000).toFixed(1).replace('.', ',')} M`;
-  if (n >= 1_000_000) return `Rp ${(n / 1_000_000).toFixed(1).replace('.', ',')} jt`;
-  if (n >= 1_000) return `Rp ${Math.round(n / 1000)} rb`;
-  return `Rp ${n}`;
-}
-
 const tanggalWib = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
   month: 'long',

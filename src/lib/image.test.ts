@@ -30,6 +30,7 @@ test('activity photos declare the ratio of their own file', () => {
 
 test('homepage banners declare their own size and have the small copy', () => {
   for (const p of homePrograms) {
+    if (!p.image || !p.imageWidth) continue; // shown as a text panel
     expect([p.image, ...local(p.image)!]).toEqual([p.image, p.imageWidth, p.imageWidth / 2]);
     if (p.imageWidth > 720) expect(local(p.image.replace('.webp', '-720.webp'))).toEqual([720, 360]);
   }

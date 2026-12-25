@@ -1,6 +1,5 @@
-// Maps every donation campaign to exactly one parent program. Used by the
-// /program filter and card label (so the two can never disagree) and by the WP
-// sync. The first five match the homepage programs (home-programs.ts).
+// Maps every donation campaign to exactly one parent program. Used by the WP
+// sync. All but the last match the pillar programs (home-programs.ts).
 
 export const PROGRAM_INDUK = [
   'Kafarat',
@@ -8,6 +7,7 @@ export const PROGRAM_INDUK = [
   "Wakaf Al-Qur'an",
   'Santunan Anak Yatim',
   'Sedekah Subuh',
+  'Sedekah Istiqomah',
   'Kemanusiaan',
 ] as const;
 
@@ -39,6 +39,7 @@ const RULES: [RegExp, ProgramInduk][] = [
   [/wakaf|mushaf|qur.?an/i, "Wakaf Al-Qur'an"],
   [/yatim/i, 'Santunan Anak Yatim'],
   [/subuh/i, 'Sedekah Subuh'],
+  [/isti[qk]omah/i, 'Sedekah Istiqomah'],
 ];
 
 /**

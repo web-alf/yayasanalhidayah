@@ -1,7 +1,7 @@
 ---
 import type { HomeProgram } from '../data/home-programs';
 
-// Homepage program card (hardcoded content from src/data/home-programs.ts).
+// Pillar program card on the homepage and /program (hardcoded content from src/data/home-programs.ts).
 // Reuses the .program-card styles; differences: 2:1 banner image (the banners
 // carry text, so 4:3 would crop it), tag shown above the title instead of over
 // the image (it would cover the logo), multi-paragraph body, custom CTA label.
@@ -9,13 +9,17 @@ interface Props {
   p: HomeProgram;
 }
 const { p } = Astro.props;
-const srcset = p.imageWidth > 720 ? `${p.image.replace('.webp', '-720.webp')} 720w, ${p.image} ${p.imageWidth}w` : undefined;
+const srcset = p.image && p.imageWidth && p.imageWidth > 720 ? `${p.image.replace('.webp', '-720.webp')} 720w, ${p.image} ${p.imageWidth}w` : undefined;
 ---
 
 <article class="program-card program-card--home" data-reveal>
-  <div class="program-img skeleton">
-    <img src={p.image} srcset={srcset} sizes={srcset && '(min-width: 1025px) 360px, (min-width: 641px) 50vw, calc(100vw - 42px)'} alt={p.alt} loading="lazy" decoding="async" width={p.imageWidth} height={p.imageWidth / 2} />
-  </div>
+  {p.image && p.imageWidth ? (
+    <div class="program-img skeleton">
+      <img src={p.image} srcset={srcset} sizes={srcset && '(min-width: 1025px) 360px, (min-width: 641px) 50vw, calc(100vw - 42px)'} alt={p.alt ?? ''} loading="lazy" decoding="async" width={p.imageWidth} height={p.imageWidth / 2} />
+    </div>
+  ) : (
+    <div class="program-img program-img--text" aria-hidden="true">{p.tag}</div>
+  )}
   <div class="program-body">
     <span class="program-eyebrow">{p.tag}</span>
     <h3>{p.title}</h3>

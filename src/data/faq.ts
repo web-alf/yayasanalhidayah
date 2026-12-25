@@ -148,7 +148,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana cara berdonasi atau membayar kafarat/fidyah melalui Alhidayah?',
         keywords: 'cara donasi bayar langkah proses',
-        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Al-Qur'an, dll.), lalu klik <strong>Titipkan amanah</strong> untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
+        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Al-Qur'an, dll.), lalu klik tombol di kartunya untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
       },
       {
         q: 'Metode pembayaran apa saja yang tersedia?',

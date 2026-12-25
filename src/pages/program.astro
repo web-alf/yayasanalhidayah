@@ -3,166 +3,67 @@ export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ProgramCard from '../components/ProgramCard.astro';
+import HomeProgramCard from '../components/HomeProgramCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { getPrograms } from '../lib/supabase/queries/marketing';
-import { programs as fallbackPrograms, donasiUrl } from '../data/programs';
-import { PROGRAM_COUNT } from '../data/home-programs';
-import { PROGRAM_INDUK, programInduk } from '../data/program-induk';
-import { campaignCopy, dedupeCampaigns, withDonations } from '../data/program-list';
+import { homePrograms, PROGRAM_COUNT } from '../data/home-programs';
 
-// SSR: list all published CMS campaigns; fall back to the static programs.ts
-// when the DB is empty / unreachable.
-const dbPrograms = await getPrograms(Astro.locals.supabase);
-const rows = dbPrograms.length > 0
-  ? dbPrograms
-  : fallbackPrograms.map((p) => ({ ...p, donasi_url: donasiUrl(p.slug) }));
-// Filter and card label both come from the parent program (data/program-induk.ts).
-const programs = dedupeCampaigns(withDonations(rows)).map((p) => {
-  const induk = programInduk(p);
-  return {
-    ...p,
-    ...campaignCopy(p),
-    category: induk,
-    tag: induk,
-  };
-});
-const categories = PROGRAM_INDUK
-  .map((name) => ({ name, count: programs.filter((p) => p.category === name).length }))
-  .filter((c) => c.count > 0);
-
-// No aggregate "Terkumpul / Donatur" total here on purpose: summing the rows mixes
-// different sync dates and closed campaigns, so the sum has no single period. Put
-// a total back only from an official recap, with its period and source.
+// Only the pillar programs (data/home-programs.ts), not every synced campaign.
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Program Donasi', url: '/program' }];
+const bantuan = [
+  { t: 'Hitung perkiraan kafarat', href: '/kalkulator-kafarat' },
+  { t: 'Cara berdonasi dan pertanyaan umum', href: '/faq' },
+  { t: 'Laporan penyaluran', href: '/laporan' },
+  { t: 'Data legalitas dan rekening resmi', href: '/legalitas' },
+];
 ---
 
 {/* Bare title — the SEO admin's page title template appends the site name. */}
 <Base
   title="Program Donasi"
-  description="Daftar lengkap program donasi Yayasan Aksara Alhidayah Indonesia: kafarat, fidyah, wakaf Al-Qur'an, santunan anak yatim, dan sedekah subuh. Titipkan amanah Anda hari ini."
-  breadcrumbs={[{ name: 'Beranda', url: '/' }, { name: 'Program Donasi', url: '/program' }]}
+  description="Program donasi Yayasan Aksara Alhidayah Indonesia: kafarat, fidyah, wakaf Al-Qur'an, santunan anak yatim, sedekah subuh, dan sedekah istiqomah."
+  breadcrumbs={crumbs}
 >
   <Header base="/" />
-  <Breadcrumbs items={[{ name: 'Beranda', url: '/' }, { name: 'Program Donasi', url: '/program' }]} />
+  <Breadcrumbs items={crumbs} />
 
   <main id="main-content" tabindex="-1">
-  <section class="section-pad program-page">
-    <div class="container">
-      <div class="program-page-head" data-reveal>
-        <h1 class="display">
-          Semua program yang<br/>bisa Anda <em>titipkan</em>.
-        </h1>
-        <p class="lede program-page-lede">
-          Ada <strong>{PROGRAM_COUNT} program</strong> dengan {programs.length} kampanye donasi. Pilih program atau cari judul kampanyenya. Setiap program adalah jembatan antara niat baik Anda dan mereka yang sedang menunggu bantuan.
-        </p>
-
-        <div class="category-filter" role="tablist" aria-label="Filter kategori program">
-          <button class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all">
-            Semua
-            <span class="count">{programs.length}</span>
-          </button>
-          {categories.map((c) => (
-            <button class="filter-chip" role="tab" aria-selected="false" data-filter={c.name}>
-              {c.name}
-              <span class="count">{c.count}</span>
-            </button>
-          ))}
+    <section class="section-pad program-page">
+      <div class="container">
+        <div class="program-page-head" data-reveal>
+          <h1 class="display">
+            Program yang bisa<br/>Anda <em>titipkan</em>.
+          </h1>
+          <p class="lede program-page-lede">
+            Ada <strong>{PROGRAM_COUNT} program</strong> yang dapat Anda pilih. Baca penjelasan singkatnya, lalu lanjutkan melalui tombol di setiap program.
+          </p>
         </div>
 
-        {/* Search and paging need JS: without it all cards are simply listed. */}
-        <div class="program-tools" id="program-tools" hidden>
-          <label class="program-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input type="search" id="program-search" aria-label="Cari kampanye" placeholder="Cari kampanye, mis. kafarat sumpah" autocomplete="off" />
-          </label>
-          <p class="program-status" id="program-status" role="status" tabindex="-1"></p>
+        <h2 class="sr-only">Daftar program</h2>
+        <div class="programs-grid programs-grid--home">
+          {homePrograms.map((p) => <HomeProgramCard p={p} />)}
         </div>
       </div>
+    </section>
 
-      <h2 class="sr-only">Daftar kampanye</h2>
-      <div class="programs-grid" id="programs-grid">
-        {programs.map((p) => <ProgramCard p={p} category={p.category} />)}
+    <section class="section-pad pg-alt">
+      <div class="container">
+        <h2 class="display pg-h2">Sebelum <em>berdonasi</em></h2>
+        <ul class="pg-bantuan">
+          {bantuan.map((b) => <li><a href={b.href}>{b.t}<span aria-hidden="true">→</span></a></li>)}
+        </ul>
       </div>
-
-      <div class="program-empty" id="programs-empty" hidden>
-        <p>Tidak ada kampanye yang cocok. Coba kata lain atau pilih Semua.</p>
-      </div>
-
-      <nav class="program-pager" id="program-pager" aria-label="Halaman daftar kampanye" hidden>
-        <button type="button" class="btn btn-ghost" id="program-prev">← Sebelumnya</button>
-        <span id="program-page"></span>
-        <button type="button" class="btn btn-ghost" id="program-next">Selanjutnya →</button>
-      </nav>
-    </div>
-  </section>
+    </section>
   </main>
 
   <Footer base="/" />
-
-  <script is:inline>
-    (function() {
-      var $ = function(id) { return document.getElementById(id); };
-      var chips = document.querySelectorAll('.filter-chip');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#programs-grid .program-card'));
-      var search = $('program-search'), status = $('program-status'), pager = $('program-pager');
-      var prev = $('program-prev'), next = $('program-next');
-      if (!cards.length) return;
-
-      var narrow = window.matchMedia('(max-width: 640px)');
-      var filter = 'all', page = 1;
-      // Old spellings (h+utang, ramad+h+an) and apostrophes still match.
-      var norm = function(s) {
-        return s.toLowerCase().replace(/['’]/g, '').replace(/\bh(?=utang)/g, '').replace(/(ramad)h(?=an)/g, '$1')
-          .replace(/[^a-z0-9]+/g, ' ').trim();
-      };
-      var texts = cards.map(function(c) {
-        return norm(c.querySelector('h3').textContent + ' ' + c.getAttribute('data-category'));
-      });
-
-      function render() {
-        var words = norm(search.value).split(' ');
-        var size = narrow.matches ? 4 : 6;
-        var hits = cards.filter(function(c, i) {
-          return (filter === 'all' || c.getAttribute('data-category') === filter) &&
-            words.every(function(w) { return texts[i].indexOf(w) !== -1; });
-        });
-        var pages = Math.max(1, Math.ceil(hits.length / size));
-        page = Math.min(page, pages);
-        var from = (page - 1) * size;
-        var shown = hits.slice(from, from + size);
-        cards.forEach(function(c) { c.hidden = shown.indexOf(c) === -1; });
-        $('programs-empty').hidden = hits.length > 0;
-        status.textContent = hits.length
-          ? 'Menampilkan ' + (from + 1) + '–' + (from + shown.length) + ' dari ' + hits.length + ' kampanye'
-          : '0 kampanye';
-        pager.hidden = pages < 2;
-        $('program-page').textContent = 'Halaman ' + page + ' dari ' + pages;
-        prev.disabled = page === 1;
-        next.disabled = page === pages;
-      }
-      function go(step) {
-        page += step;
-        render();
-        status.focus({ preventScroll: true });
-        $('program-tools').scrollIntoView({ block: 'start' });
-      }
-
-      chips.forEach(function(chip) {
-        chip.addEventListener('click', function() {
-          chips.forEach(function(c) { c.classList.remove('is-active'); c.setAttribute('aria-selected', 'false'); });
-          chip.classList.add('is-active');
-          chip.setAttribute('aria-selected', 'true');
-          filter = chip.getAttribute('data-filter');
-          page = 1;
-          render();
-        });
-      });
-      search.addEventListener('input', function() { page = 1; render(); });
-      prev.addEventListener('click', function() { go(-1); });
-      next.addEventListener('click', function() { go(1); });
-      narrow.addEventListener('change', render);
-      $('program-tools').hidden = false;
-      render();
-    })();
-  </script>
 </Base>
+
+<style>
+  .pg-alt { background: var(--bg-alt); }
+  .pg-h2 { font-size: clamp(28px, 3.4vw, 42px); margin: 0 0 20px; }
+  .pg-bantuan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); border-top: 1px solid var(--line-strong); }
+  .pg-bantuan a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-strong); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .pg-bantuan a:hover { color: var(--brand); }
+  .pg-bantuan a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (max-width: 640px) { .pg-bantuan { grid-template-columns: 1fr; } }
+</style>

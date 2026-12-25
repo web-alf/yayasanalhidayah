@@ -70,7 +70,9 @@ test('every campaign maps to its parent program, even from the sync default cate
   }
 });
 
-test('parent programs are the homepage programs plus Kemanusiaan', () => {
+test('5 to 7 pillar programs, and the parent programs are those plus Kemanusiaan', () => {
+  expect(homePrograms.length).toBeGreaterThanOrEqual(5);
+  expect(homePrograms.length).toBeLessThanOrEqual(7);
   expect([...PROGRAM_INDUK]).toEqual([...homePrograms.map((p) => p.tag), 'Kemanusiaan'] as ProgramInduk[]);
 });
 
