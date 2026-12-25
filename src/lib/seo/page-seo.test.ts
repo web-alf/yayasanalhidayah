@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { movedPath } from './moved';
 import { withBuiltInPages, type PageSeo } from './page-seo';
 
@@ -6,6 +8,13 @@ describe('withBuiltInPages', () => {
   test('adds /kerja-sama when the admin has no row for it', () => {
     const page = withBuiltInPages([]).find((p) => p.path === '/kerja-sama');
     expect(page?.sitemap_include).toBe(true);
+  });
+
+  test('every public page is listed, except the social bio link list', () => {
+    const files = readdirSync(join(import.meta.dir, '../../pages')).filter((f) => f.endsWith('.astro'));
+    const routes = files.map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
+    const expected = [...routes, '/artikel'].filter((p) => !['/404', '/link-bio-aksibaik'].includes(p));
+    expect(withBuiltInPages([]).map((p) => p.path).sort()).toEqual(expected.sort());
   });
 
   test('an admin row wins, including taking the page out of the sitemap', () => {

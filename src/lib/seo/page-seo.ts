@@ -30,12 +30,20 @@ export interface PageSeo {
 /**
  * Code-owned routes that must be in the sitemap before anyone adds a `page_seo`
  * row for them. A row with the same path always wins, so the admin can still
- * change the priority or take the page out.
+ * change the priority or take the page out. A test checks that every public page
+ * is here; /link-bio-aksibaik is left out on purpose (a link list for social bios).
  */
 const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
+  { path: '/', label: 'Beranda' },
+  { path: '/program', label: 'Program Donasi' },
+  { path: '/artikel', label: 'Artikel' },
+  { path: '/tentang-kami', label: 'Tentang Kami' },
+  { path: '/faq', label: 'FAQ' },
   { path: '/kerja-sama', label: 'Kerja Sama' },
   { path: '/kebijakan-privasi', label: 'Kebijakan Privasi' },
+  { path: '/syarat-dan-ketentuan', label: 'Syarat dan Ketentuan' },
   { path: '/kalkulator-kafarat', label: 'Kalkulator Kafarat' },
+  { path: '/doaanakyatim-alhidayah', label: 'Titip Doa Anak Yatim' },
 ];
 
 export function withBuiltInPages(input: PageSeo[]): PageSeo[] {
