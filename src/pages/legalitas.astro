@@ -62,6 +62,7 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Legalitas & Rekening Res
         <ul class="lg-rek">
           {REKENING.map((r) => (
             <li>
+              <img src={r.logo} alt="" width="149" height="70" loading="lazy" decoding="async" />
               <h3>{r.bank}</h3>
               <p class="lg-no">{r.nomor}</p>
               <button type="button" class="lg-salin" data-salin={r.nomor} aria-label={`Salin nomor rekening ${r.bank}`}>Salin</button>
@@ -131,8 +132,10 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Legalitas & Rekening Res
   .lg-list dd { margin: 0; font-size: 18px; color: var(--ink); overflow-wrap: anywhere; }
 
   .lg-rek { list-style: none; margin: 28px 0 0; padding: 0; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; }
-  .lg-rek li { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 4px 24px; padding: 16px clamp(16px, 2.4vw, 28px); }
+  .lg-rek li { display: grid; grid-template-columns: 96px 150px 1fr auto; align-items: center; gap: 4px 24px; padding: 16px clamp(16px, 2.4vw, 28px); }
   .lg-rek li + li { border-top: 1px solid var(--line); }
+  /* White in dark mode too: the logos are made for a white background. */
+  .lg-rek img { width: 96px; height: auto; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
   .lg-rek h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
   .lg-no { margin: 0; font-size: clamp(19px, 2.2vw, 23px); font-weight: 600; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
   .lg-salin {
@@ -150,11 +153,17 @@ const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Legalitas & Rekening Res
   .lg-note li + li { margin-top: 6px; }
   .lg-ctas { margin-top: 24px; }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .lg-list > div { grid-template-columns: 1fr; }
-    .lg-rek li { grid-template-columns: 1fr auto; }
+    .lg-rek li { grid-template-columns: 76px 1fr auto; gap: 8px 12px; }
+    .lg-rek img { width: 76px; }
     .lg-rek h3 { font-size: 14px; color: var(--ink-2); }
-    .lg-no { grid-column: 1; }
-    .lg-salin { grid-column: 2; grid-row: 1 / span 2; }
+    .lg-no { grid-column: 1 / span 2; }
+    .lg-salin { grid-column: 3; grid-row: 1 / span 2; min-width: 76px; padding: 0 8px; }
+  }
+  @media (max-width: 374px) {
+    .lg-rek img { width: 64px; }
+    .lg-rek li { grid-template-columns: 64px 1fr auto; gap: 8px 10px; }
+    .lg-no { font-size: 16px; letter-spacing: 0; }
   }
 </style>
