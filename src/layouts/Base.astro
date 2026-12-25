@@ -144,6 +144,8 @@ const jsonLd = buildSchemaGraph(
   </script>
 </head>
 <body>
+  {/* Every page has one <main id="main-content">. */}
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   {settings.gtm_id && (
     <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${settings.gtm_id}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   )}
