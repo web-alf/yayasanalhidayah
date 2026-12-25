@@ -29,6 +29,12 @@ const srcset = p.image && p.imageWidth && p.imageWidth > 720 ? `${p.image.replac
           ? <ul>{block.map((item) => <li>{item}</li>)}</ul>
           : <p>{block}</p>
       )}
+      {p.note && (
+        <details class="program-note">
+          <summary>{p.note.label}</summary>
+          {p.note.body.map((t) => <p>{t}</p>)}
+        </details>
+      )}
     </div>
 
     <a href={p.donasi_url} class="program-cta" target="_blank" rel="noopener noreferrer">

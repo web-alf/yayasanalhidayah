@@ -4,6 +4,7 @@
 // Images live in public/fav-program/ (2:1 banners).
 //
 // `body` blocks render in order: a string = paragraph, a string[] = bullet list.
+import { FIDYAH_NOMINAL, FIDYAH_WAJIB } from './fidyah';
 import { KONTAK } from './kontak';
 
 export interface HomeProgram {
@@ -17,6 +18,8 @@ export interface HomeProgram {
   imageWidth?: number;
   alt?: string;
   body: (string | string[])[];
+  /** Longer explanation, folded under `label` on the card. */
+  note?: { label: string; body: string[] };
   cta: string;
   /** The main campaign page, or WhatsApp while a program has no campaign yet. */
   donasi_url: string;
@@ -45,9 +48,12 @@ export const homePrograms: HomeProgram[] = [
     imageWidth: 1280,
     alt: 'Tunaikan fidyah bersama Al-Hidayah',
     body: [
-      'Fidyah adalah denda yang ditunaikan sebagai ganti puasa Ramadan bagi mereka yang tidak mampu menjalankannya karena uzur tertentu, seperti lansia, orang sakit yang sulit sembuh, serta ibu hamil dan menyusui.',
+      'Fidyah adalah denda pengganti puasa Ramadan bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun, antara lain:',
+      FIDYAH_WAJIB,
+      'Fidyah bukan pengganti qadha puasa bagi yang sakit sementara atau bepergian.',
       'Lewat fidyah, kewajiban tetap tertunaikan dan manfaatnya mengalir kepada saudara kita yang membutuhkan.',
     ],
+    note: { label: 'Dasar nominal Rp60.000 per hari', body: FIDYAH_NOMINAL },
     cta: 'Bayar Fidyah',
     donasi_url: 'https://donasi.yayasanalhidayah.com/campaign/tunaikan-fidyah-bersama-alhidayah',
   },

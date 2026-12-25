@@ -1027,6 +1027,18 @@ section { position: relative; }
   font-size: 15px;
   line-height: 1.55;
 }
+.program-note { margin-top: 14px; }
+.program-note summary {
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+}
+.program-note summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.program-note p { font-size: 14px; }
+.program-note summary + p { margin-top: 6px; }
+[data-theme="dark"] .program-note summary { color: var(--brand-3); }
 /* Box-style CTA (solid brand button, full card width) for homepage cards. */
 .program-card--home .program-cta {
   align-self: stretch;

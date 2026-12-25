@@ -19,6 +19,7 @@ export interface FaqSection {
   items: FaqItem[];
 }
 
+import { FIDYAH_NOMINAL, FIDYAH_WAJIB } from './fidyah';
 import { LEGAL_ROWS } from './legal';
 
 export const WA_NUMBER = '6285177007772';
@@ -87,12 +88,12 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apa itu fidyah dan siapa yang wajib membayarnya?',
         keywords: 'wajib membayar lansia sakit hamil menyusui',
-        answer: 'Fidyah adalah <strong>denda pengganti puasa Ramadan</strong> bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun. Yang wajib membayar fidyah antara lain:<ul><li>Lansia (orang tua renta) yang tidak mampu berpuasa</li><li>Orang sakit yang sulit atau tidak mungkin sembuh</li><li>Ibu hamil atau menyusui yang khawatir atas kondisi diri/bayi (menurut sebagian ulama)</li></ul>Fidyah <strong>bukan pengganti qadha puasa</strong> bagi yang sakit sementara atau bepergian.',
+        answer: `Fidyah adalah <strong>denda pengganti puasa Ramadan</strong> bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun. Yang wajib membayar fidyah antara lain:<ul>${FIDYAH_WAJIB.map((w) => `<li>${w}</li>`).join('')}</ul>Fidyah <strong>bukan pengganti qadha puasa</strong> bagi yang sakit sementara atau bepergian.`,
       },
       {
         q: 'Berapa nominal fidyah yang harus dibayarkan per hari puasa?',
-        keywords: 'nominal per hari mud makanan pokok',
-        answer: 'Fidyah ditunaikan sebesar <strong>1 mud makanan pokok</strong> per hari puasa yang ditinggalkan. Nilainya setara dengan makanan yang dapat mengenyangkan satu orang miskin untuk satu hari. Nominal rupiah dapat berbeda tiap tahun mengikuti harga bahan pokok. Silakan kunjungi <a href="/program">halaman program donasi</a> kami untuk nominal fidyah yang berlaku saat ini.',
+        keywords: 'nominal per hari mud makanan pokok 60000 dasar mazhab syafii',
+        answer: FIDYAH_NOMINAL.join('<br><br>'),
       },
       {
         q: 'Bagaimana jika saya punya utang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
