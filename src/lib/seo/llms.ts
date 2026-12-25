@@ -66,7 +66,7 @@ export function buildLlmsTxt(s: SeoSettings): string {
     '',
     '## Layanan untuk donatur',
     '',
-    link('Kalkulator kafarat', '/youtube-aksi-baik-alhidayah', 'menghitung perkiraan nominal kafarat.'),
+    link('Kalkulator kafarat', '/kalkulator-kafarat', 'menghitung perkiraan nominal kafarat.'),
     link('Titip doa anak yatim', '/doaanakyatim-alhidayah', 'formulir gratis untuk menitipkan doa.'),
     link('FAQ', '/faq', 'kafarat, fidyah, wakaf Al-Qur\'an, santunan, cara berdonasi, dan legalitas.'),
     '',

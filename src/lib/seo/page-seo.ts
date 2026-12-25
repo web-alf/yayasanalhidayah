@@ -35,6 +35,7 @@ export interface PageSeo {
 const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
   { path: '/kerja-sama', label: 'Kerja Sama' },
   { path: '/kebijakan-privasi', label: 'Kebijakan Privasi' },
+  { path: '/kalkulator-kafarat', label: 'Kalkulator Kafarat' },
 ];
 
 export function withBuiltInPages(input: PageSeo[]): PageSeo[] {

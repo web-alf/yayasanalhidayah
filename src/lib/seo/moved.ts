@@ -4,6 +4,7 @@
 const MOVED: Record<string, string> = {
   '/privacy-police': '/kebijakan-privasi',
   '/privacy-policy': '/kebijakan-privasi',
+  '/youtube-aksi-baik-alhidayah': '/kalkulator-kafarat',
 };
 
 /** New path for a moved page, or null. A trailing slash is ignored. */
