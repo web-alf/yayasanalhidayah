@@ -615,14 +615,14 @@ section { position: relative; }
   .hero { padding-top: 80px; padding-bottom: 40px; }
   .hero-C { min-height: 500px; border-radius: var(--r-lg); }
   .hero-C .hero-overlay { top: auto; bottom: 20px; left: 16px; right: 16px; gap: 16px; }
-  .hero-C .hero-h1 { font-size: clamp(28px, 7vw, 40px); }
+  .hero-C .hero-h1 { font-size: clamp(32px, 7vw, 40px); }
   .hero-C .eyebrow { margin-bottom: 12px; }
   .btn { padding: 12px 20px; font-size: 14px; gap: 8px; }
 }
 @media (max-width: 480px) {
   .hero-C { min-height: 480px; }
   .hero-C .hero-overlay { bottom: 16px; left: 12px; right: 12px; }
-  .hero-C .hero-h1 { font-size: clamp(24px, 6.5vw, 32px); }
+  .hero-C .hero-h1 { font-size: clamp(32px, 8.4vw, 40px); }
   .hero-C .hero-lede { font-size: 14px; }
   .ctas { flex-direction: column; }
   .ctas .btn { width: 100%; justify-content: center; }
@@ -1941,7 +1941,7 @@ body:has(.not-found) .nav-inner {
 }
 @media (max-width: 480px) {
   .program-page-head { margin-bottom: 36px; }
-  .program-page-head .display { font-size: clamp(28px, 7vw, 36px); }
+  .program-page-head .display { font-size: clamp(32px, 8.4vw, 36px); }
   .filter-chip { padding: 8px 14px; font-size: 11px; }
   .category-filter { gap: 8px; }
   .program-search { flex-basis: 100%; }
