@@ -5,8 +5,9 @@
 //   /sitemap_index.xml          — index of every sub-sitemap
 //   /post-sitemap.xml           — articles
 //   /page-sitemap.xml           — static/marketing routes
-//   /category-sitemap.xml       — article categories
-//   /post_tag-sitemap.xml       — article tags
+//
+// Category and tag archives are query filters (/artikel?category=…), so they
+// have no sitemap: every listed URL must be free of parameters.
 //
 // Output is built with template literals on purpose: the shape is tiny and
 // fixed, and an XML library would cost more than it saves.

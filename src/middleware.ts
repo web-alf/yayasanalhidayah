@@ -34,7 +34,6 @@ const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/kerja-sama', '/priv
 const SEO_ENDPOINTS = new Set([
   '/robots.txt', '/llms.txt', '/sitemap_index.xml', '/sitemap.xml',
   '/post-sitemap.xml', '/page-sitemap.xml',
-  '/category-sitemap.xml', '/post_tag-sitemap.xml',
 ]);
 
 // Wraps every exit path (including redirects and 410s) with security headers.

@@ -201,8 +201,6 @@ export default function SeoForm({ initial }: Props) {
             <Toggle label="Sertakan gambar" checked={s.sitemap_include_images} onChange={(v) => set('sitemap_include_images', v)} />
             <Toggle label="Sertakan artikel" checked={s.sitemap_include_articles} onChange={(v) => set('sitemap_include_articles', v)} />
             <Toggle label="Sertakan halaman" checked={s.sitemap_include_pages} onChange={(v) => set('sitemap_include_pages', v)} />
-            <Toggle label="Sertakan kategori" checked={s.sitemap_include_categories} onChange={(v) => set('sitemap_include_categories', v)} />
-            <Toggle label="Sertakan tag" checked={s.sitemap_include_tags} onChange={(v) => set('sitemap_include_tags', v)} />
             <LinesField label="Path dikecualikan" value={s.sitemap_exclude_paths} onChange={(v) => set('sitemap_exclude_paths', v)} hint="Satu path per baris. Akhiri * untuk prefix, contoh /rahasia*." />
           </Section>
         </Tab>
