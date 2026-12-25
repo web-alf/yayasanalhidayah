@@ -83,6 +83,7 @@ export function buildLlmsTxt(s: SeoSettings): string {
     '',
     link('Beranda', '/', 'halaman utama yayasan.'),
     link('Tentang kami', '/tentang-kami', 'visi, misi, legalitas, dokumentasi, dan lokasi.'),
+    link('Legalitas dan rekening resmi', '/legalitas', 'nomor SK, NIB, NPWP, BWI, dan rekening atas nama yayasan.'),
     link('Kerja sama', '/kerja-sama', 'contoh kegiatan, bentuk kerja sama, proses pengajuan, dan kontak.'),
     link('Kebijakan privasi', '/kebijakan-privasi', 'data yang dikumpulkan dan hak pengguna.'),
     link('Syarat dan ketentuan', '/syarat-dan-ketentuan', 'ketentuan penggunaan situs.'),

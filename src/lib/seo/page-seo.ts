@@ -38,6 +38,7 @@ const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
   { path: '/program', label: 'Program Donasi' },
   { path: '/artikel', label: 'Artikel' },
   { path: '/tentang-kami', label: 'Tentang Kami' },
+  { path: '/legalitas', label: 'Legalitas & Rekening Resmi' },
   { path: '/faq', label: 'FAQ' },
   { path: '/kerja-sama', label: 'Kerja Sama' },
   { path: '/kebijakan-privasi', label: 'Kebijakan Privasi' },

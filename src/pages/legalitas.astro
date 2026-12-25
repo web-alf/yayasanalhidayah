@@ -1,0 +1,160 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { getSettings } from '../lib/supabase/queries/marketing';
+import { LEGAL, SK_FULL } from '../data/legal';
+import { REKENING, REKENING_NAMA } from '../data/rekening';
+
+// Kontak sama dengan footer (Admin → Pengaturan → Kontak).
+const settings = await getSettings(Astro.locals.supabase);
+const contact = (settings.contact ?? {}) as Record<string, string>;
+const whatsapp = contact.whatsapp || '6285177007772';
+const waDisplay = `0${whatsapp.replace(/^62/, '')}`;
+const waLink = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin memastikan nomor rekening resmi Yayasan Aksara Alhidayah Indonesia.")}`;
+
+const legalitas = [
+  { t: LEGAL.sk.label, d: 'Pengesahan badan hukum yayasan', nilai: SK_FULL },
+  { t: 'NIB', d: 'Nomor Induk Berusaha', nilai: LEGAL.nib },
+  { t: 'NPWP', d: 'Nomor Pokok Wajib Pajak', nilai: LEGAL.npwp },
+  { t: 'BWI', d: 'Badan Wakaf Indonesia', nilai: LEGAL.bwi },
+];
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Legalitas & Rekening Resmi', url: '/legalitas' }];
+---
+
+<Base
+  title="Legalitas & Rekening Resmi"
+  description="Nomor SK Kemenkumham, NIB, NPWP, dan BWI Yayasan Aksara Alhidayah Indonesia, serta daftar rekening resmi atas nama yayasan."
+  breadcrumbs={crumbs}
+>
+  <Header base="/" onDeep />
+
+  <main id="main-content" tabindex="-1">
+    <section class="lg-hero on-deep">
+      <div class="container lg-hero__inner">
+        <p class="eyebrow no-rule lg-on-deep">Transparansi</p>
+        <h1 class="display">Legalitas &amp; <em>Rekening Resmi</em></h1>
+        <p>Cocokkan data lembaga dan nomor rekening di halaman ini sebelum Anda menitipkan amanah kepada kami.</p>
+      </div>
+    </section>
+
+    <section class="section-pad" id="legalitas">
+      <div class="container lg-narrow">
+        <h2 class="display lg-h2">Data <em>legalitas</em></h2>
+        <p class="lede">Nama resmi lembaga: <strong>Yayasan Aksara Alhidayah Indonesia</strong>.</p>
+        <dl class="lg-list">
+          {legalitas.map((l) => (
+            <div>
+              <dt>{l.t}<small>{l.d}</small></dt>
+              <dd>{l.nilai}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-pad lg-alt" id="rekening">
+      <div class="container lg-narrow">
+        <h2 class="display lg-h2">Rekening <em>resmi</em></h2>
+        <p class="lede">Semua rekening atas nama <strong>{REKENING_NAMA}</strong>.</p>
+        <ul class="lg-rek">
+          {REKENING.map((r) => (
+            <li>
+              <h3>{r.bank}</h3>
+              <p class="lg-no">{r.nomor}</p>
+              <button type="button" class="lg-salin" data-salin={r.nomor} aria-label={`Salin nomor rekening ${r.bank}`}>Salin</button>
+            </li>
+          ))}
+        </ul>
+        <p class="sr-only" role="status" id="lg-status"></p>
+
+        <div class="lg-note">
+          <h3>Sebelum transfer</h3>
+          <ul>
+            <li>Pastikan nama penerima di aplikasi bank Anda sesuai. Sebagian aplikasi memotong nama yang panjang, misalnya menjadi “YAYASAN AKSARA ALHIDAYAH INDONESI”.</li>
+            <li>Jika Anda menerima nomor rekening atau nama penerima yang berbeda, tahan dulu transfernya dan tanyakan kepada admin kami.</li>
+            <li>Simpan bukti transfer Anda.</li>
+          </ul>
+          <div class="ctas lg-ctas">
+            <a class="btn btn-primary" href="/program">Lihat Program Donasi</a>
+            <a class="btn btn-ghost" href={waLink} target="_blank" rel="noopener noreferrer">Tanya admin: {waDisplay}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer base="/" />
+  <WhatsAppFab />
+</Base>
+
+<script is:inline>
+  (function () {
+    var status = document.getElementById('lg-status');
+    document.querySelectorAll('[data-salin]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var no = btn.getAttribute('data-salin');
+        function tampil(teks, pesan) {
+          btn.textContent = teks;
+          status.textContent = pesan;
+          setTimeout(function () { btn.textContent = 'Salin'; }, 2000);
+        }
+        function gagal() {
+          // Tanpa izin clipboard: pilih nomornya supaya bisa disalin manual.
+          getSelection().selectAllChildren(btn.previousElementSibling);
+          tampil('Terpilih', 'Nomor terpilih, salin secara manual.');
+        }
+        if (!navigator.clipboard) return gagal();
+        navigator.clipboard.writeText(no).then(function () { tampil('Tersalin', 'Nomor rekening ' + no + ' tersalin.'); }, gagal);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .lg-hero { background: #1E5FA3; color: var(--ink-on-deep); text-align: center; padding: clamp(120px, 14vw, 176px) 0 clamp(56px, 8vw, 96px); }
+  .lg-hero__inner { max-width: 820px; }
+  .lg-hero .display { color: var(--ink-on-deep); margin: 16px 0; font-size: clamp(34px, 5.4vw, 64px); }
+  .lg-hero .display em { color: var(--ink-on-deep-2); }
+  .lg-hero p:last-child { max-width: 600px; margin: 0 auto; line-height: 1.7; }
+  .lg-on-deep { color: var(--ink-on-deep-2); justify-content: center; }
+  .lg-alt { background: var(--bg-alt); }
+  .lg-narrow { max-width: 960px; }
+  .lg-h2 { font-size: clamp(28px, 3.8vw, 46px); margin: 0 0 12px; }
+
+  .lg-list { margin: 28px 0 0; border-top: 1px solid var(--line-strong); }
+  .lg-list > div { display: grid; grid-template-columns: 260px 1fr; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line-strong); }
+  .lg-list dt { font-weight: 600; color: var(--ink); }
+  .lg-list dt small { display: block; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+  .lg-list dd { margin: 0; font-size: 18px; color: var(--ink); overflow-wrap: anywhere; }
+
+  .lg-rek { list-style: none; margin: 28px 0 0; padding: 0; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; }
+  .lg-rek li { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 4px 24px; padding: 16px clamp(16px, 2.4vw, 28px); }
+  .lg-rek li + li { border-top: 1px solid var(--line); }
+  .lg-rek h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .lg-no { margin: 0; font-size: clamp(19px, 2.2vw, 23px); font-weight: 600; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .lg-salin {
+    min-width: 92px; min-height: 44px; padding: 0 16px;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--brand);
+    background: transparent; border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .lg-salin:hover { border-color: var(--brand); background: var(--bg-alt); }
+  .lg-salin:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .lg-note { margin-top: 36px; }
+  .lg-note h3 { margin: 0 0 10px; font-size: 20px; font-weight: 600; color: var(--ink); }
+  .lg-note ul { margin: 0; padding-left: 1.2em; list-style: disc; color: var(--ink-2); line-height: 1.7; }
+  .lg-note li + li { margin-top: 6px; }
+  .lg-ctas { margin-top: 24px; }
+
+  @media (max-width: 640px) {
+    .lg-list > div { grid-template-columns: 1fr; }
+    .lg-rek li { grid-template-columns: 1fr auto; }
+    .lg-rek h3 { font-size: 14px; color: var(--ink-2); }
+    .lg-no { grid-column: 1; }
+    .lg-salin { grid-column: 2; grid-row: 1 / span 2; }
+  }
+</style>
