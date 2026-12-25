@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { kegiatanImages, kegiatanList } from './kegiatan';
+import { catatanKegiatan, kegiatanImages, kegiatanList } from './kegiatan';
 
 const PUBLIC = join(import.meta.dir, '../../public');
 
@@ -14,4 +14,11 @@ describe('dokumentasi kegiatan', () => {
       expect(new Set(k.foto).size).toBe(k.foto.length);
     });
   }
+});
+
+test('catatan kegiatan: bertanggal valid, terbaru di atas, satu artikel per kartu', () => {
+  const tanggal = catatanKegiatan.map((k) => k.tanggal);
+  for (const t of tanggal) expect(new Date(t).toISOString().slice(0, 10)).toBe(t);
+  expect(tanggal).toEqual([...tanggal].sort().reverse());
+  expect(new Set(catatanKegiatan.map((k) => k.artikel)).size).toBe(catatanKegiatan.length);
 });

@@ -45,7 +45,7 @@ export interface ArticleCard {
 
 export async function listPublishedArticles(
   client: DB,
-  { page = 1, perPage = 9, categorySlug, tagSlug, search }: { page?: number; perPage?: number; categorySlug?: string; tagSlug?: string; search?: string } = {},
+  { page = 1, perPage = 9, categorySlug, tagSlug, search, excludeSlugs }: { page?: number; perPage?: number; categorySlug?: string; tagSlug?: string; search?: string; excludeSlugs?: string[] } = {},
 ): Promise<ArticleListResult> {
   const from = (page - 1) * perPage;
   const to = from + perPage - 1;
@@ -56,6 +56,7 @@ export async function listPublishedArticles(
     .lte('published_at', nowIso())
     .order('published_at', { ascending: false })
     .range(from, to);
+  if (excludeSlugs?.length) query = query.not('slug', 'in', `(${excludeSlugs.join(',')})`);
   if (search?.trim()) {
     // Literal title search; escape PostgREST wildcard characters so user input
     // cannot silently broaden itself into an unbounded pattern.
@@ -90,6 +91,17 @@ export async function listPublishedArticles(
     totalPages: Math.max(1, Math.ceil(total / perPage)),
     page,
   };
+}
+
+/** Published articles among `slugs`, in no particular order. */
+export async function getArticleCards(client: DB, slugs: string[]): Promise<ArticleCard[]> {
+  const { data } = await client
+    .from('articles')
+    .select(ARTICLE_CARD_COLS)
+    .eq('status', 'published')
+    .lte('published_at', nowIso())
+    .in('slug', slugs);
+  return ((data ?? []) as unknown as ArticleCard[]).map(rapikan);
 }
 
 export type FullArticle = Database['public']['Tables']['articles']['Row'] & {

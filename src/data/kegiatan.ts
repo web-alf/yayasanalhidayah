@@ -97,6 +97,32 @@ export const kegiatanList: Kegiatan[] = [
   },
 ];
 
+export interface CatatanKegiatan {
+  /** Tanggal kegiatan berlangsung (YYYY-MM-DD), bukan tanggal artikel terbit. */
+  tanggal: string;
+  judul: string;
+  ringkasan: string;
+  /** Slug artikel laporannya di /artikel. */
+  artikel: string;
+}
+
+// Kartu "Catatan Kegiatan" di beranda, terbaru di atas. Isinya mengikuti artikel
+// laporannya. Kartu hanya tampil selama artikelnya terbit.
+export const catatanKegiatan: CatatanKegiatan[] = [
+  {
+    tanggal: '2026-10-11',
+    judul: 'Santunan 65 Anak Yatim bersama Ponpes Darul Falah',
+    ringkasan: 'Santunan untuk 65 anak yatim, kolaborasi Aksi Baik Alhidayah dengan Pondok Pesantren Darul Falah Pasir Satu.',
+    artikel: 'berbagi-kebahagiaan-65-anak-yatim-terima-santunan-dalam-kolaborasi-aksi-baik-alhidayah-dan-pondok-pesantren-darul-falah-pasir-satu',
+  },
+  {
+    tanggal: '2026-09-20',
+    judul: 'Pengajian Akbar dan Santunan 15 Anak Yatim',
+    ringkasan: 'Lima belas anak yatim menerima beras, paket sembako, dan uang santunan dalam Pengajian Akbar.',
+    artikel: '15-anak-yatim-terima-santunan-dalam-pengajian-akbar-bersama-yayasan-alhidayah',
+  },
+];
+
 /** "Packing sembako" atau "Distribusi kafarat · Februari 2026". */
 export const keterangan = (k: Pick<Kegiatan, 'acara' | 'tanggal'>) =>
   [k.acara, k.tanggal].filter(Boolean).join(' · ');
