@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { listPublishedArticles } from '@/lib/supabase/queries/articles';
-import { termName } from '@/data/seo-copy';
+import { categoryDescription, termName } from '@/data/seo-copy';
 
 const requestedPage = Number(Astro.url.searchParams.get('page') ?? '1');
 const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
@@ -31,7 +31,7 @@ if (page > totalPages) {
   noindex={Boolean(search)}
   title={archiveTitle}
   canonical={archivePageCanonical}
-  description="Artikel dan kabar terbaru seputar kegiatan Yayasan Aksara Alhidayah Indonesia: wakaf mushaf, kafarat, fidyah, dan bantuan sosial."
+  description={categorySlug ? categoryDescription(categorySlug) : 'Artikel dan kabar terbaru seputar kegiatan Yayasan Aksara Alhidayah Indonesia: wakaf mushaf, kafarat, fidyah, dan bantuan sosial.'}
   schemaType="CollectionPage"
   breadcrumbs={[{ name: 'Beranda', url: '/' }, { name: 'Artikel', url: '/artikel' }, ...(archiveParam ? [{ name: archiveTitle, url: archiveCanonical }] : [])]}
 >

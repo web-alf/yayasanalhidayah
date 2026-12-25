@@ -27,5 +27,16 @@ export function articleSeoTitle(a: { slug: string; title: string; meta_title?: s
   return ARTICLE_TITLES[a.slug] ?? (usable(a.title) ? a.title.trim() : truncate(a.title, MAX_TITLE - 1));
 }
 
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  evergreen: 'Artikel pilihan: cara membayar dan menghitung biaya kafarat sumpah, serta laporan bantuan bagi warga terdampak gempa di Flores, NTT.',
+  kafarat: 'Panduan kafarat sumpah: jenis sumpah dalam Islam, perbedaan janji dan sumpah, serta langkah menyelesaikan kafarat yang belum dibayar.',
+  ramadhan: 'Persiapan Ramadan 2027: perkiraan tanggal, checklist, panduan puasa, zakat, dan fidyah, serta amalan Rajab dan puasa Ayyamul Bidh.',
+  'sedekah-anak-yatim': 'Laporan santunan anak yatim Yayasan Aksara Alhidayah Indonesia: tanggal kegiatan, jumlah penerima, dan foto penyalurannya.',
+  'wakaf-quran': "Kabar penyaluran wakaf Al-Qur'an dari para donatur Yayasan Aksara Alhidayah Indonesia untuk santri di pondok pesantren.",
+};
+
+export const categoryDescription = (slug: string): string =>
+  CATEGORY_DESCRIPTIONS[slug] ?? `Artikel kategori ${termName(slug)} dari Yayasan Aksara Alhidayah Indonesia.`;
+
 /** "wakaf-quran" → "Wakaf Al-Qur'an". */
 export const termName = (slug: string) => capitalizeTitle(ejaanBaku(slug.replace(/-/g, ' ')));
