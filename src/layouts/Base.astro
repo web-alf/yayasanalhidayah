@@ -112,7 +112,7 @@ const jsonLd = buildSchemaGraph(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#FFFFF0" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E1525" media="(prefers-color-scheme: dark)" />
-  <link rel="preload" as="image" href="/hero/hero-1.webp" type="image/webp" fetchpriority="high" />
+  {resolvedKind === 'home' && <link rel="preload" as="image" href="/hero/hero-1.webp" type="image/webp" fetchpriority="high" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://wa.me" />
