@@ -128,6 +128,8 @@ const kegiatanCards = kegiatanList.map((k) => ({ ...k, images: kegiatanImages(k)
     .kg-card { flex-basis: calc((100% - 16px) / 2); }
   }
   @media (max-width: 560px) {
-    .kg-card { flex-basis: 82%; }
+    /* Run to the screen edge, so the next card reads as "swipe", not as cut off. */
+    .kg-row { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+    .kg-card { flex-basis: 86%; }
   }
 </style>

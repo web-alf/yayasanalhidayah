@@ -51,4 +51,9 @@ const { title, description, eyebrow, crumbs } = Astro.props;
   .lap-table .num { text-align: right; padding-right: 0; white-space: nowrap; }
   .lap-table tfoot th, .lap-table tfoot td { border-bottom: 0; font-size: 18px; font-weight: 700; }
   @media (max-width: 560px) { .lap-table th, .lap-table td { padding-right: 12px; font-size: 15px; } }
+  @media (max-width: 360px) {
+    .lap-table th, .lap-table td, .lap-table thead th { padding-right: 8px; font-size: 13.5px; }
+    .lap-table small { font-size: 13px; }
+    .lap-table tfoot th, .lap-table tfoot td { font-size: 16px; }
+  }
 </style>

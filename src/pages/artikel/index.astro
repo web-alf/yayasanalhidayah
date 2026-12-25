@@ -118,7 +118,7 @@ if (page > totalPages) {
   .article-search input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .blog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 24px;
   }
   /* Zero-state: keeps the footer down and reads as intentional, not broken. */

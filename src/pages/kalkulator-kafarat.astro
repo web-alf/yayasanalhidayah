@@ -510,7 +510,7 @@ const description = 'Masih memiliki kewajiban kafarat? Pelajari, hitung dengan k
     .kf-stats { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .kf-stat { text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 18px; }
     .kf-stat dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.03em; color: var(--brand); font-variant-numeric: tabular-nums; }
-    .kf-stat dd { margin-top: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+    .kf-stat dd { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
 
     /* TESTIMONIALS */
     .kf-quotes { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -540,7 +540,9 @@ const description = 'Masih memiliki kewajiban kafarat? Pelajari, hitung dengan k
       .kf-split { gap: 24px; }
     }
     @media (max-width: 640px) {
-      .kf-stats { grid-template-columns: repeat(2, 1fr); }
+      .kf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .kf-stat { padding: 24px 10px; }
+      .kf-stat dt { font-size: clamp(22px, 7.4vw, 34px); }
       .kf-gallery { grid-template-columns: repeat(2, 1fr); }
       .kf-example-row { flex-direction: column; gap: 4px; align-items: flex-start; }
       .kf-example-row span:last-child { font-size: 16px; }

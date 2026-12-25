@@ -478,11 +478,11 @@ section { position: relative; }
     flex-direction: column;
     background: var(--paper);
     padding: 80px 28px 28px;
+    overflow-y: auto; /* phones held sideways are shorter than the menu */
     gap: 4px;
     z-index: 90;
     transform: translateX(100%);
     transition: transform 400ms var(--ease);
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
   }
   .nav-links a {
     padding: 14px 18px;
@@ -491,6 +491,7 @@ section { position: relative; }
   }
   .nav-links.open {
     transform: translateX(0);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
   }
   .nav-backdrop {
     display: block;
@@ -512,6 +513,10 @@ section { position: relative; }
 /* Kontak di menu hanya untuk mobile (di desktop sudah ada tombol Kontak di navbar) */
 @media (min-width: 881px) {
   .nav-links .nav-mobile-only { display: none; }
+}
+/* Small desktops: keep the centred menu clear of the logo. */
+@media (min-width: 881px) and (max-width: 1024px) {
+  .nav-links a { padding: 8px; }
 }
 @media (max-width: 480px) {
   .nav { padding: 10px 0; }
@@ -536,6 +541,7 @@ section { position: relative; }
   border-radius: var(--r-xl);
   overflow: hidden;
   position: relative;
+  width: 100%; /* otherwise min-height + ratio makes the card wider than small laptops */
   aspect-ratio: 16 / 10;
   min-height: 640px;
   background: var(--bg-deep);
