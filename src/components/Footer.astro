@@ -1,5 +1,6 @@
 ---
 import { getSettings } from '../lib/supabase/queries/marketing';
+import { KONTAK } from '../data/kontak';
 import { LEGAL, LEGAL_ROWS } from '../data/legal';
 
 interface Props {
@@ -11,15 +12,15 @@ const settings = await getSettings(Astro.locals.supabase);
 const contact = (settings.contact ?? {}) as Record<string, string>;
 const ft = (settings.footer ?? {}) as Record<string, string>;
 
-const whatsapp = contact.whatsapp || '6285177007772';
-const email = contact.email || 'admin@yayasanalhidayah.com';
-const address = contact.address || 'Kampung Pamokolan RT 03/01\nDesa Bunijaya, Kec. Gununghalu\nKabupaten Bandung Barat, Jawa Barat 40565';
+const whatsapp = contact.whatsapp || KONTAK.whatsapp;
+const email = contact.email || KONTAK.email;
+const address = contact.address || KONTAK.alamat;
 const addressLine = address.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).join(', ');
 const waDisplay =`0${whatsapp.replace(/^62/, '')}`;
 // Social links are fixed (requested by the yayasan) — they override the admin
 // "social" setting, which held outdated URLs.
 const igUrl = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
-const fbUrl = 'https://www.facebook.com/share/1CZ5qoSV8g/';
+const fbUrl = KONTAK.facebook;
 const brandDesc = ft.brand_description || 'Yayasan Aksara Alhidayah Indonesia adalah lembaga yang berfokus pada pendidikan santri penghafal Al-Qur\'an, pembinaan adab dan karakter Islami, penyebaran mushaf ke pelosok, dan program sosial dakwah masyarakat.';
 // Legal data is fixed site-wide (src/data/legal.ts); the admin "legalitas"
 // footer setting is intentionally ignored so numbers can't drift.
@@ -79,6 +80,7 @@ const waLink = `https://wa.me/${whatsapp}?text=Assalamu'alaikum%2C%20saya%20ingi
     <div class="foot-bar">
       <div>&copy; {copyright}</div>
       <nav class="foot-legal" aria-label="Halaman lain">
+        <a href="/kontak">Kontak</a>
         <a href="/laporan">Laporan</a>
         <a href="/legalitas">Legalitas &amp; Rekening</a>
         <a href="/kerja-sama">Kerja Sama</a>

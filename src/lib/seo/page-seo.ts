@@ -39,6 +39,7 @@ const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
   { path: '/program', label: 'Program Donasi' },
   { path: '/artikel', label: 'Artikel' },
   { path: '/tentang-kami', label: 'Tentang Kami' },
+  { path: '/kontak', label: 'Kontak' },
   { path: '/legalitas', label: 'Legalitas & Rekening Resmi' },
   { path: '/laporan', label: 'Laporan Penyaluran' },
   ...laporanList.map((l) => ({ path: `/laporan/${l.slug}`, label: `Laporan ${l.periode}` })),

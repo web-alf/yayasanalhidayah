@@ -7,6 +7,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../supabase/types';
+import { LOKASI_PETA } from '../../data/kontak';
 import { LEGAL } from '../../data/legal';
 
 export type RobotsToken =
@@ -190,10 +191,10 @@ export const SEO_DEFAULTS: SeoSettings = {
   address_street: 'Kampung Pamokolan RT 03/01, Desa Bunijaya',
   address_locality: 'Gununghalu',
   address_region: 'Kabupaten Bandung Barat',
-  address_postal: '',
+  address_postal: '40565',
   address_country: 'ID',
-  geo_lat: '-6.89',
-  geo_lng: '107.34',
+  geo_lat: LOKASI_PETA.lat,
+  geo_lng: LOKASI_PETA.lng,
   area_served: 'Kabupaten Bandung Barat, Jawa Barat, Indonesia',
   price_range: '',
   opening_hours: [],
