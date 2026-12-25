@@ -9,11 +9,12 @@ interface Props {
   p: HomeProgram;
 }
 const { p } = Astro.props;
+const srcset = p.imageWidth > 720 ? `${p.image.replace('.webp', '-720.webp')} 720w, ${p.image} ${p.imageWidth}w` : undefined;
 ---
 
 <article class="program-card program-card--home" data-reveal>
   <div class="program-img skeleton">
-    <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="1280" height="640" />
+    <img src={p.image} srcset={srcset} sizes={srcset && '(min-width: 1025px) 360px, (min-width: 641px) 50vw, calc(100vw - 42px)'} alt={p.alt} loading="lazy" decoding="async" width={p.imageWidth} height={p.imageWidth / 2} />
   </div>
   <div class="program-body">
     <span class="program-eyebrow">{p.tag}</span>

@@ -2,6 +2,7 @@ import { afterEach, expect, spyOn, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { kegiatanImages, kegiatanList } from '../data/kegiatan';
+import { homePrograms } from '../data/home-programs';
 import { articleImages, cardImage } from './image';
 import { parseImageSize } from './image-size';
 
@@ -25,6 +26,13 @@ test('size is read from real PNG and WebP files', () => {
 
 test('activity photos declare the ratio of their own file', () => {
   for (const img of kegiatanList.flatMap(kegiatanImages)) expect([img.src, img.width, img.height]).toEqual([img.src, ...local(img.src)!]);
+});
+
+test('homepage banners declare their own size and have the small copy', () => {
+  for (const p of homePrograms) {
+    expect([p.image, ...local(p.image)!]).toEqual([p.image, p.imageWidth, p.imageWidth / 2]);
+    if (p.imageWidth > 720) expect(local(p.image.replace('.webp', '-720.webp'))).toEqual([720, 360]);
+  }
 });
 
 test('card images are cropped to the card ratio; other hosts stay as they are', () => {

@@ -15,7 +15,7 @@
 export type Tahap = 'Persiapan paket' | 'Penyaluran' | 'Kunjungan';
 
 /** Pixel size of the photo files (checked by lib/image.test.ts). */
-export const FOTO = [1200, 675] as const;
+export const FOTO = [1080, 608] as const;
 export const FOTO_WAKAF = [1200, 555] as const;
 
 export interface Kegiatan {

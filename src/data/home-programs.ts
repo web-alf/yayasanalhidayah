@@ -10,6 +10,8 @@ export interface HomeProgram {
   summary: string;
   title: string;
   image: string;
+  /** File width; above 720 there is also a `-720.webp` copy next to it. */
+  imageWidth: number;
   alt: string;
   body: (string | string[])[];
   cta: string;
@@ -22,6 +24,7 @@ export const homePrograms: HomeProgram[] = [
     summary: "Penunaian kafarat, antara lain karena melanggar sumpah atau pelanggaran puasa Ramadan yang mewajibkan kafarat.",
     title: 'Kafarat Sumpah & Kafarat Ramadan',
     image: '/fav-program/1.webp',
+    imageWidth: 1280,
     alt: 'Tunaikan kafarat, raih ampunan dan taubat',
     body: [
       'Ada pelanggaran tertentu yang memiliki ketentuan kafarat dalam Islam, antara lain melanggar sumpah atas nama Allah dan pelanggaran tertentu saat puasa Ramadan.',
@@ -35,6 +38,7 @@ export const homePrograms: HomeProgram[] = [
     summary: "Penunaian fidyah sebagai ganti puasa Ramadan bagi yang tidak mampu berpuasa karena uzur tertentu.",
     title: 'Lunasi Utang Puasa Anda dengan Membayar Fidyah',
     image: '/fav-program/2.webp',
+    imageWidth: 1280,
     alt: 'Tunaikan fidyah bersama Al-Hidayah',
     body: [
       'Fidyah adalah denda yang ditunaikan sebagai ganti puasa Ramadan bagi mereka yang tidak mampu menjalankannya karena uzur tertentu, seperti lansia, orang sakit yang sulit sembuh, serta ibu hamil dan menyusui.',
@@ -47,7 +51,8 @@ export const homePrograms: HomeProgram[] = [
     tag: "Wakaf Al-Qur'an",
     summary: "Wakaf mushaf Al-Qur'an untuk santri yang membutuhkan.",
     title: 'Siapkan Hadiah Terbaik Untuk Bekal Akhirat',
-    image: '/fav-program/3.jpg',
+    image: '/fav-program/3.webp',
+    imageWidth: 600,
     alt: "Wakaf Al-Qur'an untuk santri",
     body: [
       'Masih banyak santri yang:',
@@ -66,6 +71,7 @@ export const homePrograms: HomeProgram[] = [
     summary: "Santunan dan kepedulian bagi anak yatim.",
     title: 'Ikhtiarkan Doa Terbaik untuk Anak, Hadirkan Kebahagiaan bagi Anak Yatim',
     image: '/fav-program/4.webp',
+    imageWidth: 1280,
     alt: 'Ikhtiarkan doa terbaik untuk anak tercinta, berbagi untuk anak yatim',
     body: [
       'Rasulullah ﷺ bersabda: “Aku dan orang yang menanggung anak yatim (kedudukannya) di surga seperti ini.” (HR. Bukhari, no. 6005) Beliau mengisyaratkan jari telunjuk dan jari tengah serta merenggangkan sedikit keduanya.',
@@ -79,6 +85,7 @@ export const homePrograms: HomeProgram[] = [
     summary: "Sedekah di awal hari untuk membantu sesama.",
     title: 'Awali Pagi dengan Sedekah, Raih Keberkahan Sepanjang Hari',
     image: '/fav-program/5.webp',
+    imageWidth: 898,
     alt: 'Sedekah Subuh, awali pagi dengan sedekah',
     body: [
       'Subuh bukan hanya awal dari sebuah hari.',
