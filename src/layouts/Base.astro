@@ -10,7 +10,8 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
-  canonical?: string;
+  /** false = no canonical at all (404 page). */
+  canonical?: string | false;
   ogImage?: string;
   /** Skip the title template (page passes a fully-formed title). */
   rawTitle?: boolean;
@@ -69,7 +70,7 @@ const seo = resolveSeo(
     description,
     rawTitle,
     noindex,
-    canonical,
+    canonical: canonical || undefined,
     ogImage,
     robots,
     ogTitle,
@@ -120,6 +121,7 @@ const jsonLd = buildSchemaGraph(
     seo={seo}
     settings={settings}
     jsonLd={jsonLd}
+    canonical={canonical !== false}
     article={article && {
       publishedAt: article.publishedAt,
       modifiedAt: article.modifiedAt,
