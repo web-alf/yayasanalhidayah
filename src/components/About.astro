@@ -6,11 +6,10 @@ const about = (settings.about ?? {}) as Record<string, string>;
 
 const heading = about.heading || 'Lembaga sosial &\nkeagamaan dari\nBandung Barat.';
 const pillars = (about.pillars || 'Amanah, Tepat Sasaran, Sesuai Syariat').split(',').map(s => s.trim()).filter(Boolean);
-const paragraphs = (about.body || `Yayasan Aksara Alhidayah Indonesia berpusat di Kabupaten Bandung Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan pegiat dakwah. Setiap amanah yang dititipkan kami salurkan langsung kepada penerima yang benar-benar membutuhkan.
+// Draft copy, used until the official copy (audit task W28) arrives.
+const paragraphs = (about.body || `Yayasan Aksara Alhidayah Indonesia berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami menerima dan menyalurkan <strong>kafarat, fidyah, wakaf Al-Qur'an,</strong> dan <strong>sedekah.</strong>
 
-Kami sering bertemu mereka yang menunggu bantuan datang bukan untuk kenyang, tapi untuk bertahan. Dari situlah amanah ini kami jaga — agar setiap kafarat dan wakaf benar-benar sampai. Karena bagi mereka, bantuan ini bukan soal sedekah; tapi soal hari ini bisa bertahan atau tidak.
-
-Di setiap bantuan yang sampai, ada amanah dari orang-orang baik yang memilih tidak menunda kebaikan.`).split('\n\n').filter(Boolean);
+Bantuan kami salurkan kepada warga dhuafa, anak yatim, dan santri. Rekap penyalurannya dapat Anda baca di halaman <a href="/laporan">Laporan</a>.`).split('\n\n').filter(Boolean);
 ---
 
 <section class="about section-pad" id="tentang">

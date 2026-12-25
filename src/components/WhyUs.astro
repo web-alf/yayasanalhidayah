@@ -5,6 +5,7 @@ import { LEGAL, SK_FULL } from '../data/legal';
 interface Props {
   reasons?: WhyUsItem[];
 }
+// Draft copy, used until the official copy (audit task W28) arrives.
 const fallbackPoints = [
   {
     n: '01',
@@ -15,13 +16,13 @@ const fallbackPoints = [
   {
     n: '02',
     t: 'Amanah & Transparan',
-    d: 'Setiap dana yang dititipkan dikelola secara terbuka dan dapat dipertanggungjawabkan. Laporan penyaluran penerima manfaat disampaikan berkala.',
+    d: 'Setiap dana yang dititipkan kami catat, dan rekap penyalurannya kami tampilkan per periode di halaman Laporan.',
     icon: 'eye',
   },
   {
     n: '03',
-    t: 'Fokus pada Dampak Nyata',
-    d: 'Kafarat dan wakaf disalurkan langsung kepada fakir miskin, masjid, TPQ, dan pesantren yang membutuhkan.',
+    t: 'Disalurkan kepada yang Berhak',
+    d: 'Penerima bantuan antara lain warga dhuafa, anak yatim, dan santri di Kabupaten Bandung Barat.',
     icon: 'pulse',
   },
 ];
@@ -39,7 +40,7 @@ const points = (reasons && reasons.length > 0)
         <h2>Mengapa berkontribusi melalui <em>Yayasan Aksara Alhidayah Indonesia?</em></h2>
       </div>
       <p data-reveal>
-        Karena yang Anda titipkan bukan sekadar uang — tapi amanah doa, pahala, dan harapan seseorang untuk bertahan hidup.
+        Setiap titipan adalah amanah. Kami menjaganya dengan legalitas yang jelas dan laporan yang terbuka.
       </p>
     </div>
     <div class="why-grid">

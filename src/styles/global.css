@@ -738,6 +738,8 @@ section { position: relative; }
   color: var(--ink-2);
 }
 .about-body p + p { margin-top: 1.2em; }
+.about-body a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+[data-theme="dark"] .about-body a { color: var(--brand-3); }
 .about-body strong {
   color: var(--ink);
   font-weight: 600;
