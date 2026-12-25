@@ -113,8 +113,7 @@ const jsonLd = buildSchemaGraph(
   <meta name="theme-color" content="#FFFFF0" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E1525" media="(prefers-color-scheme: dark)" />
   {resolvedKind === 'home' && <link rel="preload" as="image" href="/hero/hero-1.webp" type="image/webp" fetchpriority="high" />}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2" crossorigin />
   <link rel="dns-prefetch" href="https://wa.me" />
 
   <SeoHead
@@ -135,15 +134,6 @@ const jsonLd = buildSchemaGraph(
   <link rel="icon" href="/logo.webp?v=2" type="image/webp" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   <link rel="alternate" type="application/rss+xml" title="Artikel Yayasan Aksara Alhidayah Indonesia" href="/rss.xml" />
-
-  <!-- Fonts — single combined request, async loaded -->
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional"
-    onload="this.onload=null;this.rel='stylesheet'"
-  />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=optional" /></noscript>
 
   <!-- Theme init (prevent flash) -->
   <script is:inline>
