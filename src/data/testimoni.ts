@@ -14,9 +14,9 @@ export interface Testimoni extends Donatur {
   quote: string;
 }
 
-/** "Hamba Allah, Bandung · Donatur Kafarat". */
+/** "Hamba Allah, Bandung · Donatur Kafarat"; without a program just "Hamba Allah". */
 export const namaDonatur = ({ kota, program }: Donatur) =>
-  `Hamba Allah${kota ? `, ${kota}` : ''} · Donatur${program ? ` ${program}` : ''}`;
+  `Hamba Allah${kota ? `, ${kota}` : ''}${program ? ` · Donatur ${program}` : ''}`;
 
 /** "kafarat jima'" and "kafarat sumpah palsu" become "kafarat". */
 export const tanpaJenisPelanggaran = (text: string) =>
@@ -51,7 +51,7 @@ export const testimoniKafarat: Testimoni[] = [
 ];
 
 // Chat screenshots: public/testimoni/chat-1.webp, chat-2.webp, … (600 x 1339), in
-// this order. Cover the phone number, profile photo, name, amount and any mention
+// this order. Write "Hamba Allah" as the contact name; cover the phone number, profile photo, amount and any mention
 // of a violation before adding one. `program` = the program named in the chat.
 const chat: Donatur[] = [
   { program: "Wakaf Al-Qur'an" },
@@ -62,6 +62,6 @@ const chat: Donatur[] = [
 
 export const chatImages = chat.map((d, i) => ({
   src: `/testimoni/chat-${i + 1}.webp`,
-  alt: `Tangkapan layar pesan WhatsApp donatur ${i + 1}`,
+  alt: `Tangkapan layar pesan WhatsApp Hamba Allah ${i + 1}`,
   nama: namaDonatur(d),
 }));

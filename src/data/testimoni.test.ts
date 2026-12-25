@@ -7,7 +7,8 @@ const semua = [...testimoniBeranda, ...testimoniKafarat];
 test('donors are shown as "Hamba Allah, Kota · Donatur <program>"', () => {
   expect(namaDonatur({ kota: 'Bandung', program: 'Kafarat' })).toBe('Hamba Allah, Bandung · Donatur Kafarat');
   expect(namaDonatur({ program: 'Fidyah' })).toBe('Hamba Allah · Donatur Fidyah');
-  for (const nama of [...semua.map(namaDonatur), ...chatImages.map((c) => c.nama)]) expect(nama).toMatch(/^Hamba Allah(, [^·]+)? · Donatur/);
+  expect(namaDonatur({})).toBe('Hamba Allah');
+  for (const nama of [...semua.map(namaDonatur), ...chatImages.map((c) => c.nama)]) expect(nama).toMatch(/^Hamba Allah(, [^·]+)?( · Donatur .+)?$/);
 });
 
 test('no testimonial names a person or the kind of violation', () => {
