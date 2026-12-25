@@ -1,4 +1,5 @@
 import { ejaanBaku } from '../lib/ejaan';
+import { homePrograms } from './home-programs';
 
 // Tidies the campaign list for /program. Only the page is affected: the DB rows
 // and the WordPress campaign pages stay as they are.
@@ -70,6 +71,17 @@ const DUPLICATE_OF: Record<string, string> = {
   'sempurnakan-taubatmu-tunaikan-kafarat-segera': 'sempurnakan-taubatmu-tunaikan-kafarat',
   'jangan-biarkan-kafarat-sumpahmu-menggantung-hingga-hari-kiamat': 'jangan-biarkan-kafaratmu-menggantung-hingga-hari-kiamat',
 };
+
+const MAIN_SLUGS = new Set(homePrograms.map((p) => p.donasi_url.split('/').pop()));
+
+/**
+ * Leaves out synced campaigns nobody has donated to yet: mostly landing-page
+ * variants for ads. They return by themselves after the first donation. The
+ * homepage campaigns always stay, so every program keeps a card.
+ */
+export function withDonations<T extends { slug: string; raised_amount?: number | null; last_synced_at?: string | null }>(rows: T[]): T[] {
+  return rows.filter((r) => !r.last_synced_at || (r.raised_amount ?? 0) > 0 || MAIN_SLUGS.has(r.slug));
+}
 
 const titleKey = (title: string) => title.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
 

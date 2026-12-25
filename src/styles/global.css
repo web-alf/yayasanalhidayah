@@ -938,7 +938,7 @@ section { position: relative; }
 .program-card:hover .program-cta { gap: 14px; }
 
 /* Live donation stats from the WP sync. Sits between the description and the
-   CTA inside .program-body. .is-empty = synced but no donations yet. */
+   CTA inside .program-body. */
 .program-progress {
   margin: 0 0 22px;
   padding-top: 18px;
@@ -990,13 +990,6 @@ section { position: relative; }
 }
 .program-progress-period a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 [data-theme="dark"] .program-progress-period a { color: var(--brand-3); }
-.program-progress-cta {
-  margin: 10px 0 0;
-  font-size: 12.5px;
-  font-style: italic;
-  color: var(--brand-2);
-}
-.program-progress.is-empty .raised strong { color: var(--ink-2); }
 
 @media (max-width: 1024px) {
   .programs-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }

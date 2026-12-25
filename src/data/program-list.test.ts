@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { Glob } from 'bun';
 import { ejaanBaku, ejaanBakuHtml } from '../lib/ejaan';
-import { campaignCopy, dedupeCampaigns, sapaanAnda, tidyCopy, tidyTitle } from './program-list';
+import { campaignCopy, dedupeCampaigns, sapaanAnda, tidyCopy, tidyTitle, withDonations } from './program-list';
 
 test('ALL CAPS titles become Title Case, others are untouched', () => {
   expect(tidyTitle("JANGAN BIARKAN KAFARAT JIMA' TERUS MENJADI TANGGUNGAN")).toBe("Jangan Biarkan Kafarat Jima' Terus Menjadi Tanggungan");
@@ -84,4 +84,15 @@ test('no pressuring wording in the copy of public pages', async () => {
     });
   }
   expect(hits).toEqual([]);
+});
+
+test('synced campaigns without donations are not listed, except the homepage campaigns', () => {
+  const last_synced_at = '2026-12-11T06:40:26Z';
+  const rows = [
+    { slug: 'ada-donasi', raised_amount: 50_000, last_synced_at },
+    { slug: 'varian-iklan', raised_amount: 0, last_synced_at },
+    { slug: 'tunaikan-fidyah-bersama-alhidayah', raised_amount: 0, last_synced_at },
+    { slug: 'dari-kode' }, // static fallback row, never synced
+  ];
+  expect(withDonations(rows).map((r) => r.slug)).toEqual(['ada-donasi', 'tunaikan-fidyah-bersama-alhidayah', 'dari-kode']);
 });

@@ -36,9 +36,9 @@ const pct = p.progress_pct ?? null;
 // they were pulled from the donation site. Static fallback rows (programs.ts) and
 // never-synced rows have no such date and render without the block.
 const asOf = formatTanggal(p.last_synced_at);
-const hasDonations = (raised != null && raised > 0) || (donatur != null && donatur > 0);
-const hasStats = asOf != null;
-const hasBar = hasDonations && target != null && target > 0 && pct != null;
+// No "Rp 0" on public cards: the block appears after the first donation.
+const hasStats = asOf != null && raised != null && raised > 0;
+const hasBar = target != null && target > 0 && pct != null;
 ---
 
 <article class="program-card" data-reveal data-category={category}>
@@ -51,7 +51,7 @@ const hasBar = hasDonations && target != null && target > 0 && pct != null;
     <p>{p.description}</p>
 
     {hasStats && (
-      <div class={`program-progress${hasDonations ? '' : ' is-empty'}`}>
+      <div class="program-progress">
         {hasBar && (
           <div class="program-progress-bar" role="progressbar"
                aria-valuenow={Math.round(pct!)} aria-valuemin="0" aria-valuemax="100">
@@ -63,9 +63,6 @@ const hasBar = hasDonations && target != null && target > 0 && pct != null;
           <span class="donatur">{donatur ?? 0} donatur</span>
         </div>
         <p class="program-progress-period">Sejak program dibuka hingga {asOf}. Sumber: <a href={p.donasi_url} target="_blank" rel="noopener noreferrer">halaman donasi program ini</a></p>
-        {!hasDonations && (
-          <p class="program-progress-cta">Jadilah donatur pertama untuk program ini.</p>
-        )}
       </div>
     )}
 
