@@ -1785,6 +1785,8 @@ body:has(.not-found) .nav-inner {
 .programs-foot .btn { padding: 14px 28px; }
 
 /* /program page */
+/* Room for the header and breadcrumb, as on /artikel. */
+.program-page { padding-top: 140px; }
 .program-page-head {
   margin-bottom: 56px;
 }
