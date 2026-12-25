@@ -5,6 +5,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../supabase/types';
 import type { RobotsToken } from './settings';
+import { movedPath } from './moved';
 
 export interface PageSeo {
   path: string;
@@ -33,9 +34,15 @@ export interface PageSeo {
  */
 const BUILT_IN_PAGES: Pick<PageSeo, 'path' | 'label'>[] = [
   { path: '/kerja-sama', label: 'Kerja Sama' },
+  { path: '/kebijakan-privasi', label: 'Kebijakan Privasi' },
 ];
 
-export function withBuiltInPages(rows: PageSeo[]): PageSeo[] {
+export function withBuiltInPages(input: PageSeo[]): PageSeo[] {
+  // A row saved under an old address describes the page at its new one.
+  const paths = new Set(input.map((r) => r.path));
+  const rows = input
+    .filter((r) => !paths.has(movedPath(r.path) ?? ''))
+    .map((r) => ({ ...r, path: movedPath(r.path) ?? r.path }));
   const known = new Set(rows.map((r) => normalizePath(r.path)));
   return [
     ...rows,
@@ -72,7 +79,10 @@ async function loadAll(client: SupabaseClient<Database>): Promise<Map<string, Pa
   const { data } = await db.from('page_seo').select('*');
   const rows = new Map<string, PageSeo>();
   for (const row of (data ?? []) as unknown as PageSeo[]) {
-    rows.set(normalizePath(row.path), row);
+    const path = normalizePath(row.path);
+    const moved = movedPath(path);
+    if (!moved) rows.set(path, row);
+    else if (!rows.has(moved)) rows.set(moved, row);
   }
   cache = { at: now, rows };
   return rows;

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { movedPath } from './moved';
 import { withBuiltInPages, type PageSeo } from './page-seo';
 
 describe('withBuiltInPages', () => {
@@ -9,6 +10,21 @@ describe('withBuiltInPages', () => {
 
   test('an admin row wins, including taking the page out of the sitemap', () => {
     const row = { path: '/kerja-sama/', sitemap_include: false } as PageSeo;
-    expect(withBuiltInPages([row])).toEqual([row]);
+    expect(withBuiltInPages([row]).filter((p) => p.path.startsWith('/kerja-sama'))).toEqual([row]);
+  });
+});
+
+describe('moved pages', () => {
+  test('old addresses point to the new page, with or without a trailing slash', () => {
+    expect(movedPath('/privacy-police')).toBe('/kebijakan-privasi');
+    expect(movedPath('/privacy-police/')).toBe('/kebijakan-privasi');
+    expect(movedPath('/kebijakan-privasi')).toBeNull();
+    expect(movedPath('/')).toBeNull();
+  });
+
+  test('a row under the old address is listed once, under the new one', () => {
+    const row = { path: '/privacy-police', sitemap_include: true, sitemap_priority: 0.3 } as PageSeo;
+    const hits = withBuiltInPages([row]).filter((p) => /priva/.test(p.path));
+    expect(hits).toEqual([{ ...row, path: '/kebijakan-privasi' }]);
   });
 });

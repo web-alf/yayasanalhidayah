@@ -180,7 +180,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apakah data pribadi saya aman?',
         keywords: 'data pribadi privasi donatur keamanan',
-        answer: '<strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). <a href="/privacy-police">Kebijakan privasi</a> lengkap tersedia di website kami.',
+        answer: '<strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). <a href="/kebijakan-privasi">Kebijakan privasi</a> lengkap tersedia di website kami.',
       },
       {
         q: 'Bagaimana kebijakan dana operasional di Alhidayah?',

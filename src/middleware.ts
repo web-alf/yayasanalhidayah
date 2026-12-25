@@ -5,6 +5,7 @@ import { publicEnv } from '@/lib/supabase/env';
 import type { Role } from '@/lib/supabase/types';
 import { workerEnv } from '@/lib/supabase/runtime-env';
 import { matchRedirect, bumpRedirectHit, log404 } from '@/lib/seo/redirects';
+import { movedPath } from '@/lib/seo/moved';
 import { SECURITY_HEADERS } from '@/lib/security-headers';
 import { canonicalRedirect } from '@/lib/canonical-host';
 
@@ -28,7 +29,7 @@ function applySecurityHeaders(response: Response, path: string, host = ''): Resp
 
 // Marketing routes served as SSR with a short edge cache so edits appear
 // within ~1 minute without a manual rebuild, while TTFB stays fast.
-const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/kerja-sama', '/privacy-police', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
+const MARKETING_CACHE = ['/', '/program', '/tentang-kami', '/kerja-sama', '/kebijakan-privasi', '/syarat-dan-ketentuan', '/youtube-aksi-baik-alhidayah', '/link-bio-aksibaik', '/doaanakyatim-alhidayah', '/404'];
 
 // SEO endpoints that need locals.supabase (sitemaps, robots.txt, llms.txt).
 const SEO_ENDPOINTS = new Set([
@@ -55,6 +56,8 @@ async function handleRequest(context: APIContext, next: MiddlewareNext): Promise
   const runtimeEnv = workerEnv();
 
   const path = url.pathname;
+  const moved = movedPath(path);
+  if (moved) return new Response(null, { status: 301, headers: { location: moved + url.search } });
   const needsAuth = path.startsWith('/admin') && path !== '/admin/login';
   const isLogin = path === '/admin/login';
   const isApi = path.startsWith('/api/');
