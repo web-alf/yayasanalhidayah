@@ -1201,14 +1201,6 @@ section { position: relative; }
   flex-shrink: 0;
 }
 .testi-attr .name { font-weight: 600; font-size: 15px; }
-.testi-attr .role {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  margin-top: 2px;
-}
 
 .testi-dots {
   display: flex;
@@ -1249,7 +1241,6 @@ section { position: relative; }
   .testi-quote { min-height: 160px; }
   .testi-attr .av { width: 40px; height: 40px; font-size: 16px; }
   .testi-attr .name { font-size: 14px; }
-  .testi-attr .role { font-size: 9.5px; }
 }
 
 /* Donor CTA */

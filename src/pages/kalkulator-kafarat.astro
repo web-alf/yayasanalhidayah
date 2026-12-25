@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { namaDonatur, testimoniKafarat } from '../data/testimoni';
 
 // Crowdfunding endpoint (from the doc). CTA routes to the campaign form.
 const PAYMENT_URL = 'https://donasi.yayasanalhidayah.com/campaign/tunaikan-kafarat-hari-ini/donasi';
@@ -50,11 +51,6 @@ const dampak = [
   { n: 150, s: '+', l: 'Penerima Manfaat' },
   { n: 0, s: '', l: 'Puluhan Donatur Menunaikan Kafarat', text: 'Puluhan' },
   { n: 0, s: '', l: 'Distribusi Berbagai Wilayah Indonesia', text: 'Nasional' },
-];
-
-const testimoni = [
-  { q: 'Awalnya saya bingung cara menunaikan kafarat sumpah. Alhamdulillah dibantu tim Alhidayah sampai proses penyalurannya selesai.', a: 'Donatur, Bandung' },
-  { q: 'Dokumentasinya jelas dan prosesnya cepat. Saya jadi lebih tenang karena kewajiban kafarat sudah ditunaikan.', a: 'Donatur, Jakarta' },
 ];
 
 const faq = [
@@ -287,10 +283,10 @@ const description = 'Masih memiliki kewajiban kafarat? Pelajari, hitung dengan k
         <div class="eyebrow"><span class="section-num">07 / Testimoni</span></div>
         <h2 class="kf-h2">Kata Mereka yang Telah Menunaikan Kafarat</h2>
         <div class="kf-quotes">
-          {testimoni.map((t) => (
+          {testimoniKafarat.map((t) => (
             <blockquote class="kf-testi" data-reveal>
-              <p>“{t.q}”</p>
-              <cite>— {t.a}</cite>
+              <p>“{t.quote}”</p>
+              <cite>{namaDonatur(t)}</cite>
             </blockquote>
           ))}
         </div>

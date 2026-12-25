@@ -81,9 +81,9 @@ export const RESOURCES: Record<string, ResourceDef> = {
     slug: 'testimonials', table: 'testimonials', label: 'Testimoni', labelPlural: 'Testimoni', icon: 'quote',
     orderable: true,
     fields: [
-      { name: 'name', label: 'Nama', type: 'text', required: true, listVisible: true },
-      { name: 'role', label: 'Asal', type: 'text', listVisible: true },
-      { name: 'body', label: 'Isi Testimoni', type: 'textarea', required: true },
+      { name: 'name', label: 'Nama', type: 'text', required: true, listVisible: true, help: 'Tidak tampil di situs. Donatur selalu ditulis "Hamba Allah".' },
+      { name: 'role', label: 'Kota dan program', type: 'text', listVisible: true, help: 'Contoh: Bandung · Donatur Kafarat. Jika kota tidak diketahui, cukup: Donatur Kafarat.' },
+      { name: 'body', label: 'Isi Testimoni', type: 'textarea', required: true, help: 'Jangan memuat nama donatur atau jenis pelanggaran.' },
       { name: 'photo', label: 'Foto', type: 'image', bucket: 'media' },
       { name: 'is_published', label: 'Tampilkan', type: 'boolean' },
     ],

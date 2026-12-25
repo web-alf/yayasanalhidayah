@@ -1,44 +1,6 @@
 ---
 import { getTestimonials } from '../lib/supabase/queries/marketing';
-import { chatImages, chatTestimoni } from '../data/testimoni-chat';
-
-const fallbackTestimonials = [
-  {
-    initial: 'H',
-    name: 'Hamba Allah',
-    role: 'Muwakif Mushaf Orang Tua',
-    stars: 5,
-    quote: 'Alhamdulillah, melalui wakaf mushaf ini saya bisa menghadiahkan <em>amal jariyah</em> untuk orang tua tercinta. Terima kasih atas program wakaf mushaf ini. Saya bersyukur diberi kesempatan menghadiahkan pahala yang tak terputus untuk orang tua tercinta. Semoga setiap ayat yang dibaca menjadi <em>cahaya</em> dan pahala yang terus mengalir untuk beliau.',
-  },
-  {
-    initial: 'F',
-    name: 'Bunda Farida Pasha',
-    role: 'Donatur Istiqomah Yayasan Aksara Alhidayah Indonesia',
-    stars: 5,
-    quote: 'Awalnya ragu, tapi setelah melihat laporan penyaluran dari Yayasan Aksara Alhidayah Indonesia, hati saya benar-benar <em>tenang</em>. Semoga wakaf ini menjadi amal jariyah bagi saya dan keluarga. Terima kasih Yayasan Aksara Alhidayah Indonesia membuat saya yakin, kebaikan kecil bisa <em>berdampak besar</em> bagi para santri.',
-  },
-  {
-    initial: 'A',
-    name: 'Bapak Ahmad Sholikhin',
-    role: 'Donatur Yayasan Aksara Alhidayah Indonesia',
-    stars: 5,
-    quote: 'Alhamdulillah, melalui Yayasan Aksara Alhidayah Indonesia saya dimudahkan menunaikan <em>kafarat jima\'</em>. Semoga Allah menerima amal ini sebagai bentuk taubat dan perbaikan diri, hati saya terasa lebih <em>tenang</em> setelah menunaikan kewajiban ini.',
-  },
-  {
-    initial: 'W',
-    name: 'Bunda Wulandari Sofian',
-    role: 'Donatur Yayasan Aksara Alhidayah Indonesia',
-    stars: 5,
-    quote: 'Alhamdulillah bisa menunaikan kafarat sumpah palsu melalui Yayasan Aksara Alhidayah Indonesia, saya merasa sangat <em>terbantu</em> dengan adanya program kafarat sumpah palsu ini. Penjelasannya jelas dan penyalurannya membantu <em>fakir miskin</em>.',
-  },
-  {
-    initial: 'M',
-    name: 'Bunda Mawaddah',
-    role: 'Donatur Yayasan Aksara Alhidayah Indonesia',
-    stars: 5,
-    quote: 'Alhamdulillah, melalui Yayasan Aksara Alhidayah Indonesia saya merasa <em>dimudahkan</em> menunaikan kafarat dengan benar. Terima kasih telah menjadi jalan taubat dan <em>kepedulian</em> kepada sesama.',
-  },
-];
+import { chatImages, namaDonatur, tanpaJenisPelanggaran, testimoniBeranda } from '../data/testimoni';
 
 function sanitizeQuote(html: string): string {
   return html
@@ -49,18 +11,16 @@ function sanitizeQuote(html: string): string {
     .replace(/&lt;\/em&gt;/g, '</em>');
 }
 
-// SSR: prefer CMS-managed testimonials; fall back to the static set above when
-// the DB is empty / unreachable so the section never goes blank.
+// SSR: prefer CMS-managed testimonials; fall back to data/testimoni.ts when the DB
+// is empty / unreachable so the section never goes blank. The name typed in the
+// CMS is never shown; `role` holds "Kota · Donatur <program>".
 const dbRows = await getTestimonials(Astro.locals.supabase);
 const testimonials = dbRows.length > 0
-  ? dbRows.map((t) => ({
-      initial: (t.name || '?').trim().charAt(0).toUpperCase(),
-      name: t.name,
-      role: t.role || '',
-      stars: 5,
-      quote: t.body,
-    }))
-  : fallbackTestimonials;
+  ? dbRows.map((t) => {
+      const role = tanpaJenisPelanggaran(t.role?.trim() || 'Donatur');
+      return { nama: `Hamba Allah${role.includes('·') ? ', ' : ' · '}${role}`, stars: 5, quote: tanpaJenisPelanggaran(t.body) };
+    })
+  : testimoniBeranda.map((t) => ({ nama: namaDonatur(t), stars: 5, quote: t.quote }));
 ---
 
 <section class="testimonial section-pad" id="testimoni">
@@ -74,11 +34,8 @@ const testimonials = dbRows.length > 0
         <div class="testi-attr-wrap" id="testi-attr-wrap">
           {testimonials.map((t, i) => (
             <div class={`testi-attr ${i === 0 ? 'active' : ''}`} data-testi-attr={i}>
-              <div class="av">{t.initial}</div>
-              <div>
-                <div class="name">{t.name}</div>
-                <div class="role">{t.role}</div>
-              </div>
+              <div class="av" aria-hidden="true">H</div>
+              <div class="name">{t.nama}</div>
             </div>
           ))}
         </div>
@@ -105,18 +62,14 @@ const testimonials = dbRows.length > 0
     <div class="chat-wall" data-reveal>
       <p class="chat-wall__title">Pesan dari para donatur</p>
       <div class="chat-wall__grid">
-        {chatImages.length > 0
-          ? chatImages.map((img) => (
-              <figure class="chat-shot">
-                <img src={img.src} alt={img.alt} loading="lazy" decoding="async" width="600" height="1339" />
-              </figure>
-            ))
-          : Array.from({ length: chatTestimoni.placeholderSlots }).map(() => (
-              <div class="chat-shot chat-shot--empty" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Foto chat testimoni</span>
-              </div>
-            ))}
+        {chatImages.map((img) => (
+          <figure class="chat-shot">
+            <div class="hp">
+              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" width="600" height="1339" />
+            </div>
+            <figcaption>{img.nama}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </div>
@@ -146,30 +99,39 @@ const testimonials = dbRows.length > 0
   .chat-wall__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: clamp(20px, 3vw, 40px);
   }
-  .chat-shot {
-    margin: 0;
-    aspect-ratio: 1200 / 2678;
-    border-radius: var(--r-md);
-    overflow: hidden;
-    background: var(--bg-alt);
-    border: 1px solid var(--line-strong);
+  .chat-shot { margin: 0 auto; width: 100%; max-width: 270px; container-type: inline-size; }
+  .chat-shot figcaption { margin-top: 16px; font-size: 14px; line-height: 1.5; text-align: center; text-wrap: balance; color: var(--ink-2); }
+  /* Phone frame. Sizes follow the phone's width (cqw), so it scales as a whole. */
+  .hp {
+    position: relative;
+    padding: 3.4cqw;
+    border-radius: 14cqw;
+    background: #14181F;
+    box-shadow: inset 0 0 0 0.7cqw #4B5361, 0 18px 36px -18px rgba(20, 34, 56, 0.45);
   }
-  .chat-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .chat-shot--empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-style: dashed;
-    color: var(--ink-3);
-    font-size: 13px;
-    text-align: center;
-    padding: 16px;
+  .hp img { display: block; width: 100%; height: auto; border-radius: 10.8cqw; background: #F3EFE8; /* light screen while loading */ }
+  /* Front camera */
+  .hp::before {
+    content: '';
+    position: absolute;
+    top: 5.6cqw; left: 50%;
+    width: 4cqw; height: 4cqw;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #14181F;
+  }
+  /* Volume and power buttons */
+  .hp::after {
+    content: '';
+    position: absolute;
+    top: 42cqw; right: -1.1cqw;
+    width: 1.3cqw; height: 26cqw;
+    border-radius: 0 1cqw 1cqw 0;
+    background: linear-gradient(#4B5361 0 60%, transparent 60% 72%, #4B5361 72%);
   }
   :global([data-theme="dark"]) .chat-wall__title { color: var(--ink-2); }
-  @media (max-width: 1024px) { .chat-wall__grid { grid-template-columns: repeat(3, 1fr); } .chat-shot--empty:nth-child(n+4) { display: none; } }
-  @media (max-width: 560px) { .chat-wall__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .chat-shot--empty:nth-child(n+3) { display: none; } }
+  @media (max-width: 880px) { .chat-wall__grid { grid-template-columns: repeat(2, 1fr); row-gap: 36px; } }
+  @media (max-width: 560px) { .chat-shot figcaption { margin-top: 12px; font-size: 13px; } }
 </style>
