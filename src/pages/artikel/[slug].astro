@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getArticleBySlug, getRelatedArticles } from '@/lib/supabase/queries/articles';
+import { articleSeoTitle } from '@/data/seo-copy';
 
 const { slug } = Astro.params;
 const article = await getArticleBySlug(Astro.locals.supabase, slug!);
@@ -24,7 +25,7 @@ const related = await getRelatedArticles(Astro.locals.supabase, {
 
 const siteUrl = 'https://yayasanalhidayah.com';
 const ogImage = article.og_image || article.cover_image || `${siteUrl}/hero/hero-1.webp`;
-const metaTitle = article.meta_title || article.title;
+const metaTitle = articleSeoTitle(article);
 // Rough word count from the stored HTML — feeds the Article schema node.
 const plainContent = (article.content_html ?? '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')

@@ -63,6 +63,7 @@ export interface ResolvedSeo {
 }
 
 const MAX_DESC = 160;
+const MAX_TITLE = 70;
 
 function absoluteUrl(value: string, siteUrl: string): string {
   if (!value) return '';
@@ -118,6 +119,8 @@ export function resolveSeo(
     title = input.title;
   } else if (input.title) {
     title = replaceVariables(templateFor(input.kind, settings), ctx);
+    // The site name goes first when the full title is too long for search results.
+    if (title.length > MAX_TITLE && title.length > input.title.length) title = input.title;
   } else {
     title = replaceVariables(settings.homepage_title, ctx);
   }

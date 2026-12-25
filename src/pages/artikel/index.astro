@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { listPublishedArticles } from '@/lib/supabase/queries/articles';
-import { ejaanBaku } from '@/lib/ejaan';
+import { termName } from '@/data/seo-copy';
 
 const requestedPage = Number(Astro.url.searchParams.get('page') ?? '1');
 const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
@@ -16,7 +16,7 @@ const search = categorySlug || tagSlug ? undefined : Astro.url.searchParams.get(
 const archiveParam = categorySlug ? `category=${encodeURIComponent(categorySlug)}` : tagSlug ? `tag=${encodeURIComponent(tagSlug)}` : search ? `q=${encodeURIComponent(search)}` : '';
 const archiveCanonical = `/artikel${archiveParam ? `?${archiveParam}` : ''}`;
 const archivePageCanonical = page > 1 ? `${archiveCanonical}${archiveParam ? '&' : '?'}page=${page}` : archiveCanonical;
-const archiveBaseTitle = categorySlug ? `Artikel Kategori ${ejaanBaku(categorySlug.replace(/-/g, ' '))}` : tagSlug ? `Artikel Tag ${ejaanBaku(tagSlug.replace(/-/g, ' '))}` : search ? `Hasil pencarian “${search}”` : 'Artikel';
+const archiveBaseTitle = categorySlug ? `Artikel Kategori ${termName(categorySlug)}` : tagSlug ? `Artikel Tag ${termName(tagSlug)}` : search ? `Hasil pencarian “${search}”` : 'Artikel';
 const archiveTitle = page > 1 ? `${archiveBaseTitle} — Halaman ${page}` : archiveBaseTitle;
 const { articles, totalPages } = await listPublishedArticles(Astro.locals.supabase, { page, perPage: 9, categorySlug, tagSlug, search });
 if (page > totalPages) {
