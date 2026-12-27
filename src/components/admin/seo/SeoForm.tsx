@@ -175,7 +175,7 @@ export default function SeoForm({ initial }: Props) {
             <Field label="URL" type="url" value={s.org_url} onChange={(v) => set('org_url', v)} />
             <Field label="Email" type="email" value={s.org_email} onChange={(v) => set('org_email', v)} />
             <Field label="Telepon" value={s.org_phone} onChange={(v) => set('org_phone', v)} />
-            <Field label="Tanggal berdiri" value={s.org_founding_date} onChange={(v) => set('org_founding_date', v)} placeholder="2025" />
+            <Field label="Tanggal berdiri" value={s.org_founding_date} onChange={(v) => set('org_founding_date', v)} placeholder="2026" />
             <Field label="NPWP / Tax ID" value={s.org_tax_id} onChange={(v) => set('org_tax_id', v)} />
           </Section>
           <Section title="Alamat & wilayah" icon="map-pin">
@@ -201,8 +201,6 @@ export default function SeoForm({ initial }: Props) {
             <Toggle label="Sertakan gambar" checked={s.sitemap_include_images} onChange={(v) => set('sitemap_include_images', v)} />
             <Toggle label="Sertakan artikel" checked={s.sitemap_include_articles} onChange={(v) => set('sitemap_include_articles', v)} />
             <Toggle label="Sertakan halaman" checked={s.sitemap_include_pages} onChange={(v) => set('sitemap_include_pages', v)} />
-            <Toggle label="Sertakan kategori" checked={s.sitemap_include_categories} onChange={(v) => set('sitemap_include_categories', v)} />
-            <Toggle label="Sertakan tag" checked={s.sitemap_include_tags} onChange={(v) => set('sitemap_include_tags', v)} />
             <LinesField label="Path dikecualikan" value={s.sitemap_exclude_paths} onChange={(v) => set('sitemap_exclude_paths', v)} hint="Satu path per baris. Akhiri * untuk prefix, contoh /rahasia*." />
           </Section>
         </Tab>

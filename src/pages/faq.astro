@@ -14,14 +14,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <Base
   title="FAQ"
-  description="Pertanyaan yang sering ditanyakan seputar kafarat, fidyah, wakaf Al-Quran, santunan anak yatim, cara berdonasi, dan legalitas Yayasan Aksara Alhidayah Indonesia."
+  description="Pertanyaan yang sering ditanyakan seputar kafarat, fidyah, wakaf Al-Qur'an, santunan anak yatim, cara berdonasi, dan legalitas Yayasan Aksara Alhidayah Indonesia."
   breadcrumbs={crumbs}
   schemaType="FAQPage"
   article={{ title: 'FAQ — Yayasan Aksara Alhidayah Indonesia', schemaData: { faqs } }}
 >
   <Header base="/" onDeep />
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero -->
     <section class="faq-hero on-deep">
       <div class="container faq-hero__inner">
@@ -113,11 +113,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       });
     });
 
+    // Old spellings (h+utang, ramad+h+an) and apostrophes still match.
+    function norm(s) {
+      return s.toLowerCase().replace(/['’]/g, '').replace(/\bh(?=utang)/g, '').replace(/(ramad)h(?=an)/g, '$1').replace(/-/g, ' ').trim();
+    }
+
     function filter() {
-      var q = input.value.toLowerCase().trim();
+      var q = norm(input.value);
       var any = false;
       items.forEach(function (d) {
-        var hay = d.dataset.q + ' ' + d.textContent.toLowerCase();
+        var hay = norm(d.dataset.q + ' ' + d.textContent);
         var show = (cat === 'all' || d.dataset.cat === cat) && (!q || hay.indexOf(q) !== -1);
         d.hidden = !show;
         if (!show) d.open = false;
@@ -177,7 +182,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     flex: none; padding: 8px 16px; border-radius: 999px;
     border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
     font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
-    cursor: pointer; transition: all 200ms;
+    cursor: pointer; transition: color 200ms, background-color 200ms, border-color 200ms;
   }
   .faq-tab:hover { border-color: var(--brand); color: var(--brand); }
   .faq-tab.is-active { background: var(--brand); border-color: var(--brand); color: #fff; }
@@ -225,7 +230,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .faq-empty { text-align: center; padding: 48px 16px; color: var(--ink-2); }
   .faq-empty strong { display: block; color: var(--ink); margin-bottom: 6px; }
 
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
 
   [data-theme="dark"] .faq-hero, [data-theme="dark"] .faq-cta { background: #164A82; }
 

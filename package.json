@@ -4,12 +4,14 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy",
-    "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts",
+    "deploy": "bun scripts/guard-branch.mjs main && bun run test:seo && astro build && wrangler deploy",
+    "deploy:preview": "bun scripts/guard-branch.mjs dev && bun run test:seo && astro build && wrangler versions upload --preview-alias dev --message \"preview dev\"",
+    "test:seo": "bun test src/lib/seo/seo.test.ts src/components/admin/articles/seo-checks.test.ts src/data/legal.test.ts src/data/rekening.test.ts src/data/laporan.test.ts src/lib/security-headers.test.ts src/lib/canonical-host.test.ts src/lib/format.test.ts src/lib/seo/llms.test.ts src/lib/seo/page-seo.test.ts src/data/kegiatan.test.ts src/data/program-induk.test.ts src/lib/ejaan.test.ts src/data/testimoni.test.ts src/data/fidyah.test.ts src/lib/headings.test.ts src/data/seo-copy.test.ts src/lib/image.test.ts src/lib/edge-cache.test.ts src/lib/ekspor/ekspor.test.ts",
     "smoke:seo": "bun scripts/verify-seo.mjs"
   },
   "dependencies": {
@@ -48,6 +50,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.4.0",
+    "fflate": "^0.8.4",
     "lowlight": "^3.3.0",
     "lucide-react": "^1.14.0",
     "next-themes": "^0.4.6",

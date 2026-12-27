@@ -7,6 +7,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../supabase/types';
+import { LOKASI_PETA } from '../../data/kontak';
+import { LEGAL } from '../../data/legal';
 
 export type RobotsToken =
   | 'index' | 'noindex' | 'nofollow' | 'noarchive' | 'nosnippet' | 'noimageindex';
@@ -141,7 +143,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   capitalize_titles: false,
   homepage_title: 'Yayasan Aksara Alhidayah Indonesia — Amanah, Tepat Sasaran, Sesuai Syariat',
   homepage_description:
-    'Yayasan Aksara Alhidayah Indonesia — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Quran, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan penggiat dakwah.',
+    'Yayasan Aksara Alhidayah Indonesia — Lembaga sosial & keagamaan dari Bandung Barat. Wakaf mushaf Al-Qur\'an, kafarat, fidyah, dan bantuan sosial untuk fakir miskin, anak yatim, dan pegiat dakwah.',
   article_title_template: '%title% %sep% %sitename%',
   article_description_template: '%excerpt%',
   page_title_template: '%title% %sep% %sitename%',
@@ -161,7 +163,7 @@ export const SEO_DEFAULTS: SeoSettings = {
   facebook_app_id: '',
   social_profiles: [
     'https://www.instagram.com/aksibaikalhidayah',
-    'https://www.facebook.com/Yas%20Alhidayah',
+    'https://www.facebook.com/aksibaikalhidayah/',
   ],
 
   gsc_verification: '',
@@ -182,17 +184,17 @@ export const SEO_DEFAULTS: SeoSettings = {
   org_url: 'https://yayasanalhidayah.com',
   org_email: '',
   org_phone: '+62-851-7700-7772',
-  org_founding_date: '2025',
-  org_tax_id: '31.714.301.4-421.000',
+  org_founding_date: String(LEGAL.sk.year),
+  org_tax_id: LEGAL.npwp,
   org_description:
-    'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Quran, kafarat, dan bantuan sosial.',
-  address_street: 'Kampung Pamokokolan RT 03/01, Desa Bunijaya',
+    'Lembaga sosial dan keagamaan berbadan hukum dari Bandung Barat yang bergerak di bidang wakaf mushaf Al-Qur\'an, kafarat, dan bantuan sosial.',
+  address_street: 'Kampung Pamokolan RT 03/01, Desa Bunijaya',
   address_locality: 'Gununghalu',
   address_region: 'Kabupaten Bandung Barat',
-  address_postal: '',
+  address_postal: '40565',
   address_country: 'ID',
-  geo_lat: '-6.89',
-  geo_lng: '107.34',
+  geo_lat: LOKASI_PETA.lat,
+  geo_lng: LOKASI_PETA.lng,
   area_served: 'Kabupaten Bandung Barat, Jawa Barat, Indonesia',
   price_range: '',
   opening_hours: [],

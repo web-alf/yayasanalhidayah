@@ -71,6 +71,7 @@ export function FieldRenderer({ field, value, onChange }: Props) {
               ))}
             </SelectContent>
           </Select>
+          {field.help && <p className="text-xs text-muted-foreground">{field.help}</p>}
         </div>
       );
     }

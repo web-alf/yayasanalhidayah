@@ -6,6 +6,8 @@ import Footer from '../../components/Footer.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getArticleBySlug, getRelatedArticles } from '@/lib/supabase/queries/articles';
+import { articleImages, fullImage } from '@/lib/image';
+import { articleSeoTitle } from '@/data/seo-copy';
 
 const { slug } = Astro.params;
 const article = await getArticleBySlug(Astro.locals.supabase, slug!);
@@ -14,17 +16,15 @@ if (!article) {
   return new Response(notFound.body, { status: 404, statusText: 'Not Found', headers: notFound.headers });
 }
 
-// Fire-and-forget view count bump.
-(Astro.locals.supabase.rpc as any)('increment_view', { p_slug: slug! }).then(() => {});
-
-const related = await getRelatedArticles(Astro.locals.supabase, {
-  categoryId: article.category_id,
-  excludeId: article.id,
-});
+const [related, contentHtml, cover] = await Promise.all([
+  getRelatedArticles(Astro.locals.supabase, { categoryId: article.category_id, excludeId: article.id }),
+  articleImages(article.content_html ?? ''),
+  article.cover_image ? fullImage(article.cover_image) : null,
+]);
 
 const siteUrl = 'https://yayasanalhidayah.com';
 const ogImage = article.og_image || article.cover_image || `${siteUrl}/hero/hero-1.webp`;
-const metaTitle = article.meta_title || article.title;
+const metaTitle = articleSeoTitle(article);
 // Rough word count from the stored HTML — feeds the Article schema node.
 const plainContent = (article.content_html ?? '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -47,6 +47,7 @@ function coverAspectCss(r: string): string {
   if (r === 'original') return 'auto';
   return '16 / 9';
 }
+const COVER_WIDTH: Record<string, number> = { medium: 720, small: 480 };
 const [fx, fy] = coverFocal.split(',').map((n) => Number(n));
 const coverObjectPosition = `${Number.isNaN(fx) ? 50 : fx}% ${Number.isNaN(fy) ? 50 : fy}%`;
 const coverStyle = `aspect-ratio:${coverAspectCss(coverRatio)};object-position:${coverObjectPosition};`;
@@ -101,7 +102,7 @@ const breadcrumbs = [
 >
   <Header base="/" />
   <Breadcrumbs items={breadcrumbs} />
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     {/* Article header */}
     <article class="article">
       <header class="article__header">
@@ -122,13 +123,13 @@ const breadcrumbs = [
         </div>
       </header>
 
-      {article.cover_image && (
+      {cover && (
         <div class={`article__cover article__cover--${coverSize} container`}>
-          <img src={article.cover_image} alt={article.title} style={coverStyle} />
+          <img {...cover} sizes={`(min-width: 800px) ${COVER_WIDTH[coverSize] ?? 1248}px, calc(100vw - 40px)`} alt={article.title} style={coverStyle} fetchpriority="high" />
         </div>
       )}
 
-      <div class="article__body container article__narrow" set:html={article.content_html ?? ''} />
+      <div class="article__body container article__narrow" set:html={contentHtml} />
 
       {tags.length > 0 && (
         <div class="article__tags container article__narrow">
@@ -194,6 +195,7 @@ const breadcrumbs = [
   }
   .article__cover img {
     width: 100%;
+    height: auto;
     max-height: 520px;
     object-fit: cover;
     border-radius: var(--r-lg);
@@ -252,11 +254,11 @@ const breadcrumbs = [
   }
   .article-related-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 24px;
   }
   @media (max-width: 640px) {
     .article__header { padding-top: 110px; }
-    .article__title { font-size: clamp(26px, 7vw, 34px); }
+    .article__title { font-size: clamp(32px, 8.4vw, 36px); }
   }
 </style>

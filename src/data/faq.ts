@@ -19,6 +19,9 @@ export interface FaqSection {
   items: FaqItem[];
 }
 
+import { FIDYAH_NOMINAL, FIDYAH_WAJIB } from './fidyah';
+import { LEGAL_ROWS } from './legal';
+
 export const WA_NUMBER = '6285177007772';
 export const IG_URL = 'https://www.instagram.com/aksibaikalhidayah?dmpr=MW9lYnJhY3NsZ2E3Yw==';
 
@@ -31,12 +34,12 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apa itu Yayasan Aksara Alhidayah Indonesia?',
         keywords: 'lembaga sosial keagamaan',
-        answer: 'Yayasan Aksara Alhidayah Indonesia adalah lembaga sosial dan keagamaan yang berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah, wakaf mushaf Al-Quran,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan penggiat dakwah. Setiap amanah yang dititipkan disalurkan langsung kepada penerima yang benar-benar membutuhkan.',
+        answer: 'Yayasan Aksara Alhidayah Indonesia adalah lembaga sosial dan keagamaan yang berpusat di Kabupaten Bandung Barat, Jawa Barat. Kami bergerak dalam penyaluran <strong>kafarat, fidyah, wakaf mushaf Al-Qur\'an,</strong> serta bantuan sosial kepada fakir miskin, anak yatim, dan pegiat dakwah. Setiap amanah yang dititipkan disalurkan langsung kepada penerima yang benar-benar membutuhkan.',
       },
       {
         q: 'Apakah Yayasan Aksara Alhidayah sudah legal dan berbadan hukum?',
-        keywords: 'legal resmi berbadan hukum menkumham nib npwp',
-        answer: 'Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul><li>Keputusan Menkumham RI <strong>No. AHU-0000263.AH.01.05 Tahun 2026</strong></li><li>NIB: <strong>1226000131617</strong></li><li>NPWP: <strong>31.714.301.4421.000</strong></li></ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.',
+        keywords: 'legal resmi berbadan hukum sk kemenkumham ahu nib npwp bwi wakaf',
+        answer: `Ya, yayasan kami telah <strong>berbadan hukum resmi</strong> berdasarkan:<ul>${LEGAL_ROWS.map((r) => `<li>${r.label}: <strong>${r.value}</strong></li>`).join('')}</ul>Anda dapat memverifikasi data legalitas ini melalui situs resmi Kemenkumham atau menghubungi tim kami langsung.`,
       },
       {
         q: 'Di mana lokasi Yayasan Aksara Alhidayah?',
@@ -57,7 +60,7 @@ export const faqSections: FaqSection[] = [
     items: [
       {
         q: 'Apa itu kafarat dan apa saja jenisnya?',
-        keywords: 'pengertian definisi jenis sumpah jima ramadan',
+        keywords: 'pengertian definisi jenis sumpah jima\' ramadan',
         answer: "Kafarat adalah <strong>denda atau tebusan dalam Islam</strong> atas pelanggaran tertentu sebagai bentuk penebusan dosa dan tanda taubat. Program kafarat yang kami fasilitasi meliputi:<ul><li><strong>Kafarat Sumpah</strong> — bagi yang melanggar sumpah atas nama Allah</li><li><strong>Kafarat Jima'</strong> — bagi yang melakukan hubungan suami istri saat berpuasa di siang hari Ramadan</li></ul>Untuk pertanyaan mengenai jenis kafarat lainnya, silakan berkonsultasi dengan ulama atau dewan syariah.",
       },
       {
@@ -73,7 +76,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apakah kafarat yang dibayarkan melalui yayasan sah secara syariat?',
         keywords: 'diterima sah syariat fikih',
-        answer: 'Penyaluran kafarat melalui lembaga amil yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
+        answer: 'Penyaluran kafarat melalui lembaga yang dipercaya sebagai wakil penyaluran yang amanah <strong>diperbolehkan dan diakui dalam fikih Islam</strong>, dengan syarat penerima memenuhi kriteria yang sesuai syariat. Yayasan kami memastikan setiap penyaluran dilakukan sesuai prinsip syariah. Untuk kepastian lebih lanjut, Anda dapat berkonsultasi dengan ustadz atau ulama kepercayaan Anda.',
       },
     ],
   },
@@ -85,39 +88,39 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Apa itu fidyah dan siapa yang wajib membayarnya?',
         keywords: 'wajib membayar lansia sakit hamil menyusui',
-        answer: 'Fidyah adalah <strong>denda pengganti puasa Ramadan</strong> bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun. Yang wajib membayar fidyah antara lain:<ul><li>Lansia (orang tua renta) yang tidak mampu berpuasa</li><li>Orang sakit yang sulit atau tidak mungkin sembuh</li><li>Ibu hamil atau menyusui yang khawatir atas kondisi diri/bayi (menurut sebagian ulama)</li></ul>Fidyah <strong>bukan pengganti qadha puasa</strong> bagi yang sakit sementara atau bepergian.',
+        answer: `Fidyah adalah <strong>denda pengganti puasa Ramadan</strong> bagi mereka yang tidak mampu menjalankannya karena uzur tertentu yang bersifat permanen atau menahun. Yang wajib membayar fidyah antara lain:<ul>${FIDYAH_WAJIB.map((w) => `<li>${w}</li>`).join('')}</ul>Fidyah <strong>bukan pengganti qadha puasa</strong> bagi yang sakit sementara atau bepergian.`,
       },
       {
         q: 'Berapa nominal fidyah yang harus dibayarkan per hari puasa?',
-        keywords: 'nominal per hari mud makanan pokok',
-        answer: 'Fidyah ditunaikan sebesar <strong>1 mud makanan pokok</strong> per hari puasa yang ditinggalkan. Nilainya setara dengan makanan yang dapat mengenyangkan satu orang miskin untuk satu hari. Nominal rupiah dapat berbeda tiap tahun mengikuti harga bahan pokok. Silakan kunjungi <a href="/program">halaman program donasi</a> kami untuk nominal fidyah yang berlaku saat ini.',
+        keywords: 'nominal per hari mud makanan pokok 60000 dasar mazhab syafii',
+        answer: FIDYAH_NOMINAL.join('<br><br>'),
       },
       {
-        q: 'Bagaimana jika saya punya hutang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
-        keywords: 'hutang puasa belum dibayar bertahun tahun lama',
-        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh hutang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini. Jangan tunda lagi — lebih cepat ditunaikan, lebih tenang hati Anda.',
+        q: 'Bagaimana jika saya punya utang puasa bertahun-tahun yang belum ditunaikan fidyahnya?',
+        keywords: 'utang puasa belum dibayar bertahun tahun lama',
+        answer: 'Fidyah dapat ditunaikan sekaligus untuk seluruh utang puasa meskipun sudah bertahun-tahun. <strong>Hitung total hari puasa yang ditinggalkan</strong>, lalu kalikan dengan nominal fidyah per hari yang berlaku saat ini.',
       },
     ],
   },
   {
     id: 'wakaf',
-    tab: 'Wakaf Quran',
-    title: 'Wakaf <em>Al-Quran</em>',
+    tab: 'Wakaf Al-Qur\'an',
+    title: 'Wakaf <em>Al-Qur\'an</em>',
     items: [
       {
-        q: 'Bagaimana program Wakaf Mushaf Al-Quran Alhidayah bekerja?',
-        keywords: 'wakaf quran mushaf cara kerja santri pesantren tpq',
-        answer: 'Program Wakaf Mushaf Al-Quran kami menyalurkan mushaf kepada <strong>santri di pesantren, TPQ, dan masjid yang kekurangan mushaf</strong>, terutama di daerah pelosok. Alurnya sederhana:<ul><li>Anda berdonasi sesuai nominal wakaf mushaf</li><li>Tim kami membeli dan mendistribusikan mushaf secara langsung</li><li>Dokumentasi penyaluran dibagikan sebagai laporan amanah</li></ul>Setiap huruf Al-Quran yang dibaca dari mushaf wakaf Anda menjadi pahala jariyah yang terus mengalir, insya Allah.',
+        q: 'Bagaimana program Wakaf Mushaf Al-Qur\'an Alhidayah bekerja?',
+        keywords: 'wakaf Al-Qur\'an mushaf cara kerja santri pesantren tpq',
+        answer: 'Program Wakaf Mushaf Al-Qur\'an kami menyalurkan mushaf kepada <strong>santri di pesantren, TPQ, dan masjid yang kekurangan mushaf</strong>, terutama di daerah pelosok. Alurnya sederhana:<ul><li>Anda berdonasi sesuai nominal wakaf mushaf</li><li>Tim kami membeli dan mendistribusikan mushaf secara langsung</li><li>Dokumentasi penyaluran dibagikan sebagai laporan amanah</li></ul>Setiap huruf Al-Qur\'an yang dibaca dari mushaf wakaf Anda menjadi pahala jariyah yang terus mengalir, insya Allah.',
       },
       {
-        q: 'Ke mana saja mushaf Al-Quran wakaf akan disalurkan?',
+        q: 'Ke mana saja mushaf Al-Qur\'an wakaf akan disalurkan?',
         keywords: 'untuk siapa disalurkan kemana pelosok',
         answer: 'Mushaf disalurkan kepada:<ul><li>Santri pesantren yang kekurangan mushaf</li><li>TPQ dan majelis taklim di pelosok desa</li><li>Masjid dan musalla yang belum memiliki mushaf mencukupi</li></ul>Prioritas penerima adalah lembaga dengan keterbatasan akses dan ekonomi. Setiap penyaluran didokumentasikan dan dapat Anda lihat di website serta media sosial kami.',
       },
       {
-        q: 'Bolehkah wakaf Al-Quran diniatkan atas nama orang tua atau orang yang sudah wafat?',
+        q: 'Bolehkah wakaf Al-Qur\'an diniatkan atas nama orang tua atau orang yang sudah wafat?',
         keywords: 'atas nama orang lain orang tua hadiah amal jariyah',
-        answer: '<strong>Ya, boleh.</strong> Wakaf Al-Quran dapat diniatkan atas nama orang tua, saudara, atau orang yang sudah wafat sekalipun. Ini adalah salah satu bentuk amal jariyah terbaik yang pahalanya terus mengalir. Cukup tuliskan nama yang Anda niatkan saat berdonasi — insya Allah kami catat dan doakan bersama.',
+        answer: '<strong>Ya, boleh.</strong> Wakaf Al-Qur\'an dapat diniatkan atas nama orang tua, saudara, atau orang yang sudah wafat sekalipun. Ini adalah salah satu bentuk amal jariyah terbaik yang pahalanya terus mengalir. Cukup tuliskan nama yang Anda niatkan saat berdonasi — insya Allah kami catat dan doakan bersama.',
       },
     ],
   },
@@ -146,7 +149,7 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana cara berdonasi atau membayar kafarat/fidyah melalui Alhidayah?',
         keywords: 'cara donasi bayar langkah proses',
-        answer: `Caranya mudah:<ul><li>Kunjungi halaman program di <strong>donasi.yayasanalhidayah.com</strong></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Quran, dll.)</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
+        answer: `Caranya mudah:<ul><li>Buka halaman program di <a href="/program"><strong>yayasanalhidayah.com/program</strong></a></li><li>Pilih program yang sesuai (Kafarat, Fidyah, Wakaf Al-Qur'an, dll.), lalu klik tombol di kartunya untuk membuka halaman donasinya</li><li>Masukkan nominal dan data Anda</li><li>Selesaikan pembayaran melalui <strong>QRIS, Virtual Account, atau Retail Outlet</strong></li><li>Konfirmasi otomatis dikirim setelah pembayaran terverifikasi</li></ul>Butuh panduan? Hubungi kami di WhatsApp <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer"><strong>085177007772</strong></a>.`,
       },
       {
         q: 'Metode pembayaran apa saja yang tersedia?',
@@ -155,8 +158,8 @@ export const faqSections: FaqSection[] = [
       },
       {
         q: 'Bagaimana saya tahu donasi saya sudah diterima?',
-        keywords: 'aman terverifikasi konfirmasi bukti paid status',
-        answer: 'Setelah pembayaran selesai, status donasi Anda akan <strong>otomatis diperbarui ke "Paid"</strong> melalui sistem verifikasi mutasi bank kami. Anda juga akan menerima konfirmasi melalui WhatsApp. Jika dalam 1×24 jam belum ada konfirmasi, silakan hubungi admin kami.',
+        keywords: 'aman terverifikasi konfirmasi bukti lunas paid status',
+        answer: 'Setelah pembayaran selesai, status donasi Anda akan <strong>otomatis diperbarui ke "Lunas"</strong> melalui sistem verifikasi mutasi bank kami. Anda juga akan menerima konfirmasi melalui WhatsApp. Jika dalam 1×24 jam belum ada konfirmasi, silakan hubungi admin kami.',
       },
       {
         q: 'Apakah saya bisa menjadi donatur tetap atau rutin?',
@@ -173,17 +176,22 @@ export const faqSections: FaqSection[] = [
       {
         q: 'Bagaimana saya bisa memastikan donasi saya tersalurkan dengan benar?',
         keywords: 'laporan penyaluran transparansi dokumentasi bukti',
-        answer: 'Kami berkomitmen pada <strong>transparansi penuh</strong>:<ul><li>Dokumentasi foto dan video setiap kegiatan penyaluran dipublikasikan di website dan Instagram</li><li>Laporan penyaluran dikirimkan berkala kepada donatur</li><li>Anda dapat menghubungi kami kapan saja untuk meminta laporan spesifik</li></ul>Prinsip kami: setiap amanah yang Anda titipkan wajib bisa dipertanggungjawabkan.',
+        answer: 'Kami berkomitmen pada <strong>transparansi penuh</strong>:<ul><li>Dokumentasi foto dan video setiap kegiatan penyaluran dipublikasikan di website dan Instagram</li><li>Laporan penyaluran dikirimkan berkala kepada donatur, dan rekap per periode bisa dibaca di halaman <a href="/laporan">Laporan</a></li><li>Anda dapat menghubungi kami kapan saja untuk meminta laporan spesifik</li></ul>Prinsip kami: setiap amanah yang Anda titipkan wajib bisa dipertanggungjawabkan.',
       },
       {
         q: 'Apakah data pribadi saya aman?',
         keywords: 'data pribadi privasi donatur keamanan',
-        answer: '<strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). <a href="/privacy-police">Kebijakan privasi</a> lengkap tersedia di website kami.',
+        answer: '<strong>Ya, data Anda kami jaga dengan serius.</strong> Kami tidak membagikan informasi pribadi donatur kepada pihak ketiga tanpa izin. Dalam laporan publik, identitas donatur dianonimkan ("Hamba Allah", inisial, atau "Donatur dari Kota X"). <a href="/kebijakan-privasi">Kebijakan privasi</a> lengkap tersedia di website kami.',
+      },
+      {
+        q: 'Bagaimana kebijakan dana operasional di Alhidayah?',
+        keywords: 'kebijakan dana operasional alokasi persen 50% penyaluran program',
+        answer: 'Dalam pengelolaan dana program, Alhidayah menetapkan alokasi sebesar <strong>50% dari total dana yang terkumpul untuk mendukung kebutuhan operasional program</strong>. Alokasi ini digunakan untuk menunjang proses pengelolaan amanah, mulai dari administrasi, pendataan dan verifikasi penerima manfaat, pengadaan kebutuhan program, koordinasi lapangan, hingga pelaksanaan dan pelaporan kegiatan.<br/><br/>Sementara itu, <strong>50% lainnya</strong> dialokasikan untuk pemenuhan kebutuhan utama program dan penyaluran manfaat kepada penerima yang sesuai dengan ketentuan masing-masing program.',
       },
       {
         q: 'Apakah ada biaya administrasi atau potongan dari donasi saya?',
         keywords: 'biaya administrasi potongan donasi fee',
-        answer: 'Kami berupaya agar donasi Anda tersalurkan semaksimal mungkin. Terdapat biaya transaksi kecil dari payment gateway (Flip) yang bersifat standar industri. Detail biaya dapat dilihat pada halaman donasi saat memilih metode pembayaran. Yayasan kami tidak mengambil keuntungan pribadi dari dana yang diamanahkan.',
+        answer: '<strong>Ya.</strong> Sebesar 50% dari dana program yang terkumpul dialokasikan untuk kebutuhan operasional program, sebagaimana dijelaskan pada kebijakan dana operasional di atas. Selain itu, terdapat biaya transaksi kecil dari payment gateway (Flip) yang bersifat standar industri. Detail biaya dapat dilihat pada halaman donasi saat memilih metode pembayaran. Yayasan kami tidak mengambil keuntungan pribadi dari dana yang diamanahkan.',
       },
       {
         q: 'Pertanyaan saya tidak ada di sini. Ke mana saya harus bertanya?',

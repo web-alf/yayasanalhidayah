@@ -680,7 +680,6 @@ export type Database = {
           last_synced_at: string | null
           progress_pct: number | null
           raised_amount: number | null
-          show_on_home: boolean
           slug: string
           sort_order: number
           tag: string
@@ -703,7 +702,6 @@ export type Database = {
           last_synced_at?: string | null
           progress_pct?: number | null
           raised_amount?: number | null
-          show_on_home?: boolean
           slug: string
           sort_order?: number
           tag?: string
@@ -726,7 +724,6 @@ export type Database = {
           last_synced_at?: string | null
           progress_pct?: number | null
           raised_amount?: number | null
-          show_on_home?: boolean
           slug?: string
           sort_order?: number
           tag?: string

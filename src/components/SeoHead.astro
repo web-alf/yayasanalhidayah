@@ -9,6 +9,8 @@ interface Props {
   seo: ResolvedSeo;
   settings: SeoSettings;
   jsonLd: unknown;
+  /** false on the 404 page: a missing URL has no canonical version. */
+  canonical?: boolean;
   /** Article-only OpenGraph extras. */
   article?: {
     publishedAt?: string | null;
@@ -19,7 +21,7 @@ interface Props {
   };
 }
 
-const { seo, settings, jsonLd, article } = Astro.props;
+const { seo, settings, jsonLd, article, canonical = true } = Astro.props;
 
 const verifications: { name: string; content: string }[] = [
   { name: 'google-site-verification', content: settings.gsc_verification },
@@ -45,9 +47,13 @@ const safeJsonLd = JSON.stringify(jsonLd)
 <title>{seo.title}</title>
 <meta name="description" content={seo.description} />
 <meta name="robots" content={seo.robots} />
-<link rel="canonical" href={seo.canonical} />
-<link rel="alternate" hreflang="id" href={seo.canonical} />
-<link rel="alternate" hreflang="x-default" href={seo.canonical} />
+{canonical && (
+  <>
+    <link rel="canonical" href={seo.canonical} />
+    <link rel="alternate" hreflang="id" href={seo.canonical} />
+    <link rel="alternate" hreflang="x-default" href={seo.canonical} />
+  </>
+)}
 
 {verifications.map((v) => <meta name={v.name} content={v.content} />)}
 
@@ -64,7 +70,7 @@ const safeJsonLd = JSON.stringify(jsonLd)
 <meta property="og:title" content={seo.ogTitle} />
 <meta property="og:description" content={seo.ogDescription} />
 <meta property="og:type" content={seo.ogType} />
-<meta property="og:url" content={seo.canonical} />
+{canonical && <meta property="og:url" content={seo.canonical} />}
 <meta property="og:locale" content={seo.locale} />
 <meta property="og:site_name" content={seo.siteName} />
 {/* Dimensions/type only for the built-in default (/og-image.jpg, 1200x630):

@@ -1,0 +1,11 @@
+---
+export const prerender = false;
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import EksporData from '@/components/admin/EksporData';
+import { bolehEkspor } from '@/lib/ekspor/tabel';
+
+if (!bolehEkspor(Astro.locals.role)) return Astro.redirect('/admin?error=forbidden');
+---
+<AdminLayout title="Ekspor Data">
+  <EksporData client:load />
+</AdminLayout>

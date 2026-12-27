@@ -123,7 +123,7 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
             <CardContent className="space-y-3">
               <div className="space-y-1.5">
                 <Label className="text-xs">Heading</Label>
-                <Input value={donorcta.heading ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, heading: e.target.value }))} placeholder="Jangan pulang dengan kewajiban yang belum selesai." />
+                <Input value={donorcta.heading ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, heading: e.target.value }))} placeholder="Jaga kebaikan tetap berlanjut." />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Deskripsi</Label>
@@ -131,11 +131,11 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Poin-poin (satu per baris)</Label>
-                <Textarea rows={4} value={donorcta.items ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, items: e.target.value }))} placeholder={"Kafarat dapat terus disalurkan kepada yang berhak.\nWakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan."} />
+                <Textarea rows={4} value={donorcta.items ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, items: e.target.value }))} placeholder={"Wakaf mushaf menjangkau lebih banyak desa pelosok.\nProgram kebaikan berjalan secara berkelanjutan."} />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — Teks</Label><Input value={donorcta.cta_primary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_text: e.target.value }))} placeholder="Selesaikan Hari Ini" /></div>
-                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — URL</Label><Input value={donorcta.cta_primary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_url: e.target.value }))} placeholder="#program" /></div>
+                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — Teks</Label><Input value={donorcta.cta_primary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_text: e.target.value }))} placeholder="Daftar Donatur Tetap" /></div>
+                <div className="space-y-1.5"><Label className="text-xs">Tombol Utama — URL</Label><Input value={donorcta.cta_primary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_primary_url: e.target.value }))} placeholder="Kosongkan untuk ke WhatsApp admin" /></div>
                 <div className="space-y-1.5"><Label className="text-xs">Tombol Sekunder — Teks</Label><Input value={donorcta.cta_secondary_text ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_secondary_text: e.target.value }))} placeholder="Hubungi Kami" /></div>
                 <div className="space-y-1.5"><Label className="text-xs">Tombol Sekunder — URL</Label><Input value={donorcta.cta_secondary_url ?? ''} onChange={(e) => setDonorcta((p) => ({ ...p, cta_secondary_url: e.target.value }))} placeholder="#kontak" /></div>
               </div>
@@ -153,11 +153,11 @@ export default function SettingsForm({ initial }: { initial: SettingsMap }) {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Legalitas (satu per baris, format: Label | Nilai)</Label>
-                <Textarea rows={3} value={footer.legalitas ?? ''} onChange={(e) => setFooter((p) => ({ ...p, legalitas: e.target.value }))} placeholder={"Keputusan Menkumham RI|No. AHU-0000263.AH.01.05 Tahun 2026\nNIB|1226000131617\nNPWP|31.714.301.4421.000"} />
+                <Textarea rows={3} value={footer.legalitas ?? ''} onChange={(e) => setFooter((p) => ({ ...p, legalitas: e.target.value }))} placeholder="Tidak dipakai lagi: data legalitas diambil dari src/data/legal.ts" />
               </div>
               <div className="space-y-1.5">
                 <Label className="text-xs">Copyright</Label>
-                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Aksara Alhidayah Indonesia · All Rights Reserved" />
+                <Input value={footer.copyright ?? ''} onChange={(e) => setFooter((p) => ({ ...p, copyright: e.target.value }))} placeholder="2026 Yayasan Aksara Alhidayah Indonesia · Hak cipta dilindungi" />
               </div>
               <p className="text-xs text-muted-foreground">Alamat, WhatsApp, email diambil dari tab Kontak. Sosial media dari tab Sosial Media.</p>
             </CardContent>

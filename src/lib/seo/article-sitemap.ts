@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/supabase/types';
 import { getSeoSettings } from './settings';
+import { ejaanBaku, ejaanBakuHtml } from '../ejaan';
 import { renderUrlset, sitemapResponse, extractImages, isExcluded } from './sitemap';
 
 interface Row {
@@ -36,7 +37,7 @@ export async function articleSitemapResponse(client: SupabaseClient<Database>, p
       lastmod: a.updated_at ?? a.published_at,
       changefreq: 'weekly', priority: 0.7,
       images: includeImages && !(a.robots ?? []).includes('noimageindex')
-        ? [...(a.cover_image ? [{ loc: absoluteImage(a.cover_image, settings.site_url), title: a.title }] : []), ...extractImages(a.content_html, 10, settings.site_url)]
+        ? [...(a.cover_image ? [{ loc: absoluteImage(a.cover_image, settings.site_url), title: ejaanBaku(a.title) }] : []), ...extractImages(ejaanBakuHtml(a.content_html ?? ''), 10, settings.site_url)]
         : [],
     }));
   return sitemapResponse(renderUrlset(urls, includeImages));

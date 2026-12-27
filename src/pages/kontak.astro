@@ -1,0 +1,107 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { KONTAK, PETA_EMBED, PETA_LINK } from '../data/kontak';
+
+const waLink = `https://wa.me/${KONTAK.whatsapp}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang Yayasan Aksara Alhidayah Indonesia.")}`;
+const bantuan = [
+  { t: 'Cara berdonasi dan pertanyaan umum', href: '/faq' },
+  { t: 'Data legalitas dan rekening resmi', href: '/legalitas' },
+  { t: 'Laporan penyaluran', href: '/laporan' },
+  { t: 'Pengajuan kerja sama', href: '/kerja-sama' },
+];
+const crumbs = [{ name: 'Beranda', url: '/' }, { name: 'Kontak', url: '/kontak' }];
+---
+
+<Base
+  title="Kontak"
+  description="Hubungi Yayasan Aksara Alhidayah Indonesia: WhatsApp resmi 0851-7700-7772, email, jam layanan, alamat di Gununghalu, Bandung Barat, dan peta lokasi."
+  breadcrumbs={crumbs}
+>
+  <Header base="/" onDeep />
+
+  <main id="main-content" tabindex="-1">
+    <section class="kt-hero on-deep">
+      <div class="container kt-hero__inner">
+        <h1 class="display">Hubungi <em>kami</em></h1>
+        <p>Ada pertanyaan tentang donasi, program, atau laporan? Admin kami siap membantu Anda, insya Allah.</p>
+        <div class="ctas kt-ctas">
+          <a class="btn btn-primary" href={waLink} target="_blank" rel="noopener noreferrer">WhatsApp {KONTAK.whatsappTampil}</a>
+          <a class="btn btn-ghost" href={KONTAK.saluranWa} target="_blank" rel="noopener noreferrer">Ikuti Saluran WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container kt-grid">
+        <div>
+          <h2 class="display kt-h2">Kontak <em>resmi</em></h2>
+          <dl class="kt-list">
+            <div><dt>WhatsApp</dt><dd><a href={waLink} target="_blank" rel="noopener noreferrer">{KONTAK.whatsappTampil}</a></dd></div>
+            <div><dt>Jam layanan</dt><dd>{KONTAK.jamLayanan}</dd></div>
+            <div><dt>Email</dt><dd><a href={`mailto:${KONTAK.email}`}>{KONTAK.email}</a></dd></div>
+            <div><dt>Saluran WhatsApp</dt><dd><a href={KONTAK.saluranWa} target="_blank" rel="noopener noreferrer">Kabar kegiatan yayasan</a></dd></div>
+            <div><dt>Facebook</dt><dd><a href={KONTAK.facebook} target="_blank" rel="noopener noreferrer">Aksi Baik Alhidayah</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href={KONTAK.instagram} target="_blank" rel="noopener noreferrer">@aksibaikalhidayah</a></dd></div>
+          </dl>
+        </div>
+
+        <div id="lokasi">
+          <h2 class="display kt-h2">Alamat &amp; <em>peta</em></h2>
+          <address class="kt-alamat">
+            <strong>Yayasan Aksara Alhidayah Indonesia</strong>
+            {KONTAK.alamat.split('\n').map((baris) => <span>{baris}</span>)}
+          </address>
+          <iframe class="kt-peta" src={PETA_EMBED} title="Peta Kampung Pamokolan, Desa Bunijaya, Gununghalu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <p class="kt-note"><a href={PETA_LINK} target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>. Peta menunjukkan Kampung Pamokolan. Sebelum berkunjung, hubungi admin untuk membuat janji dan meminta titik lokasinya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad kt-alt">
+      <div class="container">
+        <h2 class="display kt-h2">Mungkin ini yang <em>Anda cari</em></h2>
+        <ul class="kt-bantuan">
+          {bantuan.map((b) => <li><a href={b.href}>{b.t}<span aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer base="/" />
+  <WhatsAppFab />
+</Base>
+
+<style>
+  .kt-hero { background: #1E5FA3; color: var(--ink-on-deep); text-align: center; padding: clamp(120px, 14vw, 176px) 0 clamp(56px, 8vw, 96px); }
+  .kt-hero__inner { max-width: 820px; }
+  .kt-hero .display { color: var(--ink-on-deep); margin: 0 0 16px; font-size: clamp(34px, 5.4vw, 64px); }
+  .kt-hero .display em { color: var(--ink-on-deep-2); }
+  .kt-hero p { max-width: 600px; margin: 0 auto; line-height: 1.7; }
+  .kt-ctas { margin-top: 28px; justify-content: center; }
+  .kt-alt { background: var(--bg-alt); }
+  .kt-h2 { font-size: clamp(28px, 3.4vw, 42px); margin: 0 0 20px; }
+
+  .kt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(32px, 5vw, 72px); }
+  .kt-grid > div { min-width: 0; }
+  .kt-list { margin: 0; border-top: 1px solid var(--line-strong); }
+  .kt-list > div { display: grid; grid-template-columns: 160px 1fr; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
+  .kt-list dt { color: var(--ink-2); }
+  .kt-list dd { margin: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+  .kt-list a, .kt-note a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  .kt-alamat { font-style: normal; line-height: 1.7; color: var(--ink-2); }
+  .kt-alamat strong, .kt-alamat span { display: block; }
+  .kt-alamat strong { color: var(--ink); }
+  .kt-peta { display: block; width: 100%; height: 340px; margin-top: 20px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-alt); }
+  .kt-note { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+
+  .kt-bantuan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); border-top: 1px solid var(--line-strong); }
+  .kt-bantuan a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-strong); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .kt-bantuan a:hover { color: var(--brand); }
+  .kt-bantuan a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (max-width: 880px) { .kt-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .kt-bantuan, .kt-list > div { grid-template-columns: 1fr; } .kt-peta { height: 300px; } }
+</style>

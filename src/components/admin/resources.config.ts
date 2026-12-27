@@ -4,7 +4,6 @@
 
 import { z } from 'zod';
 import type { Database } from '@/lib/supabase/types';
-import { HOME_PROGRAMS_LIMIT } from '@/lib/supabase/queries/marketing';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'boolean' | 'select' | 'image' | 'url';
 
@@ -43,17 +42,18 @@ export const RESOURCES: Record<string, ResourceDef> = {
     orderable: true, searchColumns: ['title', 'slug'],
     fields: [
       { name: 'title', label: 'Judul', type: 'text', required: true, listVisible: true },
-      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }] },
-      { name: 'tag', label: 'Tag', type: 'text', listVisible: true },
+      { name: 'category', label: 'Kategori', type: 'select', required: true, listVisible: true, options: [{ label: 'Kafarat', value: 'Kafarat' }, { label: 'Fidyah', value: 'Fidyah' }, { label: 'Kemanusiaan', value: 'Kemanusiaan' }], help: 'Kemanusiaan = semua kampanye selain kafarat dan fidyah.' },
+      { name: 'tag', label: 'Tag', type: 'text', listVisible: true, help: 'Tidak tampil di situs.' },
       { name: 'slug', label: 'Slug', type: 'text', required: true },
       { name: 'image', label: 'Gambar', type: 'image', required: true, bucket: 'media', listVisible: true },
       { name: 'alt', label: 'Alt Text', type: 'text' },
       { name: 'description', label: 'Deskripsi', type: 'textarea', required: true },
       { name: 'donasi_url', label: 'URL Donasi', type: 'url', required: true, listVisible: true },
-      { name: 'is_published', label: 'Tampilkan', type: 'boolean' },
-      { name: 'show_on_home', label: 'Tampil di Beranda', type: 'boolean', listVisible: true, defaultValue: false, help: `Maks. ${HOME_PROGRAMS_LIMIT} program tampil di beranda, diurutkan sesuai urutan di daftar. Jika kurang dari ${HOME_PROGRAMS_LIMIT}, sisanya diisi otomatis oleh program dengan donasi terbanyak.` },
+      // No "Tampil di Beranda" toggle: the homepage and /program show only the
+      // pillar programs, hardcoded in src/data/home-programs.ts.
+      { name: 'is_published', label: 'Tampilkan', type: 'boolean', help: 'Tidak memengaruhi situs: beranda dan /program hanya menampilkan program pilar yang diatur di kode.' },
     ],
-    schema: z.object({ title: z.string().min(1), category: z.enum(['Kafarat', 'Fidyah', 'Kemanusiaan']), tag: z.string().optional().default(''), slug: z.string().min(1), image: z.string().min(1), alt: z.string().optional().default(''), description: z.string().min(1), donasi_url: z.string().url(), is_published: bool, show_on_home: z.boolean().default(false) }),
+    schema: z.object({ title: z.string().min(1), category: z.enum(['Kafarat', 'Fidyah', 'Kemanusiaan']), tag: z.string().optional().default(''), slug: z.string().min(1), image: z.string().min(1), alt: z.string().optional().default(''), description: z.string().min(1), donasi_url: z.string().url(), is_published: bool }),
   },
   trust_logos: {
     slug: 'trust_logos', table: 'trust_logos', label: 'Trust Logo', labelPlural: 'Trust Logo', icon: 'shield-check',
@@ -81,9 +81,9 @@ export const RESOURCES: Record<string, ResourceDef> = {
     slug: 'testimonials', table: 'testimonials', label: 'Testimoni', labelPlural: 'Testimoni', icon: 'quote',
     orderable: true,
     fields: [
-      { name: 'name', label: 'Nama', type: 'text', required: true, listVisible: true },
-      { name: 'role', label: 'Asal', type: 'text', listVisible: true },
-      { name: 'body', label: 'Isi Testimoni', type: 'textarea', required: true },
+      { name: 'name', label: 'Nama', type: 'text', required: true, listVisible: true, help: 'Tidak tampil di situs. Donatur selalu ditulis "Hamba Allah".' },
+      { name: 'role', label: 'Kota dan program', type: 'text', listVisible: true, help: 'Contoh: Bandung · Donatur Kafarat. Jika kota tidak diketahui, cukup: Donatur Kafarat.' },
+      { name: 'body', label: 'Isi Testimoni', type: 'textarea', required: true, help: 'Jangan memuat nama donatur atau jenis pelanggaran.' },
       { name: 'photo', label: 'Foto', type: 'image', bucket: 'media' },
       { name: 'is_published', label: 'Tampilkan', type: 'boolean' },
     ],

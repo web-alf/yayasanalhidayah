@@ -1,5 +1,5 @@
 ---
-export const prerender = true;
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 
 // Standalone landing page: no header/nav, no Supabase, no API route.
@@ -14,13 +14,15 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
   description="Titipkan doa terbaik Anda untuk dibacakan dan diaminkan langsung oleh anak-anak yatim binaan Yayasan Aksara Alhidayah Indonesia."
   rawTitle
 >
+  <main id="main-content" tabindex="-1">
+  <h1 class="sr-only">Titip Doa Anak Yatim</h1>
   <section class="hero-solo section-pad" style="padding-top: 0; padding-bottom: 0;">
     <div class="container">
       <div class="hero-solo-frame">
         <img
           src="/hero/hero-doaanakyatim.webp"
           alt="Program Titip Doa Anak Yatim Yayasan Aksara Alhidayah Indonesia"
-          width="1600" height="900"
+          width="1280" height="640"
           loading="eager" fetchpriority="high" decoding="sync"
         />
         
@@ -33,8 +35,10 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
     <div class="doa-prose-sticky">
       <img
         src="/hero/doa-anakyatim.webp"
+        srcset="/hero/doa-anakyatim-720.webp 720w, /hero/doa-anakyatim.webp 1536w"
+        sizes="(min-width: 881px) 340px, calc(100vw - 40px)"
         alt="Doa bersama anak yatim binaan Yayasan Aksara Alhidayah Indonesia"
-        width="800" height="1000"
+        width="1536" height="1024"
         loading="lazy" decoding="async"
       />
     </div>
@@ -149,6 +153,7 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-_EIrpABbBtbo
       </div>
     </div>
   </section>
+  </main>
 </Base>
 
 <script is:inline>

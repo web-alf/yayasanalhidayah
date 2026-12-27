@@ -71,62 +71,6 @@ export async function getRekening(client: MaybeDB): Promise<Rekening[]> {
   return (data ?? []) as Rekening[];
 }
 
-// ── programs (yayasanalhidayah donation campaigns) ───────────────────────────
-export type Program = Database['public']['Tables']['programs']['Row'];
-
-/**
- * All published programs for the /program page, highest-traction first:
- * funds raised desc, then donor count, then the admin-authored sort_order as a
- * tiebreaker for not-yet-funded rows. So the campaign that has collected the
- * most rupiah always leads the grid.
- */
-export async function getPrograms(client: MaybeDB): Promise<Program[]> {
-  if (!client) return [];
-  const { data } = await client
-    .from('programs')
-    .select('*')
-    .eq('is_published', true)
-    .order('raised_amount', { ascending: false, nullsFirst: false })
-    .order('donatur_count', { ascending: false, nullsFirst: false })
-    .order('sort_order', { ascending: true });
-  return (data ?? []) as Program[];
-}
-
-/** How many programs the homepage "Program" section shows. */
-export const HOME_PROGRAMS_LIMIT = 5;
-
-/**
- * Programs for the homepage "Program" section.
- * 1. Admin picks first: published rows with show_on_home = true, in the admin
- *    list order (sort_order), capped at `n`.
- * 2. If fewer than `n` are picked, fill the rest with the highest-traction
- *    programs (funds raised, then donors, then newest) not already shown.
- */
-export async function getHomePrograms(client: MaybeDB, n = HOME_PROGRAMS_LIMIT): Promise<Program[]> {
-  if (!client) return [];
-  const { data: picked } = await client
-    .from('programs')
-    .select('*')
-    .eq('is_published', true)
-    .eq('show_on_home', true)
-    .order('sort_order', { ascending: true })
-    .limit(n);
-  const featured = (picked ?? []) as Program[];
-  if (featured.length >= n) return featured;
-
-  const { data: top } = await client
-    .from('programs')
-    .select('*')
-    .eq('is_published', true)
-    .order('raised_amount', { ascending: false, nullsFirst: false })
-    .order('donatur_count', { ascending: false, nullsFirst: false })
-    .order('created_at', { ascending: false })
-    .limit(n + featured.length);
-  const taken = new Set(featured.map((p) => p.id));
-  const fill = ((top ?? []) as Program[]).filter((p) => !taken.has(p.id));
-  return [...featured, ...fill].slice(0, n);
-}
-
 export type TrustLogo = Database['public']['Tables']['trust_logos']['Row'];
 export async function getTrustLogos(client: MaybeDB): Promise<TrustLogo[]> {
   if (!client) return [];

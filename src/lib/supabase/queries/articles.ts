@@ -2,6 +2,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../types';
+import { ejaanBaku, ejaanBakuHtml } from '../../ejaan';
+import { normalizeHeadings } from '../../headings';
 
 type DB = SupabaseClient<Database>;
 
@@ -9,6 +11,21 @@ export const ARTICLE_CARD_COLS =
   'slug,title,excerpt,cover_image,published_at,reading_time,category:categories(name,slug)';
 
 const nowIso = () => new Date().toISOString();
+
+const TEXT_FIELDS = [
+  'title', 'excerpt', 'meta_title', 'meta_description', 'og_title', 'og_description',
+  'twitter_title', 'twitter_description', 'focus_keyword',
+];
+
+/** Standard spelling for every public article read; the row in the CMS is unchanged. */
+function rapikan<T extends object>(row: T): T {
+  const out = { ...row } as Record<string, any>;
+  for (const f of TEXT_FIELDS) if (typeof out[f] === 'string') out[f] = ejaanBaku(out[f]);
+  if (out.content_html) out.content_html = normalizeHeadings(ejaanBakuHtml(out.content_html));
+  if (out.secondary_keywords) out.secondary_keywords = out.secondary_keywords.map(ejaanBaku);
+  if (out.category) out.category = { ...out.category, name: ejaanBaku(out.category.name) };
+  return out as T;
+}
 
 export interface ArticleListResult {
   articles: ArticleCard[];
@@ -29,7 +46,7 @@ export interface ArticleCard {
 
 export async function listPublishedArticles(
   client: DB,
-  { page = 1, perPage = 9, categorySlug, tagSlug, search }: { page?: number; perPage?: number; categorySlug?: string; tagSlug?: string; search?: string } = {},
+  { page = 1, perPage = 9, categorySlug, tagSlug, search, excludeSlugs }: { page?: number; perPage?: number; categorySlug?: string; tagSlug?: string; search?: string; excludeSlugs?: string[] } = {},
 ): Promise<ArticleListResult> {
   const from = (page - 1) * perPage;
   const to = from + perPage - 1;
@@ -40,10 +57,13 @@ export async function listPublishedArticles(
     .lte('published_at', nowIso())
     .order('published_at', { ascending: false })
     .range(from, to);
+  if (excludeSlugs?.length) query = query.not('slug', 'in', `(${excludeSlugs.join(',')})`);
   if (search?.trim()) {
     // Literal title search; escape PostgREST wildcard characters so user input
     // cannot silently broaden itself into an unbounded pattern.
-    const term = search.trim().slice(0, 100).replace(/[\\%_]/g, (m) => `\\${m}`);
+    const term = search.trim().slice(0, 100).replace(/[\\%_]/g, (m) => `\\${m}`)
+      // Either spelling finds the article: ramadhan/ramadan, hutang/utang, quran/qur'an.
+      .replace(/ramadh?an/gi, 'ramad%an').replace(/\bhutang/gi, 'utang').replace(/qur['’]?an/gi, 'qur%an');
     query = query.ilike('title', `%${term}%`);
   }
   if (categorySlug) {
@@ -67,11 +87,22 @@ export async function listPublishedArticles(
   if (error) throw new Error(error.message);
   const total = count ?? 0;
   return {
-    articles: (data ?? []) as unknown as ArticleCard[],
+    articles: ((data ?? []) as unknown as ArticleCard[]).map(rapikan),
     total,
     totalPages: Math.max(1, Math.ceil(total / perPage)),
     page,
   };
+}
+
+/** Published articles among `slugs`, in no particular order. */
+export async function getArticleCards(client: DB, slugs: string[]): Promise<ArticleCard[]> {
+  const { data } = await client
+    .from('articles')
+    .select(ARTICLE_CARD_COLS)
+    .eq('status', 'published')
+    .lte('published_at', nowIso())
+    .in('slug', slugs);
+  return ((data ?? []) as unknown as ArticleCard[]).map(rapikan);
 }
 
 export type FullArticle = Database['public']['Tables']['articles']['Row'] & {
@@ -90,7 +121,7 @@ export async function getArticleBySlug(client: DB, slug: string): Promise<FullAr
     .lte('published_at', nowIso())
     .maybeSingle();
   if (!data) return null;
-  const row = data as unknown as FullArticle;
+  const row = rapikan(data as unknown as FullArticle);
   // Resolve author name from profiles if author_id is set.
   if (row.author_id) {
     const { data: profile } = await client
@@ -119,7 +150,7 @@ export async function getRelatedArticles(
     .neq('id', excludeId)
     .order('published_at', { ascending: false })
     .limit(limit);
-  return (data ?? []) as unknown as ArticleCard[];
+  return ((data ?? []) as unknown as ArticleCard[]).map(rapikan);
 }
 
 export interface FeedArticle {
@@ -138,5 +169,5 @@ export async function getAllPublishedForFeed(client: DB, limit = 50): Promise<Fe
     .lte('published_at', nowIso())
     .order('published_at', { ascending: false })
     .limit(limit);
-  return (data ?? []) as unknown as FeedArticle[];
+  return ((data ?? []) as unknown as FeedArticle[]).map(rapikan);
 }

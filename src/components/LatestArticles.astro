@@ -1,8 +1,13 @@
 ---
 import BlogCard from './BlogCard.astro';
 import { listPublishedArticles } from '@/lib/supabase/queries/articles';
+import { catatanKegiatan } from '@/data/kegiatan';
 
-const { articles } = await listPublishedArticles(Astro.locals.supabase, { page: 1, perPage: 3 });
+const { articles } = await listPublishedArticles(Astro.locals.supabase, {
+  page: 1,
+  perPage: 3,
+  excludeSlugs: catatanKegiatan.map((k) => k.artikel), // shown in CatatanKegiatan.astro
+});
 ---
 
 <section class="section-pad" id="artikel">
@@ -50,7 +55,7 @@ const { articles } = await listPublishedArticles(Astro.locals.supabase, { page: 
   }
   .articles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 24px;
   }
   .articles-empty {

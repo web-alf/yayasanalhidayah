@@ -36,12 +36,5 @@ export const GET: APIRoute = async ({ locals }) => {
     }
   }
 
-  if (settings.sitemap_include_categories) {
-    entries.push({ loc: `${site}/category-sitemap.xml` });
-  }
-  if (settings.sitemap_include_tags) {
-    entries.push({ loc: `${site}/post_tag-sitemap.xml` });
-  }
-
   return sitemapResponse(renderSitemapIndex(entries));
 };

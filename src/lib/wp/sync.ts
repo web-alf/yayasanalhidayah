@@ -5,6 +5,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/supabase/types';
+import { dbCategory } from '../../data/program-induk';
 import { fetchWpCampaigns } from './campaigns';
 
 export interface SyncSummary {
@@ -21,10 +22,9 @@ export interface SyncSummary {
   errors: string[];
 }
 
-// New auto-created rows are published immediately in the broadest default
-// category so a freshly-created WP campaign shows up on /program right away.
-// An editor can refine the category / copy afterwards.
-const DEFAULT_CATEGORY = 'Kemanusiaan';
+// New auto-created rows are published immediately so a freshly-created WP
+// campaign shows up on /program right away, in the category its title/slug names
+// (data/program-induk.ts). An editor can refine the category / copy afterwards.
 const PLACEHOLDER_IMAGE = '/hero/hero-1.webp';
 
 export async function syncProgramsFromWP(
@@ -39,12 +39,12 @@ export async function syncProgramsFromWP(
   // authored in the admin) — only those are candidates for auto-delete.
   const { data: existing, error: readErr } = await client
     .from('programs')
-    .select('id, slug, title, wp_campaign_id')
+    .select('id, slug, title, category, wp_campaign_id')
     .order('slug');
   if (readErr) {
     return { source: 'rest', fetched: 0, matched: 0, updated: 0, newWpCampaigns: [], created: 0, removed: 0, errors: [readErr.message] };
   }
-  const owned = new Map((existing ?? []).map((p) => [p.slug, p.id]));
+  const owned = new Map((existing ?? []).map((p) => [p.slug, p]));
 
   const { source, campaigns } = await fetchWpCampaigns(base, [...owned.keys()]);
 
@@ -54,16 +54,16 @@ export async function syncProgramsFromWP(
 
   for (const c of campaigns) {
     if (!c.slug) continue;
-    const id = owned.get(c.slug);
+    const own = owned.get(c.slug);
 
-    if (!id) {
+    if (!own) {
       // New WP campaign: auto-create & publish so it appears on /program
       // immediately, with live stats. An editor can refine category / copy later.
       const link = c.link || `${base}/campaign/${c.slug}`;
       const row = {
         title: c.title || c.slug,
         slug: c.slug,
-        category: DEFAULT_CATEGORY,
+        category: dbCategory(c),
         tag: '',
         image: c.image || PLACEHOLDER_IMAGE,
         alt: c.title || c.slug,
@@ -94,11 +94,14 @@ export async function syncProgramsFromWP(
       days_left: c.daysLeft,
       progress_pct: c.progressPct ?? 0,
       wp_campaign_id: c.wpId,
+      // Repairs rows an older sync left in the default category; an explicit
+      // Kafarat/Fidyah choice in the admin is returned unchanged.
+      category: dbCategory(own),
       // Keep donasi_url fresh in case WP permalink changed.
       ...(c.link ? { donasi_url: c.link } : {}),
       last_synced_at: nowIso,
     };
-    const { error } = await client.from('programs').update(row as never).eq('id', id);
+    const { error } = await client.from('programs').update(row as never).eq('id', own.id);
     if (error) errors.push(`${c.slug}: ${error.message}`);
     else updated++;
   }

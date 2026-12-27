@@ -1,0 +1,95 @@
+---
+export const prerender = false;
+import LaporanPage from '../../layouts/LaporanPage.astro';
+import { FOTO } from '../../data/kegiatan';
+import { LOKASI, angka, jumlahDana, laporanList } from '../../data/laporan';
+import { formatRupiah, formatTanggal } from '../../lib/format';
+
+const l = laporanList.find((x) => x.slug === Astro.params.periode);
+if (!l) {
+  const notFound = await Astro.rewrite('/404');
+  return new Response(notFound.body, { status: 404, statusText: 'Not Found', headers: notFound.headers });
+}
+
+const utama = l.rekap[0];
+const total = jumlahDana(l.rekap);
+const rincian = [
+  ['Kegiatan', `Distribusi ${utama.program}`],
+  ['Tanggal', formatTanggal(l.pelaksanaan.tanggal)],
+  ['Lokasi', LOKASI],
+  ['Bentuk bantuan', l.pelaksanaan.bentuk],
+  ['Jumlah tersalurkan', `${angka(utama.jumlah)} ${utama.satuan}`],
+  ['Penerima manfaat', l.pelaksanaan.penerima],
+];
+const crumbs = [
+  { name: 'Beranda', url: '/' },
+  { name: 'Laporan', url: '/laporan' },
+  { name: l.periode, url: `/laporan/${l.slug}` },
+];
+---
+
+<LaporanPage
+  title={`Laporan Penyaluran ${l.periode}`}
+  description={`Laporan realisasi penyaluran amanah ${l.periode} Yayasan Aksara Alhidayah Indonesia: ${l.rekap.map((r) => `${r.program} ${angka(r.jumlah)} ${r.satuan}`).join(', ')}.`}
+  eyebrow="Laporan realisasi penyaluran amanah"
+  crumbs={crumbs}
+>
+  <Fragment slot="judul">
+    <h1 class="display">Laporan <em>{l.periode}</em></h1>
+    <p>Yayasan Aksara Alhidayah Indonesia</p>
+  </Fragment>
+
+  <section class="section-pad">
+    <div class="container lap-narrow">
+      <h2 class="display lap-h2">Rekap <em>realisasi</em></h2>
+      <table class="lap-table">
+        <thead><tr><th scope="col">Program</th><th scope="col">Penyaluran</th><th scope="col" class="num">Dana penyaluran</th></tr></thead>
+        <tbody>
+          {l.rekap.map((r) => (
+            <tr>
+              <th scope="row">{r.program}<small>{r.bentuk}</small></th>
+              <td>{angka(r.jumlah)} {r.satuan}</td>
+              <td class="num">{r.dana == null ? 'Belum dicantumkan' : formatRupiah(r.dana)}</td>
+            </tr>
+          ))}
+        </tbody>
+        {total > 0 && <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num">{formatRupiah(total)}</td></tr></tfoot>}
+      </table>
+      <p class="lap-note">Angka dana adalah realisasi untuk penyaluran program, bukan total penerimaan dana yayasan. Penggunaan dana dicatat menurut peruntukan masing-masing program.</p>
+    </div>
+  </section>
+
+  <section class="section-pad lap-alt">
+    <div class="container lap-narrow">
+      <h2 class="display lap-h2">Pelaksanaan <em>penyaluran</em></h2>
+      <dl class="lap-dl">
+        {rincian.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      {l.foto && <img class="lap-foto" src={l.foto.src} alt={l.foto.alt} width={FOTO[0]} height={FOTO[1]} loading="lazy" decoding="async" />}
+      {l.artikel && <p class="lap-note"><a class="lap-link" href={`/artikel/${l.artikel}`}>Baca artikel kegiatannya</a></p>}
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container lap-narrow">
+      <h2 class="display lap-h2">Penyusunan <em>laporan</em></h2>
+      <dl class="lap-dl">
+        <div><dt>Disusun oleh</dt><dd>Tim Program</dd></div>
+        <div><dt>Pengesahan</dt><dd>{l.pengesahan ? `${l.pengesahan.oleh}, ${l.pengesahan.tanggal}` : 'Menunggu pengesahan'}</dd></div>
+      </dl>
+      <div class="ctas" style="margin-top: 28px;">
+        <a class="btn btn-primary" href="/laporan">Semua laporan</a>
+        <a class="btn btn-ghost" href="/program">Lihat Program Donasi</a>
+      </div>
+    </div>
+  </section>
+</LaporanPage>
+
+<style>
+  .lap-dl { margin: 28px 0 0; border-top: 1px solid var(--line-strong); }
+  .lap-dl > div { display: grid; grid-template-columns: 220px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line-strong); }
+  .lap-dl dt { color: var(--ink-2); }
+  .lap-dl dd { margin: 0; font-weight: 500; color: var(--ink); }
+  .lap-foto { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 12px; }
+  @media (max-width: 640px) { .lap-dl > div { grid-template-columns: 1fr; } }
+</style>
