@@ -20,6 +20,7 @@ import { Icon } from './icon';
 import { NAV_SECTIONS, ROUTE_LABELS, type NavItem } from './nav.config';
 import { createSupabaseBrowser } from '@/lib/supabase/browser';
 import type { Role } from '@/lib/supabase/types';
+import { bolehEkspor } from '@/lib/ekspor/tabel';
 
 interface Props {
   currentPath: string;
@@ -56,7 +57,7 @@ export default function AdminShell({ currentPath, user, role, children }: Props)
     () =>
       NAV_SECTIONS.map((s) => ({
         ...s,
-        items: s.items.filter((i) => !i.adminOnly || role === 'super_admin' || role === 'owner' || role === 'admin'),
+        items: s.items.filter((i) => i.ownerOnly ? bolehEkspor(role) : !i.adminOnly || role === 'super_admin' || role === 'owner' || role === 'admin'),
       })).filter((s) => s.items.length > 0),
     [role],
   );

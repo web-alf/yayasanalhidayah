@@ -10,7 +10,7 @@ import { SECURITY_HEADERS } from '@/lib/security-headers';
 import { canonicalRedirect } from '@/lib/canonical-host';
 import { edgeCacheKey, withEdgeCache } from '@/lib/edge-cache';
 
-const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo'];
+const ADMIN_ONLY_PREFIXES = ['/admin/settings', '/admin/users', '/admin/activity', '/admin/submissions', '/admin/seo', '/admin/ekspor'];
 
 /** Security headers for every Worker response; admin gets stricter overrides. */
 function applySecurityHeaders(response: Response, path: string, host = ''): Response {

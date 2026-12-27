@@ -7,6 +7,7 @@ export interface NavItem {
   href: string;
   icon: string; // lucide icon name (resolved in Sidebar.tsx)
   adminOnly?: boolean;
+  ownerOnly?: boolean; // owner and super admin
   match?: 'exact' | 'prefix';
   // Greyed-out + non-clickable: the resource has no public page consuming it
   // yet (or the feature is half-wired), so editing it would have no visible
@@ -64,6 +65,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { label: '404 Monitor', href: '/admin/seo/404-monitor', icon: 'circle-alert', adminOnly: true },
       { label: 'Pengaturan', href: '/admin/settings', icon: 'settings', adminOnly: true },
       { label: 'Pengguna', href: '/admin/users', icon: 'user-cog', adminOnly: true },
+      { label: 'Ekspor Data', href: '/admin/ekspor', icon: 'download', ownerOnly: true },
     ],
   },
 ];
